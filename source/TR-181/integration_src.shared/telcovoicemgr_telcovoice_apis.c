@@ -94,6 +94,12 @@ pErr TelcoVoiceMgr_Process_Webconfig_Request(void *Data)
 
     TelcoVoice_WebConfig_t *pWebConfig = (TelcoVoice_WebConfig_t *) Data;
 
+    {
+        char ts[40] = {0};
+        jsonSaveTimestamp(ts, sizeof(ts));
+        CcspTraceInfo(("[CFG-SET] %s webconfig apply begin\n", ts));
+    }
+
     execRetVal = (pErr ) malloc (sizeof(Err));
     if (execRetVal == NULL )
     {

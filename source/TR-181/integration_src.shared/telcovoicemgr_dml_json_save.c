@@ -38,6 +38,125 @@ code or tables extracted from it, as desired without restriction.
 
 #include <sys/stat.h>
 #include <fcntl.h>
+#include <time.h>
+#include <unistd.h>
+#include <pthread.h>
+
+/* Local wall-clock time "YYYY-MM-DD HH:MM:SS.mmm" for the [JSON-SAVE] / [CFG-SET] logs */
+void jsonSaveTimestamp(char *buf, size_t len)
+{
+    struct timespec ts;
+    struct tm tmv;
+    size_t n;
+
+    if (buf == NULL || len == 0)
+    {
+        return;
+    }
+    clock_gettime(CLOCK_REALTIME, &ts);
+    localtime_r(&ts.tv_sec, &tmv);
+    n = strftime(buf, len, "%Y-%m-%d %H:%M:%S", &tmv);
+    if (n > 0 && n + 5 <= len)
+    {
+        snprintf(buf + n, len - n, ".%03ld", ts.tv_nsec / 1000000L);
+    }
+}
+
+static long jsonSaveElapsedMs(const struct timespec *start)
+{
+    struct timespec now;
+    clock_gettime(CLOCK_MONOTONIC, &now);
+    return (long)((now.tv_sec - start->tv_sec) * 1000L + (now.tv_nsec - start->tv_nsec) / 1000000L);
+}
+
+#define JSON_LOG_VALUE_SIZE 512
+
+#define JSON_SAVE_LOG(fmt, ...) \
+    do { \
+        char _jsTs[40] = {0}; \
+        jsonSaveTimestamp(_jsTs, sizeof(_jsTs)); \
+        CcspTraceInfo(("[JSON-SAVE] %s pid=%d tid=%lu " fmt, _jsTs, (int)getpid(), \
+                       (unsigned long)pthread_self(), ##__VA_ARGS__)); \
+    } while (0)
+
+static int jsonSaveIsSecret(const char *name)
+{
+    return name != NULL && (strstr(name, "Password") || strstr(name, "Secret"));
+}
+
+/* Passwords are never logged: only the length and CRC32 of the encoded form (as stored in the JSON file) */
+static void jsonSaveMaskEncoded(const char *encoded, char *out, size_t outLen)
+{
+    snprintf(out, outLen, "<masked len=%zu crc=0x%08x>", strlen(encoded),
+             checksum((const uint8_t *)encoded, (uint32_t)strlen(encoded)));
+}
+
+/* Formats a plain-text value for logging. Password/secret values are masked by their encoded form, so
+ * the result is comparable with the masked value of the same password read from the JSON file */
+void jsonSaveFormatValue(const char *name, const char *value, char *out, size_t outLen)
+{
+    if (out == NULL || outLen == 0)
+    {
+        return;
+    }
+    if (value == NULL)
+    {
+        snprintf(out, outLen, "(null)");
+    }
+    else if (jsonSaveIsSecret(name))
+    {
+        char encoded[256] = {0};
+        size_t len = strlen(value);
+        /* the XOR key used by jsonPwdEncode is about 110 characters long */
+        if (len > 100 || 0 != jsonPwdEncode(value, (uint32_t)len, encoded, sizeof(encoded)))
+        {
+            snprintf(out, outLen, "<masked, not encodable len=%zu>", len);
+        }
+        else
+        {
+            jsonSaveMaskEncoded(encoded, out, outLen);
+        }
+    }
+    else
+    {
+        snprintf(out, outLen, "%s", value);
+    }
+}
+
+#ifdef FEATURE_RDKB_VOICE_DM_TR104_V2
+/* Formats the current value of a JSON leaf for logging; "(absent)" if the leaf does not exist.
+ * Password strings in the JSON are already encoded; they are masked as stored. */
+static void jsonSaveFormatItem(const char *name, const cJSON *item, char *out, size_t outLen)
+{
+    if (item == NULL)
+    {
+        snprintf(out, outLen, "(absent)");
+    }
+    else if (cJSON_IsString(item))
+    {
+        if (jsonSaveIsSecret(name))
+        {
+            jsonSaveMaskEncoded(item->valuestring ? item->valuestring : "", out, outLen);
+        }
+        else
+        {
+            snprintf(out, outLen, "%s", item->valuestring ? item->valuestring : "(null)");
+        }
+    }
+    else if (cJSON_IsBool(item))
+    {
+        snprintf(out, outLen, "%s", cJSON_IsTrue(item) ? "true" : "false");
+    }
+    else if (cJSON_IsNumber(item))
+    {
+        snprintf(out, outLen, "%.0f", item->valuedouble);
+    }
+    else
+    {
+        snprintf(out, outLen, "(non-leaf)");
+    }
+}
+#endif
 
 
 #define CRC32_INIT_VALUE 0xffffffffu /* Initial CRC32 checksum value */
@@ -253,7 +372,14 @@ int storeObjectBool(uint32_t uiService, uint32_t uiProfile, uint32_t uiLine,uint
 int storeObjectString(char *fullName, const char *value)
 {
 	VOICE_HAL_SAVE_TYPE_AND_PARAMS pParam;
-	if (inInitFunc) return 0;    // A little white lie.
+	if (inInitFunc)
+	{
+		if (fullName != NULL && strstr(fullName, "AuthPassword"))
+		{
+			JSON_SAVE_LOG("storeObjectString: '%s' NOT saved, JSON file is being read at init\n", fullName);
+		}
+		return 0;    // A little white lie.
+	}
         if(value == NULL|| fullName == NULL)
         {
           return 0;
@@ -301,6 +427,11 @@ void startJsonRead(void)
 void stopJsonRead(void)
 {
     inInitFunc = false;
+}
+/* True while the JSON file is being replayed at boot, so logs can be told apart from provisioning */
+bool jsonSaveIsReplaying(void)
+{
+    return inInitFunc;
 }
 
 /*******      DEBUG  ONLY    ******/
@@ -504,7 +635,7 @@ cJSON* get_array_item_by_uid(const cJSON *array, uint32_t uid)
 
 int updateVoiceServicesCfg (char *fullName,cJSON **config, PVOICE_HAL_SAVE_TYPE_AND_PARAMS pParam)
 {
-	CcspTraceInfo(("Save '%s' in JSON file??? \n",fullName));
+	JSON_SAVE_LOG("updateVoiceServicesCfg: updating '%s' in JSON config\n", fullName ? fullName : "(null)");
 	char str[JSON_MAX_STR_ARR_SIZE] =  {0};
 	strncpy(str, fullName, (sizeof(str)-1));
 	cJSON *tmpItem=NULL;
@@ -534,6 +665,7 @@ int updateVoiceServicesCfg (char *fullName,cJSON **config, PVOICE_HAL_SAVE_TYPE_
 			if(NULL == currObj)
 			{
 				CcspTraceInfo(("No '%s' array in JSON file???\n",ptr));
+				JSON_SAVE_LOG("ERROR: '%s' not updated, array '%s' missing in JSON\n", fullName, ptr ? ptr : "(null)");
 				return (-1);
 			}
 			break;
@@ -557,6 +689,7 @@ int updateVoiceServicesCfg (char *fullName,cJSON **config, PVOICE_HAL_SAVE_TYPE_
 			if(NULL == currObj)
 			{
 				CcspTraceInfo(("No '%s' object in JSON file???\n",ptr));
+				JSON_SAVE_LOG("ERROR: '%s' not updated, object '%s' missing in JSON\n", fullName, ptr ? ptr : "(null)");
 				return (-1);
 			}
 			break;
@@ -567,6 +700,7 @@ int updateVoiceServicesCfg (char *fullName,cJSON **config, PVOICE_HAL_SAVE_TYPE_
 			if(NULL == (currObj=get_array_item_by_uid(currObj, (uint32_t)atoi(ptr))))
 			{
 				CcspTraceInfo(("No '%s' instance in JSON file???\n",ptr));
+				JSON_SAVE_LOG("ERROR: '%s' not updated, instance '%s' missing in JSON\n", fullName, ptr ? ptr : "(null)");
 				return (-1);
 			}
 			break;
@@ -574,7 +708,22 @@ int updateVoiceServicesCfg (char *fullName,cJSON **config, PVOICE_HAL_SAVE_TYPE_
 		case _LEAF_: //repalce or add leaf item value
 			/* get leaf object name*/
 			ptr = strtok_r(NULL, delim,&rest);
-			(void)replaceLeafValue(currObj, ptr, pParam);
+			{
+				char before[JSON_LOG_VALUE_SIZE], after[JSON_LOG_VALUE_SIZE];
+				uint32_t replaceRet;
+				jsonSaveFormatItem(ptr, cJSON_GetObjectItem(currObj, ptr), before, sizeof(before));
+				replaceRet = replaceLeafValue(currObj, ptr, pParam);
+				jsonSaveFormatItem(ptr, cJSON_GetObjectItem(currObj, ptr), after, sizeof(after));
+				if (0 != replaceRet)
+				{
+					JSON_SAVE_LOG("ERROR: '%s' could not be updated in JSON (type=%d), value stays '%s'\n",
+						fullName, (int)pParam->type, before);
+				}
+				else
+				{
+					JSON_SAVE_LOG("param '%s' JSON before='%s' after='%s'\n", fullName, before, after);
+				}
+			}
 			return 0;
 
 		case _LEAF_UID_:/* used to add object entry in json file*/
@@ -595,6 +744,7 @@ int updateVoiceServicesCfg (char *fullName,cJSON **config, PVOICE_HAL_SAVE_TYPE_
 			return 0;
 
 		default:
+			JSON_SAVE_LOG("ERROR: '%s' not updated, unknown object type in name\n", fullName);
 			return -1;
 		}
 	}
@@ -737,15 +887,82 @@ uint32_t deleteObject(char *fullName)
     /* Don't need the in-memory copy of the fle - it's all in the JSON structure 'config' */
     free(pJsonConfig);
 
+    JSON_SAVE_LOG("deleteObject: begin '%s'\n", fullName ? fullName : "(null)");
     if(deleteVoiceServicesCfg(fullName,&config)==0)
     {
-        saveCurrentFile(config);
+        int saveRet = saveCurrentFile(config);
+        JSON_SAVE_LOG("deleteObject: end '%s' saveCurrentFile=%d\n", fullName ? fullName : "(null)", saveRet);
         cJSON_Delete(config);
         return 0;
     }
 
+    JSON_SAVE_LOG("deleteObject: '%s' not deleted from JSON\n", fullName ? fullName : "(null)");
     cJSON_Delete(config);
     return (-1);
+}
+
+/* Walks a full parameter name down a parsed config; returns NULL if any level is missing */
+static const cJSON *jsonSaveFindLeaf(const char *fullName, const cJSON *config)
+{
+    char str[JSON_MAX_STR_ARR_SIZE] = {0};
+    char *rest = NULL;
+    char *tok;
+    const cJSON *cur = config;
+
+    strncpy(str, fullName, sizeof(str) - 1);
+    tok = strtok_r(str, ".", &rest); /* first token is "Device", the config root */
+    while (cur != NULL && (tok = strtok_r(NULL, ".", &rest)) != NULL)
+    {
+        cur = cJSON_IsArray(cur) ? get_array_item_by_uid(cur, (uint32_t)atoi(tok))
+                                 : cJSON_GetObjectItemCaseSensitive(cur, tok);
+    }
+    return cur;
+}
+
+/* Re-reads the file just written and compares the leaf with the in-memory config it was saved from */
+static void jsonSaveVerifyLeaf(const char *fullName, const cJSON *memConfig)
+{
+    FILE *fp = fopen(VOICE_CONFIG_CURRENT_PATH VOICE_CONFIG_CURRENT_NAME, "r");
+    char *buf = NULL;
+    long size;
+    cJSON *diskConfig = NULL;
+    char memVal[JSON_LOG_VALUE_SIZE], diskVal[JSON_LOG_VALUE_SIZE];
+    const char *leafName = strrchr(fullName, '.');
+
+    leafName = leafName ? leafName + 1 : fullName;
+    if (NULL == fp)
+    {
+        JSON_SAVE_LOG("ERROR: verify '%s': cannot reopen file, errno=%d\n", fullName, errno);
+        return;
+    }
+    fseek(fp, 0, SEEK_END);
+    size = ftell(fp);
+    fseek(fp, 0, SEEK_SET);
+    if (size > 0 && NULL != (buf = calloc(1, (size_t)size + 1)))
+    {
+        if ((long)fread(buf, 1, (size_t)size, fp) == size)
+        {
+            diskConfig = cJSON_Parse(buf);
+        }
+        free(buf);
+    }
+    fclose(fp);
+    if (NULL == diskConfig)
+    {
+        JSON_SAVE_LOG("ERROR: verify '%s': file on disk (size %ld) cannot be read back or parsed\n", fullName, size);
+        return;
+    }
+    jsonSaveFormatItem(leafName, jsonSaveFindLeaf(fullName, memConfig), memVal, sizeof(memVal));
+    jsonSaveFormatItem(leafName, jsonSaveFindLeaf(fullName, diskConfig), diskVal, sizeof(diskVal));
+    if (0 == strcmp(memVal, diskVal))
+    {
+        JSON_SAVE_LOG("verify '%s': memory and file match, value='%s'\n", fullName, diskVal);
+    }
+    else
+    {
+        JSON_SAVE_LOG("ERROR: verify '%s': MISMATCH memory='%s' file='%s'\n", fullName, memVal, diskVal);
+    }
+    cJSON_Delete(diskConfig);
 }
 #endif //FEATURE_RDKB_VOICE_DM_TR104_V2
 
@@ -811,9 +1028,15 @@ uint32_t storeObject(char *nName, uint32_t vs,  uint32_t vp, uint32_t li,  uint3
     }
 
     fseek(fp, 0, SEEK_END); /*Move file pointer to the end of file.*/
+#ifdef FEATURE_RDKB_VOICE_DM_TR104_V2
+    const char *logName = fullName ? fullName : "(null)";
+#else
+    const char *logName = nName ? nName : "(null)";
+#endif
     if((currentDMSize = ftell(fp)) <= 0)
     {
         CcspTraceError(("Invalid JSON file size\n"));
+        JSON_SAVE_LOG("ERROR: '%s' not saved, JSON file has invalid size %u\n", logName, currentDMSize);
         fclose(fp);
         return (-1);
     }
@@ -821,6 +1044,7 @@ uint32_t storeObject(char *nName, uint32_t vs,  uint32_t vp, uint32_t li,  uint3
     if (NULL == pJsonConfig)
     {
         CcspTraceError(("Failed to get memory for JSON file\n"));
+        JSON_SAVE_LOG("ERROR: '%s' not saved, out of memory reading JSON\n", logName);
         fclose(fp);  // close the file
         return (-1);  // No memory, so give up
     }
@@ -828,6 +1052,7 @@ uint32_t storeObject(char *nName, uint32_t vs,  uint32_t vp, uint32_t li,  uint3
     fseek(fp, 0, SEEK_SET);
     if (0 == (readBytes = fread(pJsonConfig, 1, currentDMSize, fp)))  // Any error here will be picked up later
     {
+        JSON_SAVE_LOG("ERROR: '%s' not saved, could not read JSON file (size %u)\n", logName, currentDMSize);
         free(pJsonConfig);
         fclose(fp);
         return (-1);
@@ -836,6 +1061,7 @@ uint32_t storeObject(char *nName, uint32_t vs,  uint32_t vp, uint32_t li,  uint3
     if (NULL == (config = cJSON_Parse(pJsonConfig)))
     {
         /* No current nvram file,or it's corrupt - give up */
+        JSON_SAVE_LOG("ERROR: '%s' not saved, current JSON file failed to parse (size %u)\n", logName, currentDMSize);
         cJSON_Delete(config);
         free(pJsonConfig);
         return (-1);
@@ -849,10 +1075,20 @@ uint32_t storeObject(char *nName, uint32_t vs,  uint32_t vp, uint32_t li,  uint3
 
     if(updateVoiceServicesCfg(fullName,&config,pParam)==0)
     {
-        saveCurrentFile(config);
+        int saveRet = saveCurrentFile(config);
+        JSON_SAVE_LOG("storeObject: end '%s' saveCurrentFile=%d\n", fullName ? fullName : "(null)", saveRet);
+        if (0 == saveRet)
+        {
+            jsonSaveVerifyLeaf(fullName, config);
+        }
+        else
+        {
+            JSON_SAVE_LOG("ERROR: '%s' saveCurrentFile failed, file on disk not updated\n", fullName ? fullName : "(null)");
+        }
         cJSON_Delete(config);
         return 0;
     }
+    JSON_SAVE_LOG("storeObject: '%s' not updated in JSON\n", fullName ? fullName : "(null)");
 
 #else //FEATURE_RDKB_VOICE_DM_TR104_V2
 
@@ -1492,6 +1728,7 @@ int saveCurrentFile(cJSON *obj)
     unsigned int confSize = 0;
 #ifdef VOICE_HAL_SLOW_FLASH
     int fdNew;
+    struct timespec tStart;
 #else
     FILE *fpNew;
 #endif
@@ -1503,23 +1740,33 @@ int saveCurrentFile(cJSON *obj)
     }
     confSize = strlen(pJSON);
 #ifdef VOICE_HAL_SLOW_FLASH
+    clock_gettime(CLOCK_MONOTONIC, &tStart);
+    JSON_SAVE_LOG("saveCurrentFile: start, size=%u bytes\n", confSize);
     /* The new method, hopefully causimng the JFFS2 flash to be updated reliably */
     /* Since fsync() uses fd's not fp's, the code is a bit different */
     if ( -1 == (fdNew = open(VOICE_CONFIG_CURRENT_PATH VOICE_CONFIG_CURRENT_NAME, 
         O_WRONLY | O_SYNC | O_TRUNC)))
     {
+        JSON_SAVE_LOG("saveCurrentFile: ERROR open %s failed, errno=%d\n",
+            VOICE_CONFIG_CURRENT_PATH VOICE_CONFIG_CURRENT_NAME, errno);
         CcspTraceInfo(("Could not open current file %s for writing!\n", 
             VOICE_CONFIG_CURRENT_PATH VOICE_CONFIG_CURRENT_NAME));
         free(pJSON);
         return (-1);
     }   
+    /* From here the current file is truncated until the write completes */
+    JSON_SAVE_LOG("saveCurrentFile: current file opened and truncated (+%ld ms)\n", jsonSaveElapsedMs(&tStart));
     /* Write out the memory image to current */
     ret = write(fdNew, pJSON, confSize);
+    JSON_SAVE_LOG("saveCurrentFile: write returned %d of %u bytes, errno=%d (+%ld ms)\n",
+        ret, confSize, (ret == (int)confSize) ? 0 : errno, jsonSaveElapsedMs(&tStart));
     if (ret == confSize)
     {
         uint32_t crc = checksum((const uint8_t *)pJSON, confSize);
         if (0 != (ret = writeChecksumFile(crc)))
         {
+            JSON_SAVE_LOG("saveCurrentFile: ERROR writing checksum file, errno=%d, removing current and checksum files (+%ld ms)\n",
+                errno, jsonSaveElapsedMs(&tStart));
             CcspTraceInfo(("Error writing checksum file %s !\n", 
                           VOICE_CONFIG_CURRENT_PATH VOICE_CONFIG_CHECKSUM_NAME));
             //next time we save try to recreate these files however if this api isnt called we accept losing the running config
@@ -1531,14 +1778,21 @@ int saveCurrentFile(cJSON *obj)
             return -1;
         }
         free(pJSON);        //Finished with this
-        fsync(fdNew);       //Should not return until data close to flash
+        JSON_SAVE_LOG("saveCurrentFile: checksum 0x%08x written (+%ld ms)\n", crc, jsonSaveElapsedMs(&tStart));
+        if (0 != fsync(fdNew))
+        {
+            JSON_SAVE_LOG("saveCurrentFile: ERROR fsync failed, errno=%d\n", errno);
+        }
         close(fdNew);
         sync();
+        JSON_SAVE_LOG("saveCurrentFile: done, file synced (+%ld ms)\n", jsonSaveElapsedMs(&tStart));
         return 0;
         
     }
     else
     {
+        JSON_SAVE_LOG("saveCurrentFile: ERROR short/failed write, removing current and checksum files (+%ld ms)\n",
+            jsonSaveElapsedMs(&tStart));
         CcspTraceInfo(("Could not update current file %s!\n", 
                       VOICE_CONFIG_CURRENT_PATH VOICE_CONFIG_CURRENT_NAME));
         free(pJSON);        //Finished with this

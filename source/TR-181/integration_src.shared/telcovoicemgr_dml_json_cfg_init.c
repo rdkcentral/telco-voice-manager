@@ -94,6 +94,9 @@ static int ReferToASignedInteger(char *name);
 static int isLeafItem(cJSON *item);
 static int getItemUidValue(cJSON *item);
 static ANSC_STATUS jsonCfgSet(cJSON *item, char *fullName);
+/* Boot replay counters, for the begin/end summary logs */
+static unsigned int jsonReplayCount = 0;
+static unsigned int jsonReplayFailed = 0;
 static ANSC_STATUS checkAndUpdateHookParam(char *fullName,cJSON *item);
 static ANSC_STATUS jsonCfgDecryptAndSavePassword(char *fullName,cJSON *item);
 static ANSC_STATUS jsonCfgSetInitMark(char *fullName,cJSON *item);
@@ -126,6 +129,12 @@ int32_t TelcoVoiceJsonCfgSetDmDefaults(void)
     // json file parsing failed for some reason revert to factory defaults state and retry
     if (-1 == ret)
     {
+        {
+            char ts[40] = {0};
+            jsonSaveTimestamp(ts, sizeof(ts));
+            CcspTraceInfo(("[JSON-BOOT] %s current config %s missing or rejected (checksum/parse failed), restoring factory defaults\n",
+                ts, VOICE_CONFIG_CURRENT_PATH VOICE_CONFIG_CURRENT_NAME));
+        }
         /* Copy telcovoip_config_default.json to telcovoice_config_current.json */
         char filename[MAX_FILENAME_LENGTH] = {0};
         char region[MAX_REGION_LENGTH] = {0};
@@ -224,6 +233,7 @@ int32_t verifyChecksumFile(const uint8_t *pcbuf, uint32_t confSize)
     fclose(fpChksum);
     if (newCrc == prevCrc)
     {
+        CcspTraceInfo(("[JSON-BOOT] voice config file checksum OK (crc %u, size %u)\n", newCrc, confSize));
         return 0;
     }
     else
@@ -473,6 +483,8 @@ static int getItemUidValue(cJSON *item)
 static ANSC_STATUS jsonCfgSet(cJSON *item, char *fullName)
 {
     hal_param_t initParam;
+    char valueLog[512] = {0};
+    char tsLog[40] = {0};
     memset(&initParam, 0, sizeof(initParam));
 
     if(cJSON_IsNull(item)|| cJSON_IsInvalid(item) || (fullName == NULL))
@@ -513,6 +525,12 @@ static ANSC_STATUS jsonCfgSet(cJSON *item, char *fullName)
     }
 
     //3- send request to vendor side
+    /* The value read from the JSON file (passwords were already decoded by the hook, shown masked) */
+    jsonSaveTimestamp(tsLog, sizeof(tsLog));
+    jsonSaveFormatValue(item->string, initParam.value, valueLog, sizeof(valueLog));
+    jsonReplayCount++;
+    CcspTraceInfo(("[JSON-BOOT] %s reading from JSON '%s' type=%d value='%s'\n",
+                   tsLog, initParam.name, (int)initParam.type, valueLog));
     if(TelcoVoiceMgrHal_SetParam(initParam.name, initParam.type, initParam.value)==ANSC_STATUS_SUCCESS)
     {
         if(!ReferToAnEncryptedParam(item->string))
@@ -520,6 +538,9 @@ static ANSC_STATUS jsonCfgSet(cJSON *item, char *fullName)
         return ANSC_STATUS_SUCCESS;
     }
 
+    jsonReplayFailed++;
+    CcspTraceInfo(("[JSON-BOOT] %s ERROR '%s' read from JSON but HAL set failed, value='%s'\n",
+                   tsLog, initParam.name, valueLog));
     return ANSC_STATUS_FAILURE;
 }
 
@@ -731,7 +752,17 @@ static int32_t voiceHalInitDmDefaults()
 
 #ifdef FEATURE_RDKB_VOICE_DM_TR104_V2
 /* TR104V2 functionalities */
-   parseAndSetJsonCfg(services,"Device");
+   {
+       char ts[40] = {0};
+       jsonSaveTimestamp(ts, sizeof(ts));
+       jsonReplayCount = 0;
+       jsonReplayFailed = 0;
+       CcspTraceInfo(("[JSON-BOOT] %s reading voice config from JSON and applying to HAL/DML\n", ts));
+       parseAndSetJsonCfg(services,"Device");
+       jsonSaveTimestamp(ts, sizeof(ts));
+       CcspTraceInfo(("[JSON-BOOT] %s finished reading JSON, %u parameters applied, %u failed\n",
+                      ts, jsonReplayCount, jsonReplayFailed));
+   }
 #else //FEATURE_RDKB_VOICE_DM_TR104_V2
 
     if (NULL != (voiceService = cJSON_GetObjectItemCaseSensitive(services, "VoiceService")))
