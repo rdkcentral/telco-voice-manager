@@ -505,57 +505,57 @@ ULONG TelcoVoiceMgrDml_InterworkList_GetParamStringValue(ANSC_HANDLE hInsContext
 
     if (strcmp(ParamName, "ProxyServer") == 0)
     {
-        AnscCopyString(pValue,pHEAD->ProxyServer);
+        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->ProxyServer);
         ret = 0;
     }
     else if (strcmp(ParamName, "OperationalStatusReason") == 0)
     {
-        AnscCopyString(pValue,pHEAD->OperationalStatusReason);
+        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->OperationalStatusReason);
         ret = 0;
     }
     else if (strcmp(ParamName, "Networks") == 0)
     {
-        AnscCopyString(pValue,pHEAD->Networks);
+        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->Networks);
         ret = 0;
     }
     else if (strcmp(ParamName, "NetworkIPAddress") == 0)
     {
-        AnscCopyString(pValue,pHEAD->NetworkIPAddress);
+        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->NetworkIPAddress);
         ret = 0;
     }
     else if (strcmp(ParamName, "InterworkName") == 0)
     {
-        AnscCopyString(pValue,pHEAD->InterworkName);
+        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->InterworkName);
         ret = 0;
     }
     else if (strcmp(ParamName, "InterworkingRuleSetURI") == 0)
     {
-        AnscCopyString(pValue,pHEAD->InterworkingRuleSetURI);
+        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->InterworkingRuleSetURI);
         ret = 0;
     }
     else if (strcmp(ParamName, "InterworkingRuleSetTime") == 0)
     {
-        AnscCopyString(pValue,pHEAD->InterworkingRuleSetTime);
+        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->InterworkingRuleSetTime);
         ret = 0;
     }
     else if (strcmp(ParamName, "FirewallRuleSetURI") == 0)
     {
-        AnscCopyString(pValue,pHEAD->FirewallRuleSetURI);
+        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->FirewallRuleSetURI);
         ret = 0;
     }
     else if (strcmp(ParamName, "FirewallRuleSetTime") == 0)
     {
-        AnscCopyString(pValue,pHEAD->FirewallRuleSetTime);
+        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->FirewallRuleSetTime);
         ret = 0;
     }
     else if (strcmp(ParamName, "E164Client") == 0)
     {
-        AnscCopyString(pValue,pHEAD->E164Client);
+        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->E164Client);
         ret = 0;
     }
     else if (strcmp(ParamName, "Alias") == 0)
     {
-        AnscCopyString(pValue,pHEAD->Alias);
+        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->Alias);
         ret = 0;
     }
     else
@@ -642,7 +642,7 @@ BOOL TelcoVoiceMgrDml_InterworkList_SetParamStringValue(ANSC_HANDLE hInsContext,
         {
             TELCOVOICEMGR_LOCK_OR_EXIT()
 
-            AnscCopyString(pHEAD->ProxyServer,pString);
+            TELCOVOICEMGR_COPY_STRING(pHEAD->ProxyServer, pString);
 
             TELCOVOICEMGR_UNLOCK()
 
@@ -657,7 +657,7 @@ BOOL TelcoVoiceMgrDml_InterworkList_SetParamStringValue(ANSC_HANDLE hInsContext,
         {
             TELCOVOICEMGR_LOCK_OR_EXIT()
 
-            AnscCopyString(pHEAD->Networks,pString);
+            TELCOVOICEMGR_COPY_STRING(pHEAD->Networks, pString);
 
             TELCOVOICEMGR_UNLOCK()
 
@@ -672,7 +672,7 @@ BOOL TelcoVoiceMgrDml_InterworkList_SetParamStringValue(ANSC_HANDLE hInsContext,
         {
             TELCOVOICEMGR_LOCK_OR_EXIT()
 
-            AnscCopyString(pHEAD->InterworkName,pString);
+            TELCOVOICEMGR_COPY_STRING(pHEAD->InterworkName, pString);
 
             TELCOVOICEMGR_UNLOCK()
 
@@ -687,7 +687,7 @@ BOOL TelcoVoiceMgrDml_InterworkList_SetParamStringValue(ANSC_HANDLE hInsContext,
         {
             TELCOVOICEMGR_LOCK_OR_EXIT()
 
-            AnscCopyString(pHEAD->InterworkingRuleSetURI,pString);
+            TELCOVOICEMGR_COPY_STRING(pHEAD->InterworkingRuleSetURI, pString);
 
             TELCOVOICEMGR_UNLOCK()
 
@@ -702,7 +702,7 @@ BOOL TelcoVoiceMgrDml_InterworkList_SetParamStringValue(ANSC_HANDLE hInsContext,
         {
             TELCOVOICEMGR_LOCK_OR_EXIT()
 
-            AnscCopyString(pHEAD->InterworkingRuleSetTime,pString);
+            TELCOVOICEMGR_COPY_STRING(pHEAD->InterworkingRuleSetTime, pString);
 
             TELCOVOICEMGR_UNLOCK()
 
@@ -717,7 +717,7 @@ BOOL TelcoVoiceMgrDml_InterworkList_SetParamStringValue(ANSC_HANDLE hInsContext,
         {
             TELCOVOICEMGR_LOCK_OR_EXIT()
 
-            AnscCopyString(pHEAD->FirewallRuleSetURI,pString);
+            TELCOVOICEMGR_COPY_STRING(pHEAD->FirewallRuleSetURI, pString);
 
             TELCOVOICEMGR_UNLOCK()
 
@@ -732,7 +732,7 @@ BOOL TelcoVoiceMgrDml_InterworkList_SetParamStringValue(ANSC_HANDLE hInsContext,
         {
             TELCOVOICEMGR_LOCK_OR_EXIT()
 
-            AnscCopyString(pHEAD->FirewallRuleSetTime,pString);
+            TELCOVOICEMGR_COPY_STRING(pHEAD->FirewallRuleSetTime, pString);
 
             TELCOVOICEMGR_UNLOCK()
 
@@ -747,7 +747,7 @@ BOOL TelcoVoiceMgrDml_InterworkList_SetParamStringValue(ANSC_HANDLE hInsContext,
         {
             TELCOVOICEMGR_LOCK_OR_EXIT()
 
-            AnscCopyString(pHEAD->E164Client,pString);
+            TELCOVOICEMGR_COPY_STRING(pHEAD->E164Client, pString);
 
             TELCOVOICEMGR_UNLOCK()
 
@@ -758,7 +758,7 @@ BOOL TelcoVoiceMgrDml_InterworkList_SetParamStringValue(ANSC_HANDLE hInsContext,
     {
         TELCOVOICEMGR_LOCK_OR_EXIT()
 
-        AnscCopyString(pHEAD->Alias,pString);
+        TELCOVOICEMGR_COPY_STRING(pHEAD->Alias, pString);
 
         TELCOVOICEMGR_UNLOCK()
 
@@ -1226,17 +1226,17 @@ ULONG TelcoVoiceMgrDml_InterworkList_UIList_GetParamStringValue(ANSC_HANDLE hIns
 
     if (strcmp(ParamName, "Registrar") == 0)
     {
-        AnscCopyString(pValue,pHEAD->Registrar);
+        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->Registrar);
         ret = 0;
     }
     else if (strcmp(ParamName, "Network") == 0)
     {
-        AnscCopyString(pValue,pHEAD->Network);
+        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->Network);
         ret = 0;
     }
     else if (strcmp(ParamName, "Alias") == 0)
     {
-        AnscCopyString(pValue,pHEAD->Alias);
+        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->Alias);
         ret = 0;
     }
     else
@@ -1333,7 +1333,7 @@ BOOL TelcoVoiceMgrDml_InterworkList_UIList_SetParamStringValue(ANSC_HANDLE hInsC
         {
             TELCOVOICEMGR_LOCK_OR_EXIT()
 
-            AnscCopyString(pHEAD->Registrar,pString);
+            TELCOVOICEMGR_COPY_STRING(pHEAD->Registrar, pString);
 
             TELCOVOICEMGR_UNLOCK()
 
@@ -1348,7 +1348,7 @@ BOOL TelcoVoiceMgrDml_InterworkList_UIList_SetParamStringValue(ANSC_HANDLE hInsC
         {
             TELCOVOICEMGR_LOCK_OR_EXIT()
 
-            AnscCopyString(pHEAD->Network,pString);
+            TELCOVOICEMGR_COPY_STRING(pHEAD->Network, pString);
 
             TELCOVOICEMGR_UNLOCK()
 
@@ -1359,7 +1359,7 @@ BOOL TelcoVoiceMgrDml_InterworkList_UIList_SetParamStringValue(ANSC_HANDLE hInsC
     {
         TELCOVOICEMGR_LOCK_OR_EXIT()
 
-        AnscCopyString(pHEAD->Alias,pString);
+        TELCOVOICEMGR_COPY_STRING(pHEAD->Alias, pString);
 
         TELCOVOICEMGR_UNLOCK()
 
@@ -1974,12 +1974,12 @@ ULONG TelcoVoiceMgrDml_InterworkList_MapList_GetParamStringValue(ANSC_HANDLE hIn
 
     if (strcmp(ParamName, "UserConnection") == 0)
     {
-        AnscCopyString(pValue,pHEAD->UserConnection);
+        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->UserConnection);
         ret = 0;
     }
     else if (strcmp(ParamName, "StatusDescription") == 0)
     {
-        AnscCopyString(pValue,pHEAD->StatusDescription);
+        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->StatusDescription);
         ret = 0;
     }
     else if (strcmp(ParamName, "Status") == 0)
@@ -1991,7 +1991,7 @@ ULONG TelcoVoiceMgrDml_InterworkList_MapList_GetParamStringValue(ANSC_HANDLE hIn
                   uVsIndex, uInterworkIndex, uInterworkMapIndex, "Status");
         if (ANSC_STATUS_SUCCESS == TelcoVoiceHal_GetSingleParameter(&req_param))
         {
-            AnscCopyString(pValue,req_param.value);
+            TelcoVoiceMgr_CopyString(pValue, *pulSize,req_param.value);
             ret = 0;
         }
         else
@@ -2002,27 +2002,27 @@ ULONG TelcoVoiceMgrDml_InterworkList_MapList_GetParamStringValue(ANSC_HANDLE hIn
     }
     else if (strcmp(ParamName, "Origin") == 0)
     {
-        //AnscCopyString(pValue,pHEAD->Origin);
+        //TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->Origin);
         //ret = 0;
     }
     else if (strcmp(ParamName, "NetworkConnection") == 0)
     {
-        AnscCopyString(pValue,pHEAD->NetworkConnection);
+        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->NetworkConnection);
         ret = 0;
     }
     else if (strcmp(ParamName, "LastTime") == 0)
     {
-        AnscCopyString(pValue,pHEAD->LastTime);
+        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->LastTime);
         ret = 0;
     }
     else if (strcmp(ParamName, "DigitMap") == 0)
     {
-        AnscCopyString(pValue,pHEAD->DigitMap);
+        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->DigitMap);
         ret = 0;
     }
     else if (strcmp(ParamName, "Alias") == 0)
     {
-        AnscCopyString(pValue,pHEAD->Alias);
+        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->Alias);
         ret = 0;
     }
     else
@@ -2120,7 +2120,7 @@ BOOL TelcoVoiceMgrDml_InterworkList_MapList_SetParamStringValue(ANSC_HANDLE hIns
         {
             TELCOVOICEMGR_LOCK_OR_EXIT()
 
-            AnscCopyString(pHEAD->UserConnection,pString);
+            TELCOVOICEMGR_COPY_STRING(pHEAD->UserConnection, pString);
 
             TELCOVOICEMGR_UNLOCK()
 
@@ -2135,7 +2135,7 @@ BOOL TelcoVoiceMgrDml_InterworkList_MapList_SetParamStringValue(ANSC_HANDLE hIns
         {
             TELCOVOICEMGR_LOCK_OR_EXIT()
 
-            AnscCopyString(pHEAD->NetworkConnection,pString);
+            TELCOVOICEMGR_COPY_STRING(pHEAD->NetworkConnection, pString);
 
             TELCOVOICEMGR_UNLOCK()
 
@@ -2150,7 +2150,7 @@ BOOL TelcoVoiceMgrDml_InterworkList_MapList_SetParamStringValue(ANSC_HANDLE hIns
         {
             TELCOVOICEMGR_LOCK_OR_EXIT()
 
-            AnscCopyString(pHEAD->DigitMap,pString);
+            TELCOVOICEMGR_COPY_STRING(pHEAD->DigitMap, pString);
 
             TELCOVOICEMGR_UNLOCK()
 
@@ -2161,7 +2161,7 @@ BOOL TelcoVoiceMgrDml_InterworkList_MapList_SetParamStringValue(ANSC_HANDLE hIns
     {
         TELCOVOICEMGR_LOCK_OR_EXIT()
 
-        AnscCopyString(pHEAD->Alias,pString);
+        TELCOVOICEMGR_COPY_STRING(pHEAD->Alias, pString);
 
         TELCOVOICEMGR_UNLOCK()
 

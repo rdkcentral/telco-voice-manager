@@ -93,7 +93,7 @@ ANSC_STATUS ssp_Mbi_MessageBusEngage(char *component_id, char *config_file, char
 
     CcspTraceInfo(("INFO: bus_handle: 0x%8x \n", bus_handle));
     g_MessageBusHandle_Irep = bus_handle;
-    AnscCopyString(g_SubSysPrefix_Irep, g_Subsystem);
+    snprintf(g_SubSysPrefix_Irep, sizeof(g_SubSysPrefix_Irep), "%s", g_Subsystem);
 
     CCSP_Msg_SleepInMilliSeconds(1000);
 

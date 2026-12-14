@@ -399,17 +399,17 @@ LONG PrefixInfo_GetParamStringValue(ANSC_HANDLE hInsContext, char* ParamName, ch
             {
                 if (strcmp(ParamName, "Alias") == 0)
                 {
-                    AnscCopyString(pValue, pPrefixInfo->Alias);
+                    TelcoVoiceMgr_CopyString(pValue, *pUlSize, pPrefixInfo->Alias);
                     ret = 0;
                 }
                 else if (strcmp(ParamName, "FacilityAction") == 0)
                 {
-                    AnscCopyString(pValue, pPrefixInfo->FacilityAction);
+                    TelcoVoiceMgr_CopyString(pValue, *pUlSize, pPrefixInfo->FacilityAction);
                     ret = 0;
                 }
                 else if (strcmp(ParamName, "FacilityActionArgument") == 0)
                 {
-                    AnscCopyString(pValue, pPrefixInfo->FacilityActionArgument);
+                    TelcoVoiceMgr_CopyString(pValue, *pUlSize, pPrefixInfo->FacilityActionArgument);
                     ret = 0;
                 }
                 else
@@ -478,22 +478,22 @@ BOOL PrefixInfo_SetParamStringValue(ANSC_HANDLE hInsContext, char* ParamName, ch
             {
                 if (strcmp(ParamName, "Alias") == 0)
                 {
-                    AnscCopyString(pPrefixInfo->Alias, pString); 
+                    TELCOVOICEMGR_COPY_STRING(pPrefixInfo->Alias, pString); 
                     ret = TRUE;
                 }
                 else if (strcmp(ParamName, "PrefixRange") == 0)
                 {
-                    AnscCopyString(pPrefixInfo->PrefixRange, pString); 
+                    TELCOVOICEMGR_COPY_STRING(pPrefixInfo->PrefixRange, pString); 
                     ret = TRUE;
                 }
                 else if (strcmp(ParamName, "FacilityAction") == 0)
                 {
-                    AnscCopyString(pPrefixInfo->FacilityAction, pString); 
+                    TELCOVOICEMGR_COPY_STRING(pPrefixInfo->FacilityAction, pString); 
                     ret = TRUE;
                 }
                 else if (strcmp(ParamName, "FacilityActionArgument") == 0)
                 {
-                    AnscCopyString(pPrefixInfo->FacilityActionArgument, pString); 
+                    TELCOVOICEMGR_COPY_STRING(pPrefixInfo->FacilityActionArgument, pString); 
                     ret = TRUE;
                 }
                 else

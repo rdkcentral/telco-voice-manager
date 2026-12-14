@@ -510,32 +510,32 @@ ULONG TelcoVoiceMgrDml_ISDN_BRIList_GetParamStringValue(ANSC_HANDLE hInsContext,
 
     if (strcmp(ParamName, "ToneEventProfile") == 0)
     {
-        AnscCopyString(pValue,pHEAD->ToneEventProfile);
+        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->ToneEventProfile);
         ret = 0;
     }
     else if (strcmp(ParamName, "OutboundOnlyBChannels") == 0)
     {
-        AnscCopyString(pValue,pHEAD->OutboundOnlyBChannels);
+        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->OutboundOnlyBChannels);
         ret = 0;
     }
     else if (strcmp(ParamName, "Name") == 0)
     {
-        AnscCopyString(pValue,pHEAD->Name);
+        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->Name);
         ret = 0;
     }
     else if (strcmp(ParamName, "InboundOnlyBChannels") == 0)
     {
-        AnscCopyString(pValue,pHEAD->InboundOnlyBChannels);
+        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->InboundOnlyBChannels);
         ret = 0;
     }
     else if (strcmp(ParamName, "BidirectionalBChannels") == 0)
     {
-        AnscCopyString(pValue,pHEAD->BidirectionalBChannels);
+        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->BidirectionalBChannels);
         ret = 0;
     }
     else if (strcmp(ParamName, "Alias") == 0)
     {
-        AnscCopyString(pValue,pHEAD->Alias);
+        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->Alias);
         ret = 0;
     }
     else
@@ -622,7 +622,7 @@ BOOL TelcoVoiceMgrDml_ISDN_BRIList_SetParamStringValue(ANSC_HANDLE hInsContext, 
         {
             TELCOVOICEMGR_LOCK_OR_EXIT()
 
-            AnscCopyString(pHEAD->ToneEventProfile, pString);
+            TELCOVOICEMGR_COPY_STRING(pHEAD->ToneEventProfile, pString);
 
             TELCOVOICEMGR_UNLOCK()
 
@@ -637,7 +637,7 @@ BOOL TelcoVoiceMgrDml_ISDN_BRIList_SetParamStringValue(ANSC_HANDLE hInsContext, 
         {
             TELCOVOICEMGR_LOCK_OR_EXIT()
 
-            AnscCopyString(pHEAD->OutboundOnlyBChannels, pString);
+            TELCOVOICEMGR_COPY_STRING(pHEAD->OutboundOnlyBChannels, pString);
 
             TELCOVOICEMGR_UNLOCK()
 
@@ -652,7 +652,7 @@ BOOL TelcoVoiceMgrDml_ISDN_BRIList_SetParamStringValue(ANSC_HANDLE hInsContext, 
         {
             TELCOVOICEMGR_LOCK_OR_EXIT()
 
-            AnscCopyString(pHEAD->InboundOnlyBChannels, pString);
+            TELCOVOICEMGR_COPY_STRING(pHEAD->InboundOnlyBChannels, pString);
 
             TELCOVOICEMGR_UNLOCK()
 
@@ -667,7 +667,7 @@ BOOL TelcoVoiceMgrDml_ISDN_BRIList_SetParamStringValue(ANSC_HANDLE hInsContext, 
         {
             TELCOVOICEMGR_LOCK_OR_EXIT()
 
-            AnscCopyString(pHEAD->InboundOnlyBChannels, pString);
+            TELCOVOICEMGR_COPY_STRING(pHEAD->InboundOnlyBChannels, pString);
 
             TELCOVOICEMGR_UNLOCK()
 
@@ -678,7 +678,7 @@ BOOL TelcoVoiceMgrDml_ISDN_BRIList_SetParamStringValue(ANSC_HANDLE hInsContext, 
     {
         TELCOVOICEMGR_LOCK_OR_EXIT()
 
-        AnscCopyString(pHEAD->Alias, pString);
+        TELCOVOICEMGR_COPY_STRING(pHEAD->Alias, pString);
 
         TELCOVOICEMGR_UNLOCK()
 
@@ -1541,32 +1541,32 @@ ULONG TelcoVoiceMgrDml_ISDN_PRIList_GetParamStringValue(ANSC_HANDLE hInsContext,
 
     if (strcmp(ParamName, "ToneEventProfile") == 0)
     {
-        AnscCopyString(pValue,pHEAD->ToneEventProfile);
+        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->ToneEventProfile);
         ret = 0;
     }
     else if (strcmp(ParamName, "OutboundOnlyBChannels") == 0)
     {
-        AnscCopyString(pValue,pHEAD->OutboundOnlyBChannels);
+        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->OutboundOnlyBChannels);
         ret = 0;
     }
     else if (strcmp(ParamName, "Name") == 0)
     {
-        AnscCopyString(pValue,pHEAD->Name);
+        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->Name);
         ret = 0;
     }
     else if (strcmp(ParamName, "InboundOnlyBChannels") == 0)
     {
-        AnscCopyString(pValue,pHEAD->InboundOnlyBChannels);
+        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->InboundOnlyBChannels);
         ret = 0;
     }
     else if (strcmp(ParamName, "BidirectionalBChannels") == 0)
     {
-        AnscCopyString(pValue,pHEAD->BidirectionalBChannels);
+        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->BidirectionalBChannels);
         ret = 0;
     }
     else if (strcmp(ParamName, "Alias") == 0)
     {
-        AnscCopyString(pValue,pHEAD->Alias);
+        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->Alias);
         ret = 0;
     }
     else
@@ -1653,7 +1653,7 @@ BOOL TelcoVoiceMgrDml_ISDN_PRIList_SetParamStringValue(ANSC_HANDLE hInsContext, 
         {
             TELCOVOICEMGR_LOCK_OR_EXIT()
 
-            AnscCopyString(pHEAD->ToneEventProfile,pString);
+            TELCOVOICEMGR_COPY_STRING(pHEAD->ToneEventProfile, pString);
 
             TELCOVOICEMGR_UNLOCK()
 
@@ -1668,7 +1668,7 @@ BOOL TelcoVoiceMgrDml_ISDN_PRIList_SetParamStringValue(ANSC_HANDLE hInsContext, 
         {
             TELCOVOICEMGR_LOCK_OR_EXIT()
 
-            AnscCopyString(pHEAD->OutboundOnlyBChannels,pString);
+            TELCOVOICEMGR_COPY_STRING(pHEAD->OutboundOnlyBChannels, pString);
 
             TELCOVOICEMGR_UNLOCK()
 
@@ -1683,7 +1683,7 @@ BOOL TelcoVoiceMgrDml_ISDN_PRIList_SetParamStringValue(ANSC_HANDLE hInsContext, 
         {
             TELCOVOICEMGR_LOCK_OR_EXIT()
 
-            AnscCopyString(pHEAD->InboundOnlyBChannels,pString);
+            TELCOVOICEMGR_COPY_STRING(pHEAD->InboundOnlyBChannels, pString);
 
             TELCOVOICEMGR_UNLOCK()
 
@@ -1698,7 +1698,7 @@ BOOL TelcoVoiceMgrDml_ISDN_PRIList_SetParamStringValue(ANSC_HANDLE hInsContext, 
         {
             TELCOVOICEMGR_LOCK_OR_EXIT()
 
-            AnscCopyString(pHEAD->BidirectionalBChannels,pString);
+            TELCOVOICEMGR_COPY_STRING(pHEAD->BidirectionalBChannels, pString);
 
             TELCOVOICEMGR_UNLOCK()
 
@@ -1709,7 +1709,7 @@ BOOL TelcoVoiceMgrDml_ISDN_PRIList_SetParamStringValue(ANSC_HANDLE hInsContext, 
     {
         TELCOVOICEMGR_LOCK_OR_EXIT()
 
-        AnscCopyString(pHEAD->Alias,pString);
+        TELCOVOICEMGR_COPY_STRING(pHEAD->Alias, pString);
 
         TELCOVOICEMGR_UNLOCK()
 

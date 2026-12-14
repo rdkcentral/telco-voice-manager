@@ -80,7 +80,7 @@ ULONG TelcoVoiceMgrDml_POTS_GetParamStringValue(ANSC_HANDLE hInsContext, char* P
 
     if (strcmp(ParamName, "Region") == 0)
     {
-        AnscCopyString(pValue,pHEAD->Region);
+        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->Region);
         ret = 0;
     }
     else
@@ -161,7 +161,7 @@ BOOL TelcoVoiceMgrDml_POTS_SetParamStringValue(ANSC_HANDLE hInsContext, char* Pa
         {
             TELCOVOICEMGR_LOCK_OR_EXIT()
 
-            AnscCopyString(pHEAD->Region, pString);
+            TELCOVOICEMGR_COPY_STRING(pHEAD->Region, pString);
 
             TELCOVOICEMGR_UNLOCK()
 
@@ -652,17 +652,17 @@ ULONG TelcoVoiceMgrDml_POTS_FXOList_GetParamStringValue(ANSC_HANDLE hInsContext,
 
     if (strcmp(ParamName, "ToneEventProfile") == 0)
     {
-        AnscCopyString(pValue,pHEAD->ToneEventProfile);
+        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->ToneEventProfile);
         ret = 0;
     }
     else if (strcmp(ParamName, "Name") == 0)
     {
-        AnscCopyString(pValue,pHEAD->Name);
+        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->Name);
         ret = 0;
     }
     else if (strcmp(ParamName, "Alias") == 0)
     {
-        AnscCopyString(pValue,pHEAD->Alias);
+        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->Alias);
         ret = 0;
     }
     else
@@ -748,7 +748,7 @@ BOOL TelcoVoiceMgrDml_POTS_FXOList_SetParamStringValue(ANSC_HANDLE hInsContext, 
         {
             TELCOVOICEMGR_LOCK_OR_EXIT()
 
-            AnscCopyString(pHEAD->ToneEventProfile,pString);
+            TELCOVOICEMGR_COPY_STRING(pHEAD->ToneEventProfile, pString);
 
             TELCOVOICEMGR_UNLOCK()
 
@@ -763,7 +763,7 @@ BOOL TelcoVoiceMgrDml_POTS_FXOList_SetParamStringValue(ANSC_HANDLE hInsContext, 
         {
             TELCOVOICEMGR_LOCK_OR_EXIT()
 
-            AnscCopyString(pHEAD->Name,pString);
+            TELCOVOICEMGR_COPY_STRING(pHEAD->Name, pString);
 
             TELCOVOICEMGR_UNLOCK()
 
@@ -774,7 +774,7 @@ BOOL TelcoVoiceMgrDml_POTS_FXOList_SetParamStringValue(ANSC_HANDLE hInsContext, 
     {
         TELCOVOICEMGR_LOCK_OR_EXIT()
 
-        AnscCopyString(pHEAD->Alias,pString);
+        TELCOVOICEMGR_COPY_STRING(pHEAD->Alias, pString);
 
         TELCOVOICEMGR_UNLOCK()
 
@@ -1676,17 +1676,17 @@ ULONG TelcoVoiceMgrDml_POTS_FXSList_GetParamStringValue(ANSC_HANDLE hInsContext,
 
     if (strcmp(ParamName, "ToneEventProfile") == 0)
     {
-        AnscCopyString(pValue,pHEAD->ToneEventProfile);
+        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->ToneEventProfile);
         ret = 0;
     }
     else if (strcmp(ParamName, "Name") == 0)
     {
-        AnscCopyString(pValue,pHEAD->Name);
+        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->Name);
         ret = 0;
     }
     else if (strcmp(ParamName, "Alias") == 0)
     {
-        AnscCopyString(pValue,pHEAD->Alias);
+        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->Alias);
         ret = 0;
     }
     else
@@ -1773,7 +1773,7 @@ BOOL TelcoVoiceMgrDml_POTS_FXSList_SetParamStringValue(ANSC_HANDLE hInsContext, 
         {
             TELCOVOICEMGR_LOCK_OR_EXIT()
 
-            AnscCopyString(pHEAD->ToneEventProfile,pString);
+            TELCOVOICEMGR_COPY_STRING(pHEAD->ToneEventProfile, pString);
 
             TELCOVOICEMGR_UNLOCK()
 
@@ -1784,7 +1784,7 @@ BOOL TelcoVoiceMgrDml_POTS_FXSList_SetParamStringValue(ANSC_HANDLE hInsContext, 
     {
             TELCOVOICEMGR_LOCK_OR_EXIT()
 
-            AnscCopyString(pHEAD->Alias,pString);
+            TELCOVOICEMGR_COPY_STRING(pHEAD->Alias, pString);
 
             TELCOVOICEMGR_UNLOCK()
 
@@ -2874,12 +2874,12 @@ ULONG TelcoVoiceMgrDml_POTS_Ringer_EventList_GetParamStringValue(ANSC_HANDLE hIn
 
     if (strcmp(ParamName, "Cadence") == 0)
     {
-        AnscCopyString(pValue,pHEAD->Cadence);
+        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->Cadence);
         ret = 0;
     }
     else if (strcmp(ParamName, "Alias") == 0)
     {
-        AnscCopyString(pValue,pHEAD->Alias);
+        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->Alias);
         ret = 0;
     }
     else
@@ -2967,7 +2967,7 @@ BOOL TelcoVoiceMgrDml_POTS_Ringer_EventList_SetParamStringValue(ANSC_HANDLE hIns
         {
             TELCOVOICEMGR_LOCK_OR_EXIT()
 
-            AnscCopyString(pHEAD->Cadence,pString);
+            TELCOVOICEMGR_COPY_STRING(pHEAD->Cadence, pString);
 
             TELCOVOICEMGR_UNLOCK()
 
@@ -2978,7 +2978,7 @@ BOOL TelcoVoiceMgrDml_POTS_Ringer_EventList_SetParamStringValue(ANSC_HANDLE hIns
     {
         TELCOVOICEMGR_LOCK_OR_EXIT()
 
-        AnscCopyString(pHEAD->Alias,pString);
+        TELCOVOICEMGR_COPY_STRING(pHEAD->Alias, pString);
 
         TELCOVOICEMGR_UNLOCK()
 

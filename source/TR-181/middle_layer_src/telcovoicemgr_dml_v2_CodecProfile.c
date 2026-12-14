@@ -217,17 +217,17 @@ ULONG TelcoVoiceMgrDml_CodecProfileList_GetParamStringValue(ANSC_HANDLE hInsCont
 
     if (strcmp(ParamName, "PacketizationPeriod") == 0)
     {
-        AnscCopyString(pValue,pHEAD->PacketizationPeriod);
+        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->PacketizationPeriod);
         ret = 0;
     }
     else if (strcmp(ParamName, "Codec") == 0)
     {
-        AnscCopyString(pValue,pHEAD->Codec);
+        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->Codec);
         ret = 0;
     }
     else if (strcmp(ParamName, "Alias") == 0)
     {
-        AnscCopyString(pValue,pHEAD->Alias);
+        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->Alias);
         ret = 0;
     }
     else
@@ -313,7 +313,7 @@ BOOL TelcoVoiceMgrDml_CodecProfileList_SetParamStringValue(ANSC_HANDLE hInsConte
         {
             TELCOVOICEMGR_LOCK_OR_EXIT()
 
-            AnscCopyString(pHEAD->PacketizationPeriod,pString);
+            TELCOVOICEMGR_COPY_STRING(pHEAD->PacketizationPeriod, pString);
 
             TELCOVOICEMGR_UNLOCK()
 
@@ -324,7 +324,7 @@ BOOL TelcoVoiceMgrDml_CodecProfileList_SetParamStringValue(ANSC_HANDLE hInsConte
     {
         TELCOVOICEMGR_LOCK_OR_EXIT()
 
-        AnscCopyString(pHEAD->Codec,pString);
+        TELCOVOICEMGR_COPY_STRING(pHEAD->Codec, pString);
 
         TELCOVOICEMGR_UNLOCK()
 
@@ -334,7 +334,7 @@ BOOL TelcoVoiceMgrDml_CodecProfileList_SetParamStringValue(ANSC_HANDLE hInsConte
     {
         TELCOVOICEMGR_LOCK_OR_EXIT()
 
-        AnscCopyString(pHEAD->Alias,pString);
+        TELCOVOICEMGR_COPY_STRING(pHEAD->Alias, pString);
 
         TELCOVOICEMGR_UNLOCK()
 

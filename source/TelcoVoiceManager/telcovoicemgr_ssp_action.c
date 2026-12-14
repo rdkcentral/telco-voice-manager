@@ -110,7 +110,7 @@ ANSC_STATUS ssp_create()
         }
         else
         {
-            AnscCopyString(pSsdCcdIf->Name, CCSP_CCD_INTERFACE_NAME);
+            snprintf(pSsdCcdIf->Name, sizeof(pSsdCcdIf->Name), "%s", CCSP_CCD_INTERFACE_NAME);
 
             pSsdCcdIf->InterfaceId              = CCSP_CCD_INTERFACE_ID;
             pSsdCcdIf->hOwnerContext            = NULL;
@@ -143,7 +143,7 @@ ANSC_STATUS ssp_create()
         }
         else
         {
-            AnscCopyString(pDslhLcbIf->Name, CCSP_LIBCBK_INTERFACE_NAME);
+            snprintf(pDslhLcbIf->Name, sizeof(pDslhLcbIf->Name), "%s", CCSP_LIBCBK_INTERFACE_NAME);
 
             pDslhLcbIf->InterfaceId              = CCSP_LIBCBK_INTERFACE_ID;
             pDslhLcbIf->hOwnerContext            = NULL;

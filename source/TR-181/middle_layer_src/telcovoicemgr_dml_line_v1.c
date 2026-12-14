@@ -459,7 +459,7 @@ LONG Line_GetParamStringValue(ANSC_HANDLE hInsContext, char* ParamName, char* pV
                     snprintf(buf, sizeof(buf), "%s", pLine->DirectoryNumber);
                     if ( AnscSizeOfString(buf) < *pUlSize)
                     {
-                        AnscCopyString(pValue, buf);
+                        TelcoVoiceMgr_CopyString(pValue, *pUlSize, buf);
                         ret = 0;
                     }
                     else
@@ -480,7 +480,7 @@ LONG Line_GetParamStringValue(ANSC_HANDLE hInsContext, char* ParamName, char* pV
                         snprintf(buf, sizeof(buf), "%s",  req_param.value);
                         if ( AnscSizeOfString(buf) < *pUlSize)
                         {
-                            AnscCopyString(pValue, buf);
+                            TelcoVoiceMgr_CopyString(pValue, *pUlSize, buf);
                             ret = 0;
                         }
                         else
@@ -501,7 +501,7 @@ LONG Line_GetParamStringValue(ANSC_HANDLE hInsContext, char* ParamName, char* pV
                     snprintf(buf, sizeof(buf), "%s", pLine->Alias);
                     if ( AnscSizeOfString(buf) < *pUlSize)
                     {
-                        AnscCopyString(pValue, buf);
+                        TelcoVoiceMgr_CopyString(pValue, *pUlSize, buf);
                         ret = 0;
                     }
                     else
@@ -515,7 +515,7 @@ LONG Line_GetParamStringValue(ANSC_HANDLE hInsContext, char* ParamName, char* pV
                     snprintf(buf, sizeof(buf), "%s", pLine->PhyReferenceList);
                     if ( AnscSizeOfString(buf) < *pUlSize)
                     {
-                        AnscCopyString(pValue, buf);
+                        TelcoVoiceMgr_CopyString(pValue, *pUlSize, buf);
                         ret = 0;
                     }
                     else
@@ -602,7 +602,7 @@ BOOL Line_SetParamStringValue(ANSC_HANDLE hInsContext, char* ParamName, char* pS
                         TELCOVOICEMGR_DML_DATA* pTelcoVoiceMgrDmlData = TelcoVoiceMgrDmlGetDataLocked();
                         if(pTelcoVoiceMgrDmlData != NULL)
                         {
-                            AnscCopyString(pLine->DirectoryNumber, pString);
+                            TELCOVOICEMGR_COPY_STRING(pLine->DirectoryNumber, pString);
                             TelcoVoiceMgrDmlGetDataRelease(pTelcoVoiceMgrDmlData);
                             return TRUE;
                         }
@@ -2762,34 +2762,34 @@ LONG CallingFeatures_GetParamStringValue(ANSC_HANDLE hInsContext, char* ParamNam
 
     if (strcmp(ParamName, "CallerIDName") == 0)
     {
-        AnscCopyString(pValue, pLine->LineCallingFeaturesObj.CallerIDName);
+        TelcoVoiceMgr_CopyString(pValue, *pUlSize, pLine->LineCallingFeaturesObj.CallerIDName);
     }
     else if (strcmp(ParamName, "CallWaitingStatus") == 0)
     {
         switch( pLine->LineCallingFeaturesObj.CallWaitingStatus )
         {
             case VOICE_CW_STATE_DISABLED:
-                AnscCopyString(pValue, "Disabled");
+                TelcoVoiceMgr_CopyString(pValue, *pUlSize, "Disabled");
                 break;
 
             case VOICE_CW_STATE_IDLE:
-                AnscCopyString(pValue, "Idle");
+                TelcoVoiceMgr_CopyString(pValue, *pUlSize, "Idle");
                 break;
 
             case VOICE_CW_STATE_SECONDARY_RINGING:
-                AnscCopyString(pValue, "Ringing");
+                TelcoVoiceMgr_CopyString(pValue, *pUlSize, "Ringing");
                 break;
 
             case VOICE_CW_STATE_SECONDARY_CONNECTING:
-                AnscCopyString(pValue, "Connecting");
+                TelcoVoiceMgr_CopyString(pValue, *pUlSize, "Connecting");
                 break;
 
             case VOICE_CW_STATE_SECONDARY_CONNECTED:
-                AnscCopyString(pValue, "Connected");
+                TelcoVoiceMgr_CopyString(pValue, *pUlSize, "Connected");
                 break;
 
             default:
-                AnscCopyString(pValue, "");
+                TelcoVoiceMgr_CopyString(pValue, *pUlSize, "");
                 break;
         }
     }
@@ -2798,45 +2798,45 @@ LONG CallingFeatures_GetParamStringValue(ANSC_HANDLE hInsContext, char* ParamNam
         switch( pLine->LineCallingFeaturesObj.ConferenceCallingStatus )
         {
             case VOICE_CONFERENCE_CALLING_STATE_DISABLED:
-                AnscCopyString(pValue, "Disabled");
+                TelcoVoiceMgr_CopyString(pValue, *pUlSize, "Disabled");
                 break;
 
             case VOICE_CONFERENCE_CALLING_STATE_IDLE:
-                AnscCopyString(pValue, "Idle");
+                TelcoVoiceMgr_CopyString(pValue, *pUlSize, "Idle");
                 break;
 
             case VOICE_CONFERENCE_CALLING_STATE_SECONDARY_RINGING:
-                AnscCopyString(pValue, "Ringing");
+                TelcoVoiceMgr_CopyString(pValue, *pUlSize, "Ringing");
                 break;
 
             case VOICE_CONFERENCE_CALLING_STATE_SECONDARY_CONNECTING:
-                AnscCopyString(pValue, "Connecting");
+                TelcoVoiceMgr_CopyString(pValue, *pUlSize, "Connecting");
                 break;
 
             case VOICE_CONFERENCE_CALLING_STATE_SECONDARY_CONNECTED:
-                AnscCopyString(pValue, "Connected");
+                TelcoVoiceMgr_CopyString(pValue, *pUlSize, "Connected");
                 break;
 
             case VOICE_CONFERENCE_CALLING_STATE_IN_CONFERENCE_CALL:
-                AnscCopyString(pValue, "In Call");
+                TelcoVoiceMgr_CopyString(pValue, *pUlSize, "In Call");
                 break;
 
             default:
-                AnscCopyString(pValue, "");
+                TelcoVoiceMgr_CopyString(pValue, *pUlSize, "");
                 break;
         }
     }
     else if (strcmp(ParamName, "CallForwardOnBusyNumber") == 0)
     {
-        AnscCopyString(pValue, pLine->LineCallingFeaturesObj.CallForwardOnBusyNumber);
+        TelcoVoiceMgr_CopyString(pValue, *pUlSize, pLine->LineCallingFeaturesObj.CallForwardOnBusyNumber);
     }
     else if (strcmp(ParamName, "CallForwardUnconditionalNumber") == 0)
     {
-        AnscCopyString(pValue, pLine->LineCallingFeaturesObj.CallForwardUnconditionalNumber);
+        TelcoVoiceMgr_CopyString(pValue, *pUlSize, pLine->LineCallingFeaturesObj.CallForwardUnconditionalNumber);
     }
     else if (strcmp(ParamName, "CallForwardOnNoAnswerNumber") == 0)
     {
-        AnscCopyString(pValue, pLine->LineCallingFeaturesObj.CallForwardOnNoAnswerNumber);
+        TelcoVoiceMgr_CopyString(pValue, *pUlSize, pLine->LineCallingFeaturesObj.CallForwardOnNoAnswerNumber);
     }
     else
     {
@@ -3293,7 +3293,7 @@ LONG LineSIP_GetParamStringValue(ANSC_HANDLE hInsContext, char* ParamName, char*
                         snprintf(buf, sizeof(buf), "%s", pLine->LineSipObj.AuthUserName);
                         if ( AnscSizeOfString(buf) < *pUlSize)
                         {
-                            AnscCopyString(pValue, buf);
+                            TelcoVoiceMgr_CopyString(pValue, *pUlSize, buf);
                             ret = 0;
                         }
                         else
@@ -3312,7 +3312,7 @@ LONG LineSIP_GetParamStringValue(ANSC_HANDLE hInsContext, char* ParamName, char*
                         snprintf(buf, sizeof(buf), "%s", pLine->LineSipObj.URI);
                         if ( AnscSizeOfString(buf) < *pUlSize)
                         {
-                            AnscCopyString(pValue, buf);
+                            TelcoVoiceMgr_CopyString(pValue, *pUlSize, buf);
                             ret = 0;
                         }
                         else
@@ -3403,7 +3403,7 @@ BOOL LineSIP_SetParamStringValue(ANSC_HANDLE hInsContext, char* ParamName, char*
                             TELCOVOICEMGR_DML_DATA* pTelcoVoiceMgrDmlData = TelcoVoiceMgrDmlGetDataLocked();
                             if(pTelcoVoiceMgrDmlData != NULL)
                             {
-                                AnscCopyString(pLine->LineSipObj.AuthUserName, pString);
+                                TELCOVOICEMGR_COPY_STRING(pLine->LineSipObj.AuthUserName, pString);
                                 TelcoVoiceMgrDmlGetDataRelease(pTelcoVoiceMgrDmlData);
                                 return TRUE;
                             }
@@ -3420,7 +3420,7 @@ BOOL LineSIP_SetParamStringValue(ANSC_HANDLE hInsContext, char* ParamName, char*
                             TELCOVOICEMGR_DML_DATA* pTelcoVoiceMgrDmlData = TelcoVoiceMgrDmlGetDataLocked();
                             if(pTelcoVoiceMgrDmlData != NULL)
                             {
-                                AnscCopyString(pLine->LineSipObj.AuthPassword, pString);
+                                TELCOVOICEMGR_COPY_STRING(pLine->LineSipObj.AuthPassword, pString);
                                 TelcoVoiceMgrDmlGetDataRelease(pTelcoVoiceMgrDmlData);
                                 return TRUE;
                             }
@@ -3436,7 +3436,7 @@ BOOL LineSIP_SetParamStringValue(ANSC_HANDLE hInsContext, char* ParamName, char*
                             TELCOVOICEMGR_DML_DATA* pTelcoVoiceMgrDmlData = TelcoVoiceMgrDmlGetDataLocked();
                             if(pTelcoVoiceMgrDmlData != NULL)
                             {
-                                AnscCopyString(pLine->LineSipObj.URI, pString);
+                                TELCOVOICEMGR_COPY_STRING(pLine->LineSipObj.URI, pString);
                                 TelcoVoiceMgrDmlGetDataRelease(pTelcoVoiceMgrDmlData);
                                 return TRUE;
                             }
@@ -3583,12 +3583,12 @@ LONG Event_GetParamStringValue(ANSC_HANDLE hInsContext, char* ParamName, char* p
     LONG ret = -1;
     if (strcmp(ParamName, "Alias") == 0)
     {
-        AnscCopyString(pValue, "");
+        TelcoVoiceMgr_CopyString(pValue, *pUlSize, "");
         return 0;
     }
     else if (strcmp(ParamName, "Function") == 0)
     {
-        AnscCopyString(pValue, "");
+        TelcoVoiceMgr_CopyString(pValue, *pUlSize, "");
         return 0;
     }
     else
@@ -3749,17 +3749,17 @@ LONG Description_GetParamStringValue(ANSC_HANDLE hInsContext, char* ParamName, c
     LONG ret = -1;
     if (strcmp(ParamName, "Alias") == 0)
     {
-        AnscCopyString(pValue, "");
+        TelcoVoiceMgr_CopyString(pValue, *pUlSize, "");
         return 0;
     }
     else if (strcmp(ParamName, "RingName") == 0)
     {
-        AnscCopyString(pValue, "");
+        TelcoVoiceMgr_CopyString(pValue, *pUlSize, "");
         return 0;
     }
     else if (strcmp(ParamName, "RingFile") == 0)
     {
-        AnscCopyString(pValue, "");
+        TelcoVoiceMgr_CopyString(pValue, *pUlSize, "");
         return 0;
     }
     else
@@ -3943,17 +3943,17 @@ LONG List_GetParamStringValue(ANSC_HANDLE hInsContext, char* ParamName, char* pV
     LONG ret = -1;
     if (strcmp(ParamName, "Alias") == 0)
     {
-        AnscCopyString(pValue, "");
+        TelcoVoiceMgr_CopyString(pValue, *pUlSize, "");
         return 0;
     }
     else if (strcmp(ParamName, "Codec") == 0)
     {
-        AnscCopyString(pValue, "");
+        TelcoVoiceMgr_CopyString(pValue, *pUlSize, "");
         return 0;
     }
     else if (strcmp(ParamName, "PacketizationPeriod") == 0)
     {
-        AnscCopyString(pValue, "");
+        TelcoVoiceMgr_CopyString(pValue, *pUlSize, "");
         return 0;
     }
     else
@@ -4139,7 +4139,7 @@ LONG Pattern_GetParamStringValue(ANSC_HANDLE hInsContext, char* ParamName, char*
     ULONG ret = 1;
     if (strcmp(ParamName, "Alias") == 0)
     {
-        AnscCopyString(pValue, "");
+        TelcoVoiceMgr_CopyString(pValue, *pUlSize, "");
         return 0;
     }
     else
@@ -4353,12 +4353,12 @@ LONG LineCodec_GetParamStringValue(ANSC_HANDLE hInsContext, char* ParamName, cha
     LONG ret = -1;
     if (strcmp(ParamName, "TransmitCodec") == 0)
     {
-        AnscCopyString(pValue, "");
+        TelcoVoiceMgr_CopyString(pValue, *pUlSize, "");
         return 0;
     }
     else if (strcmp(ParamName, "ReceiveCodec") == 0)
     {
-        AnscCopyString(pValue, "");
+        TelcoVoiceMgr_CopyString(pValue, *pUlSize, "");
         return 0;
     }
     else
@@ -4449,22 +4449,22 @@ LONG EventSubscribe_GetParamStringValue(ANSC_HANDLE hInsContext, char* ParamName
     LONG ret = -1;
     if (strcmp(ParamName, "Alias") == 0)
     {
-        AnscCopyString(pValue, "");
+        TelcoVoiceMgr_CopyString(pValue, *pUlSize, "");
         ret  = 0;
     }
     else if (strcmp(ParamName, "Event") == 0)
     {
-        AnscCopyString(pValue, "");
+        TelcoVoiceMgr_CopyString(pValue, *pUlSize, "");
         ret = 0;
     }
     else if (strcmp(ParamName, "AuthUserName") == 0)
     {
-        AnscCopyString(pValue, "");
+        TelcoVoiceMgr_CopyString(pValue, *pUlSize, "");
         ret = 0;
     }
     else if (strcmp(ParamName, "AuthPassword") == 0)
     {
-        AnscCopyString(pValue, "");
+        TelcoVoiceMgr_CopyString(pValue, *pUlSize, "");
         ret = 0;
     }
     else
@@ -4564,12 +4564,12 @@ LONG Session_GetParamStringValue(ANSC_HANDLE hInsContext, char* ParamName, char*
 
     if (strcmp(ParamName, "SessionStartTime") == 0)
     {
-        AnscCopyString(pValue, "");
+        TelcoVoiceMgr_CopyString(pValue, *pUlSize, "");
         ret = 0;
     }
     else if (strcmp(ParamName, "FarEndIPAddress") == 0)
     {
-        AnscCopyString(pValue, "");
+        TelcoVoiceMgr_CopyString(pValue, *pUlSize, "");
         ret = 0;
     }
     else
@@ -4585,7 +4585,7 @@ LONG LineMGCP_GetParamStringValue(ANSC_HANDLE hInsContext, char* ParamName, char
     PTELCOVOICEMGR_DML_LINE_SESSION pSession = NULL;
     if (strcmp(ParamName, "LineName") == 0)
     {
-        AnscCopyString(pValue, "");
+        TelcoVoiceMgr_CopyString(pValue, *pUlSize, "");
         ret = 0;
     }
     else
@@ -4606,12 +4606,12 @@ LONG LineH323_GetParamStringValue(ANSC_HANDLE hInsContext, char* ParamName, char
     LONG ret = -1;
     if (strcmp(ParamName, "LineName") == 0)
     {
-        AnscCopyString(pValue, "");
+        TelcoVoiceMgr_CopyString(pValue, *pUlSize, "");
         ret = 0;
     }
     else if (strcmp(ParamName, "H323ID") == 0)
     {
-        AnscCopyString(pValue, "");
+        TelcoVoiceMgr_CopyString(pValue, *pUlSize, "");
         ret = 0;
     }
     else

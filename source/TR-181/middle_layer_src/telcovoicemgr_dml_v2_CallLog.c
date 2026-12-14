@@ -477,19 +477,19 @@ ULONG TelcoVoiceMgrDml_CallLogList_GetParamStringValue(ANSC_HANDLE hInsContext, 
     snprintf(req_param.name, sizeof(req_param.name), DML_VOICESERVICE_CALLLOG_PARAM_NAME"%s", uVsIndex, uCallLogIndex, ParamName);
     if (strcmp(ParamName, "UsedLine") == 0)
     {
-        AnscCopyString(pValue,pHEAD->UsedLine);
+        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->UsedLine);
         ret = 0;
     }
     else if (strcmp(ParamName, "UsedExtensions") == 0)
     {
-        AnscCopyString(pValue,pHEAD->UsedExtensions);
+        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->UsedExtensions);
         ret = 0;
     }
     else if (strcmp(ParamName, "Start") == 0)
     {
         if (ANSC_STATUS_SUCCESS == TelcoVoiceHal_GetSingleParameter(&req_param))
         {
-            AnscCopyString(pValue,req_param.value);
+            TelcoVoiceMgr_CopyString(pValue, *pulSize,req_param.value);
             ret = 0;
         }
         else
@@ -500,24 +500,24 @@ ULONG TelcoVoiceMgrDml_CallLogList_GetParamStringValue(ANSC_HANDLE hInsContext, 
     }
     else if (strcmp(ParamName, "Source") == 0)
     {
-        AnscCopyString(pValue,pHEAD->Source);
+        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->Source);
         ret = 0;
     }
     else if (strcmp(ParamName, "RemoteParty") == 0)
     {
-        AnscCopyString(pValue,pHEAD->RemoteParty);
+        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->RemoteParty);
         ret = 0;
     }
     else if (strcmp(ParamName, "Destination") == 0)
     {
-        AnscCopyString(pValue,pHEAD->Destination);
+        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->Destination);
         ret = 0;
     }
     else if (strcmp(ParamName, "CallingPartyNumber") == 0)
     {
         if (ANSC_STATUS_SUCCESS == TelcoVoiceHal_GetSingleParameter(&req_param))
         {
-            AnscCopyString(pValue,req_param.value);
+            TelcoVoiceMgr_CopyString(pValue, *pulSize,req_param.value);
             ret = 0;
         }
         else
@@ -530,7 +530,7 @@ ULONG TelcoVoiceMgrDml_CallLogList_GetParamStringValue(ANSC_HANDLE hInsContext, 
     {
         if (ANSC_STATUS_SUCCESS == TelcoVoiceHal_GetSingleParameter(&req_param))
         {
-            AnscCopyString(pValue,req_param.value);
+            TelcoVoiceMgr_CopyString(pValue, *pulSize,req_param.value);
             ret = 0;
         }
         else
@@ -541,7 +541,7 @@ ULONG TelcoVoiceMgrDml_CallLogList_GetParamStringValue(ANSC_HANDLE hInsContext, 
     }
     else if (strcmp(ParamName, "Alias") == 0)
     {
-        AnscCopyString(pValue,pHEAD->Alias);
+        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->Alias);
         ret = 0;
     }
     else
@@ -608,7 +608,7 @@ BOOL TelcoVoiceMgrDml_CallLogList_SetParamStringValue(ANSC_HANDLE hInsContext, c
     {
         TELCOVOICEMGR_LOCK_OR_EXIT()
 
-        AnscCopyString(pHEAD->Alias,pString);
+        TELCOVOICEMGR_COPY_STRING(pHEAD->Alias, pString);
 
         TELCOVOICEMGR_UNLOCK()
 
@@ -1445,7 +1445,7 @@ ULONG TelcoVoiceMgrDml_CallLogList_SessionList_GetParamStringValue(ANSC_HANDLE h
     {
         if (ANSC_STATUS_SUCCESS == TelcoVoiceHal_GetSingleParameter(&req_param))
         {
-            AnscCopyString(pValue,req_param.value);
+            TelcoVoiceMgr_CopyString(pValue, *pulSize,req_param.value);
             ret = 0;
         }
     }
@@ -1453,7 +1453,7 @@ ULONG TelcoVoiceMgrDml_CallLogList_SessionList_GetParamStringValue(ANSC_HANDLE h
     {
         if (ANSC_STATUS_SUCCESS == TelcoVoiceHal_GetSingleParameter(&req_param))
         {
-            AnscCopyString(pValue,req_param.value);
+            TelcoVoiceMgr_CopyString(pValue, *pulSize,req_param.value);
             ret = 0;
         }
     }
@@ -1733,7 +1733,7 @@ ULONG TelcoVoiceMgrDml_CallLogList_SessionList_source_RTP_GetParamStringValue(AN
     {
         if (ANSC_STATUS_SUCCESS == TelcoVoiceHal_GetSingleParameter(&req_param))
         {
-            AnscCopyString(pValue,req_param.value);
+            TelcoVoiceMgr_CopyString(pValue, *pulSize,req_param.value);
         }
         ret = 0;
     }
@@ -1982,7 +1982,7 @@ ULONG TelcoVoiceMgrDml_CallLogList_SessionList_source_DSP_RecvCodec_GetParamStri
 
     if (strcmp(ParamName, "Codec") == 0)
     {
-        AnscCopyString(pValue,pHEAD->Codec);
+        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->Codec);
         ret = 0;
     }
     else
@@ -2172,7 +2172,7 @@ ULONG TelcoVoiceMgrDml_CallLogList_SessionList_source_DSP_TXCodec_GetParamString
 
     if (strcmp(ParamName, "Codec") == 0)
     {
-        AnscCopyString(pValue,pHEAD->Codec);
+        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->Codec);
         ret = 0;
     }
     else
@@ -2294,17 +2294,17 @@ ULONG TelcoVoiceMgrDml_CallLogList_SessionList_source_VoiceQuality_GetParamStrin
 
     if (strcmp(ParamName, "WorstVoIPQualityIndicatorTimestamps") == 0)
     {
-        AnscCopyString(pValue,pHEAD->WorstVoIPQualityIndicatorTimestamps);
+        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->WorstVoIPQualityIndicatorTimestamps);
         ret = 0;
     }
     else if (strcmp(ParamName, "WorstVoIPQualityIndicatorsValues") == 0)
     {
-        AnscCopyString(pValue,pHEAD->WorstVoIPQualityIndicatorsValues);
+        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->WorstVoIPQualityIndicatorsValues);
         ret = 0;
     }
     else if (strcmp(ParamName, "VoIPQualityIndicator") == 0)
     {
-        AnscCopyString(pValue,pHEAD->VoIPQualityIndicator);
+        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->VoIPQualityIndicator);
         ret = 0;
     }
     else
@@ -2518,7 +2518,7 @@ ULONG TelcoVoiceMgrDml_CallLogList_SessionList_Dest_RTP_GetParamStringValue(ANSC
 
     if (strcmp(ParamName, "FarEndIPAddress") == 0)
     {
-        AnscCopyString(pValue,pHEAD->FarEndIPAddress);
+        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->FarEndIPAddress);
         ret = 0;
     }
     else
@@ -2754,7 +2754,7 @@ ULONG TelcoVoiceMgrDml_CallLogList_SessionList_Dest_DSP_RxCodec_GetParamStringVa
 
     if (strcmp(ParamName, "Codec") == 0)
     {
-        AnscCopyString(pValue,pHEAD->Codec);
+        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->Codec);
         ret = 0;
     }
     else
@@ -2945,7 +2945,7 @@ ULONG TelcoVoiceMgrDml_CallLogList_SessionList_Dest_DSP_TxCodec_GetParamStringVa
 
     if (strcmp(ParamName, "Codec") == 0)
     {
-        AnscCopyString(pValue,pHEAD->Codec);
+        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->Codec);
         ret = 0;
     }
     else
@@ -3068,17 +3068,17 @@ ULONG TelcoVoiceMgrDml_CallLogList_SessionList_Dest_VoiceQuality_GetParamStringV
 
     if (strcmp(ParamName, "WorstVoIPQualityIndicatorTimestamps") == 0)
     {
-        AnscCopyString(pValue,pHEAD->WorstVoIPQualityIndicatorTimestamps);
+        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->WorstVoIPQualityIndicatorTimestamps);
         ret = 0;
     }
     else if (strcmp(ParamName, "WorstVoIPQualityIndicatorsValues") == 0)
     {
-        AnscCopyString(pValue,pHEAD->WorstVoIPQualityIndicatorsValues);
+        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->WorstVoIPQualityIndicatorsValues);
         ret = 0;
     }
     else if (strcmp(ParamName, "VoIPQualityIndicator") == 0)
     {
-        AnscCopyString(pValue,pHEAD->VoIPQualityIndicator);
+        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->VoIPQualityIndicator);
         ret = 0;
     }
     else

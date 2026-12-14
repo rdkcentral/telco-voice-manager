@@ -432,22 +432,22 @@ ULONG TelcoVoiceMgrDml_TrunkList_GetParamStringValue(ANSC_HANDLE hInsContext, ch
 
     if (strcmp(ParamName, "Provider") == 0)
     {
-        AnscCopyString(pValue,pHEAD->Provider);
+        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->Provider);
         ret = 0;
     }
     else if (strcmp(ParamName, "Name") == 0)
     {
-        AnscCopyString(pValue,pHEAD->Name);
+        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->Name);
         ret = 0;
     }
     else if (strcmp(ParamName, "DDIRange") == 0)
     {
-        AnscCopyString(pValue,pHEAD->DDIRange);
+        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->DDIRange);
         ret = 0;
     }
     else if (strcmp(ParamName, "Alias") == 0)
     {
-        AnscCopyString(pValue,pHEAD->Alias);
+        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->Alias);
         ret = 0;
     }
     else
@@ -534,7 +534,7 @@ BOOL TelcoVoiceMgrDml_TrunkList_SetParamStringValue(ANSC_HANDLE hInsContext, cha
         {
             TELCOVOICEMGR_LOCK_OR_EXIT()
 
-            AnscCopyString(pHEAD->Provider,pString);
+            TELCOVOICEMGR_COPY_STRING(pHEAD->Provider, pString);
 
             TELCOVOICEMGR_UNLOCK()
 
@@ -549,7 +549,7 @@ BOOL TelcoVoiceMgrDml_TrunkList_SetParamStringValue(ANSC_HANDLE hInsContext, cha
         {
             TELCOVOICEMGR_LOCK_OR_EXIT()
 
-            AnscCopyString(pHEAD->Name,pString);
+            TELCOVOICEMGR_COPY_STRING(pHEAD->Name, pString);
 
             TELCOVOICEMGR_UNLOCK()
 
@@ -564,7 +564,7 @@ BOOL TelcoVoiceMgrDml_TrunkList_SetParamStringValue(ANSC_HANDLE hInsContext, cha
         {
             TELCOVOICEMGR_LOCK_OR_EXIT()
 
-            AnscCopyString(pHEAD->DDIRange,pString);
+            TELCOVOICEMGR_COPY_STRING(pHEAD->DDIRange, pString);
 
             TELCOVOICEMGR_UNLOCK()
 
@@ -575,7 +575,7 @@ BOOL TelcoVoiceMgrDml_TrunkList_SetParamStringValue(ANSC_HANDLE hInsContext, cha
     {
         TELCOVOICEMGR_LOCK_OR_EXIT()
 
-        AnscCopyString(pHEAD->Alias,pString);
+        TELCOVOICEMGR_COPY_STRING(pHEAD->Alias, pString);
 
         TELCOVOICEMGR_UNLOCK()
 

@@ -107,15 +107,15 @@ X_RDK_TelcoVoice_GetParamStringValue
     if (strcmp(ParamName, "Data") == 0)
     {
         /* Data value should be empty for all get */
-        AnscCopyString(pValue,"");
+        TelcoVoiceMgr_CopyString(pValue, *pUlSize,"");
         return 0;
     }
     if (strcmp(ParamName, "DatamodelVersion") == 0)
     {
 #ifdef FEATURE_RDKB_VOICE_DM_TR104_V2
-        AnscCopyString(pValue,"TR104V2");
+        TelcoVoiceMgr_CopyString(pValue, *pUlSize,"TR104V2");
 #else
-        AnscCopyString(pValue,"TR104V1");
+        TelcoVoiceMgr_CopyString(pValue, *pUlSize,"TR104V1");
 #endif
         return 0;
     }

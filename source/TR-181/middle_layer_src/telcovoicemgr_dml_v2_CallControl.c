@@ -497,22 +497,22 @@ ULONG TelcoVoiceMgrDml_CallControl_LineList_GetParamStringValue(ANSC_HANDLE hIns
 
     if (strcmp(ParamName, "Provider") == 0)
     {
-        AnscCopyString(pValue,pHEAD->Provider);
+        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->Provider);
         ret = 0;
     }
     else if (strcmp(ParamName, "DirectoryNumber") == 0)
     {
-        AnscCopyString(pValue,pHEAD->DirectoryNumber);
+        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->DirectoryNumber);
         ret = 0;
     }
     else if (strcmp(ParamName, "CallingFeatures") == 0)
     {
-        AnscCopyString(pValue,pHEAD->CallingFeatures);
+        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->CallingFeatures);
         ret = 0;
     }
     else if (strcmp(ParamName, "Alias") == 0)
     {
-        AnscCopyString(pValue,pHEAD->Alias);
+        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->Alias);
         ret = 0;
     }
     else
@@ -599,7 +599,7 @@ BOOL TelcoVoiceMgrDml_CallControl_LineList_SetParamStringValue(ANSC_HANDLE hInsC
         {
             TELCOVOICEMGR_LOCK_OR_EXIT()
 
-            AnscCopyString(pHEAD->Provider,pString);
+            TELCOVOICEMGR_COPY_STRING(pHEAD->Provider, pString);
 
             TELCOVOICEMGR_UNLOCK()
 
@@ -614,7 +614,7 @@ BOOL TelcoVoiceMgrDml_CallControl_LineList_SetParamStringValue(ANSC_HANDLE hInsC
         {
             TELCOVOICEMGR_LOCK_OR_EXIT()
 
-            AnscCopyString(pHEAD->DirectoryNumber,pString);
+            TELCOVOICEMGR_COPY_STRING(pHEAD->DirectoryNumber, pString);
 
             TELCOVOICEMGR_UNLOCK()
 
@@ -629,7 +629,7 @@ BOOL TelcoVoiceMgrDml_CallControl_LineList_SetParamStringValue(ANSC_HANDLE hInsC
         {
             TELCOVOICEMGR_LOCK_OR_EXIT()
 
-            AnscCopyString(pHEAD->CallingFeatures,pString);
+            TELCOVOICEMGR_COPY_STRING(pHEAD->CallingFeatures, pString);
 
             TELCOVOICEMGR_UNLOCK()
 
@@ -640,7 +640,7 @@ BOOL TelcoVoiceMgrDml_CallControl_LineList_SetParamStringValue(ANSC_HANDLE hInsC
     {
         TELCOVOICEMGR_LOCK_OR_EXIT()
 
-        AnscCopyString(pHEAD->Alias,pString);
+        TELCOVOICEMGR_COPY_STRING(pHEAD->Alias, pString);
 
         TELCOVOICEMGR_UNLOCK()
 
@@ -1661,47 +1661,47 @@ ULONG TelcoVoiceMgrDml_CallControl_ExtensionList_GetParamStringValue(ANSC_HANDLE
 
     if (strcmp(ParamName, "VoiceMail") == 0)
     {
-        AnscCopyString(pValue,pHEAD->VoiceMail);
+        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->VoiceMail);
         ret = 0;
     }
     else if (strcmp(ParamName, "Provider") == 0)
     {
-        AnscCopyString(pValue,pHEAD->Provider);
+        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->Provider);
         ret = 0;
     }
     else if (strcmp(ParamName, "NumberingPlan") == 0)
     {
-        AnscCopyString(pValue,pHEAD->NumberingPlan);
+        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->NumberingPlan);
         ret = 0;
     }
     else if (strcmp(ParamName, "X_RDK_FacilityAction") == 0)
     {
-          AnscCopyString(pValue, pHEAD->X_RDK_FacilityAction);
+          TelcoVoiceMgr_CopyString(pValue, *pulSize, pHEAD->X_RDK_FacilityAction);
           ret = 0;
     }
     else if (strcmp(ParamName, "X_RDK_FacilityActionArgument") == 0)
     {
-          AnscCopyString(pValue, pHEAD->X_RDK_FacilityActionArgument);
+          TelcoVoiceMgr_CopyString(pValue, *pulSize, pHEAD->X_RDK_FacilityActionArgument);
           ret = 0;
     }
     else if (strcmp(ParamName, "Name") == 0)
     {
-        AnscCopyString(pValue,pHEAD->Name);
+        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->Name);
         ret = 0;
     }
     else if (strcmp(ParamName, "ExtensionNumber") == 0)
     {
-        AnscCopyString(pValue,pHEAD->ExtensionNumber);
+        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->ExtensionNumber);
         ret = 0;
     }
     else if (strcmp(ParamName, "CallingFeatures") == 0)
     {
-        AnscCopyString(pValue,pHEAD->CallingFeatures);
+        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->CallingFeatures);
         ret = 0;
     }
     else if (strcmp(ParamName, "Alias") == 0)
     {
-        AnscCopyString(pValue,pHEAD->Alias);
+        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->Alias);
         ret = 0;
     }
     else
@@ -1788,7 +1788,7 @@ BOOL TelcoVoiceMgrDml_CallControl_ExtensionList_SetParamStringValue(ANSC_HANDLE 
         {
             TELCOVOICEMGR_LOCK_OR_EXIT()
 
-            AnscCopyString(pHEAD->VoiceMail,pString);
+            TELCOVOICEMGR_COPY_STRING(pHEAD->VoiceMail, pString);
 
             TELCOVOICEMGR_UNLOCK()
 
@@ -1803,7 +1803,7 @@ BOOL TelcoVoiceMgrDml_CallControl_ExtensionList_SetParamStringValue(ANSC_HANDLE 
         {
             TELCOVOICEMGR_LOCK_OR_EXIT()
 
-            AnscCopyString(pHEAD->Provider,pString);
+            TELCOVOICEMGR_COPY_STRING(pHEAD->Provider, pString);
 
             TELCOVOICEMGR_UNLOCK()
 
@@ -1818,7 +1818,7 @@ BOOL TelcoVoiceMgrDml_CallControl_ExtensionList_SetParamStringValue(ANSC_HANDLE 
         {
             TELCOVOICEMGR_LOCK_OR_EXIT()
 
-            AnscCopyString(pHEAD->NumberingPlan,pString);
+            TELCOVOICEMGR_COPY_STRING(pHEAD->NumberingPlan, pString);
 
             TELCOVOICEMGR_UNLOCK()
 
@@ -1834,7 +1834,7 @@ BOOL TelcoVoiceMgrDml_CallControl_ExtensionList_SetParamStringValue(ANSC_HANDLE 
         {
             TELCOVOICEMGR_LOCK_OR_EXIT()
 
-            AnscCopyString(pHEAD->X_RDK_FacilityAction, pString);
+            TELCOVOICEMGR_COPY_STRING(pHEAD->X_RDK_FacilityAction, pString);
 
             TELCOVOICEMGR_UNLOCK()
 
@@ -1850,7 +1850,7 @@ BOOL TelcoVoiceMgrDml_CallControl_ExtensionList_SetParamStringValue(ANSC_HANDLE 
         {
             TELCOVOICEMGR_LOCK_OR_EXIT()
 
-            AnscCopyString(pHEAD->X_RDK_FacilityActionArgument, pString);
+            TELCOVOICEMGR_COPY_STRING(pHEAD->X_RDK_FacilityActionArgument, pString);
 
             TELCOVOICEMGR_UNLOCK()
 
@@ -1865,7 +1865,7 @@ BOOL TelcoVoiceMgrDml_CallControl_ExtensionList_SetParamStringValue(ANSC_HANDLE 
         {
             TELCOVOICEMGR_LOCK_OR_EXIT()
 
-            AnscCopyString(pHEAD->Name,pString);
+            TELCOVOICEMGR_COPY_STRING(pHEAD->Name, pString);
 
             TELCOVOICEMGR_UNLOCK()
 
@@ -1880,7 +1880,7 @@ BOOL TelcoVoiceMgrDml_CallControl_ExtensionList_SetParamStringValue(ANSC_HANDLE 
         {
             TELCOVOICEMGR_LOCK_OR_EXIT()
 
-            AnscCopyString(pHEAD->ExtensionNumber,pString);
+            TELCOVOICEMGR_COPY_STRING(pHEAD->ExtensionNumber, pString);
 
             TELCOVOICEMGR_UNLOCK()
 
@@ -1895,7 +1895,7 @@ BOOL TelcoVoiceMgrDml_CallControl_ExtensionList_SetParamStringValue(ANSC_HANDLE 
         {
             TELCOVOICEMGR_LOCK_OR_EXIT()
 
-            AnscCopyString(pHEAD->CallingFeatures,pString);
+            TELCOVOICEMGR_COPY_STRING(pHEAD->CallingFeatures, pString);
 
             TELCOVOICEMGR_UNLOCK()
 
@@ -1906,7 +1906,7 @@ BOOL TelcoVoiceMgrDml_CallControl_ExtensionList_SetParamStringValue(ANSC_HANDLE 
     {
         TELCOVOICEMGR_LOCK_OR_EXIT()
 
-        AnscCopyString(pHEAD->Alias,pString);
+        TELCOVOICEMGR_COPY_STRING(pHEAD->Alias, pString);
 
         TELCOVOICEMGR_UNLOCK()
 
@@ -2819,12 +2819,12 @@ ULONG TelcoVoiceMgrDml_CallControl_GroupList_GetParamStringValue(ANSC_HANDLE hIn
 
     if (strcmp(ParamName, "Extensions") == 0)
     {
-        AnscCopyString(pValue,pHEAD->Extensions);
+        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->Extensions);
         ret = 0;
     }
     else if (strcmp(ParamName, "Alias") == 0)
     {
-        AnscCopyString(pValue,pHEAD->Alias);
+        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->Alias);
         ret = 0;
     }
     else
@@ -2911,7 +2911,7 @@ BOOL TelcoVoiceMgrDml_CallControl_GroupList_SetParamStringValue(ANSC_HANDLE hIns
         {
             TELCOVOICEMGR_LOCK_OR_EXIT()
 
-            AnscCopyString(pHEAD->Extensions,pString);
+            TELCOVOICEMGR_COPY_STRING(pHEAD->Extensions, pString);
 
             TELCOVOICEMGR_UNLOCK()
 
@@ -2922,7 +2922,7 @@ BOOL TelcoVoiceMgrDml_CallControl_GroupList_SetParamStringValue(ANSC_HANDLE hIns
     {
         TELCOVOICEMGR_LOCK_OR_EXIT()
 
-        AnscCopyString(pHEAD->Alias,pString);
+        TELCOVOICEMGR_COPY_STRING(pHEAD->Alias, pString);
 
         TELCOVOICEMGR_UNLOCK()
 
@@ -3429,27 +3429,27 @@ ULONG TelcoVoiceMgrDml_CallControl_MailboxList_GetParamStringValue(ANSC_HANDLE h
 
     if (strcmp(ParamName, "SMTPUser") == 0)
     {
-        AnscCopyString(pValue,pHEAD->SMTPUser);
+        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->SMTPUser);
         ret = 0;
     }
     else if (strcmp(ParamName, "SMTPServerAddress") == 0)
     {
-        AnscCopyString(pValue,pHEAD->SMTPServerAddress);
+        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->SMTPServerAddress);
         ret = 0;
     }
     else if (strcmp(ParamName, "SMTPPassword") == 0)
     {
-        AnscCopyString(pValue,pHEAD->SMTPPassword);
+        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->SMTPPassword);
         ret = 0;
     }
     else if (strcmp(ParamName, "SMTPFrom") == 0)
     {
-        AnscCopyString(pValue,pHEAD->SMTPFrom);
+        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->SMTPFrom);
         ret = 0;
     }
     else if (strcmp(ParamName, "Alias") == 0)
     {
-        AnscCopyString(pValue,pHEAD->Alias);
+        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->Alias);
         ret = 0;
     }
     else
@@ -3537,7 +3537,7 @@ BOOL TelcoVoiceMgrDml_CallControl_MailboxList_SetParamStringValue(ANSC_HANDLE hI
         {
             TELCOVOICEMGR_LOCK_OR_EXIT()
 
-            AnscCopyString(pHEAD->SMTPUser, pString);
+            TELCOVOICEMGR_COPY_STRING(pHEAD->SMTPUser, pString);
 
             TELCOVOICEMGR_UNLOCK()
 
@@ -3552,7 +3552,7 @@ BOOL TelcoVoiceMgrDml_CallControl_MailboxList_SetParamStringValue(ANSC_HANDLE hI
         {
             TELCOVOICEMGR_LOCK_OR_EXIT()
 
-            AnscCopyString(pHEAD->SMTPServerAddress, pString);
+            TELCOVOICEMGR_COPY_STRING(pHEAD->SMTPServerAddress, pString);
 
             TELCOVOICEMGR_UNLOCK()
 
@@ -3567,7 +3567,7 @@ BOOL TelcoVoiceMgrDml_CallControl_MailboxList_SetParamStringValue(ANSC_HANDLE hI
         {
             TELCOVOICEMGR_LOCK_OR_EXIT()
 
-            AnscCopyString(pHEAD->SMTPPassword, pString);
+            TELCOVOICEMGR_COPY_STRING(pHEAD->SMTPPassword, pString);
 
             TELCOVOICEMGR_UNLOCK()
 
@@ -3582,7 +3582,7 @@ BOOL TelcoVoiceMgrDml_CallControl_MailboxList_SetParamStringValue(ANSC_HANDLE hI
         {
             TELCOVOICEMGR_LOCK_OR_EXIT()
 
-            AnscCopyString(pHEAD->SMTPFrom, pString);
+            TELCOVOICEMGR_COPY_STRING(pHEAD->SMTPFrom, pString);
 
             TELCOVOICEMGR_UNLOCK()
 
@@ -3593,7 +3593,7 @@ BOOL TelcoVoiceMgrDml_CallControl_MailboxList_SetParamStringValue(ANSC_HANDLE hI
     {
         TELCOVOICEMGR_LOCK_OR_EXIT()
 
-        AnscCopyString(pHEAD->Alias, pString);
+        TELCOVOICEMGR_COPY_STRING(pHEAD->Alias, pString);
 
         TELCOVOICEMGR_UNLOCK()
 
@@ -4185,17 +4185,17 @@ ULONG TelcoVoiceMgrDml_CallControl_IncomingMapList_GetParamStringValue(ANSC_HAND
 
     if (strcmp(ParamName, "Line") == 0)
     {
-        AnscCopyString(pValue,pHEAD->Line);
+        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->Line);
         ret = 0;
     }
     else if (strcmp(ParamName, "Extension") == 0)
     {
-        AnscCopyString(pValue,pHEAD->Extension);
+        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->Extension);
         ret = 0;
     }
     else if (strcmp(ParamName, "Alias") == 0)
     {
-        AnscCopyString(pValue,pHEAD->Alias);
+        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->Alias);
         ret = 0;
     }
     else
@@ -4282,7 +4282,7 @@ BOOL TelcoVoiceMgrDml_CallControl_IncomingMapList_SetParamStringValue(ANSC_HANDL
         {
             TELCOVOICEMGR_LOCK_OR_EXIT()
 
-            AnscCopyString(pHEAD->Line,pString);
+            TELCOVOICEMGR_COPY_STRING(pHEAD->Line, pString);
 
             TELCOVOICEMGR_UNLOCK()
 
@@ -4297,7 +4297,7 @@ BOOL TelcoVoiceMgrDml_CallControl_IncomingMapList_SetParamStringValue(ANSC_HANDL
         {
             TELCOVOICEMGR_LOCK_OR_EXIT()
 
-            AnscCopyString(pHEAD->Extension,pString);
+            TELCOVOICEMGR_COPY_STRING(pHEAD->Extension, pString);
 
             TELCOVOICEMGR_UNLOCK()
 
@@ -4308,7 +4308,7 @@ BOOL TelcoVoiceMgrDml_CallControl_IncomingMapList_SetParamStringValue(ANSC_HANDL
     {
             TELCOVOICEMGR_LOCK_OR_EXIT()
 
-            AnscCopyString(pHEAD->Alias,pString);
+            TELCOVOICEMGR_COPY_STRING(pHEAD->Alias, pString);
 
             TELCOVOICEMGR_UNLOCK()
 
@@ -4990,22 +4990,22 @@ ULONG TelcoVoiceMgrDml_CallControl_OutgoingMapList_GetParamStringValue(ANSC_HAND
 
     if (strcmp(ParamName, "Line") == 0)
     {
-        AnscCopyString(pValue,pHEAD->Line);
+        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->Line);
         ret = 0;
     }
     else if (strcmp(ParamName, "Extension") == 0)
     {
-        AnscCopyString(pValue,pHEAD->Extension);
+        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->Extension);
         ret = 0;
     }
     else if (strcmp(ParamName, "CLIPNoScreeningNumber") == 0)
     {
-        AnscCopyString(pValue,pHEAD->CLIPNoScreeningNumber);
+        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->CLIPNoScreeningNumber);
         ret = 0;
     }
     else if (strcmp(ParamName, "Alias") == 0)
     {
-        AnscCopyString(pValue,pHEAD->Alias);
+        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->Alias);
         ret = 0;
     }
 
@@ -5088,7 +5088,7 @@ BOOL TelcoVoiceMgrDml_CallControl_OutgoingMapList_SetParamStringValue(ANSC_HANDL
         {
             TELCOVOICEMGR_LOCK_OR_EXIT()
 
-            AnscCopyString(pHEAD->Line,pString);
+            TELCOVOICEMGR_COPY_STRING(pHEAD->Line, pString);
 
             TELCOVOICEMGR_UNLOCK()
 
@@ -5103,7 +5103,7 @@ BOOL TelcoVoiceMgrDml_CallControl_OutgoingMapList_SetParamStringValue(ANSC_HANDL
         {
             TELCOVOICEMGR_LOCK_OR_EXIT()
 
-            AnscCopyString(pHEAD->Extension,pString);
+            TELCOVOICEMGR_COPY_STRING(pHEAD->Extension, pString);
 
             TELCOVOICEMGR_UNLOCK()
 
@@ -5118,7 +5118,7 @@ BOOL TelcoVoiceMgrDml_CallControl_OutgoingMapList_SetParamStringValue(ANSC_HANDL
         {
             TELCOVOICEMGR_LOCK_OR_EXIT()
 
-            AnscCopyString(pHEAD->CLIPNoScreeningNumber,pString);
+            TELCOVOICEMGR_COPY_STRING(pHEAD->CLIPNoScreeningNumber, pString);
 
             TELCOVOICEMGR_UNLOCK()
 
@@ -5129,7 +5129,7 @@ BOOL TelcoVoiceMgrDml_CallControl_OutgoingMapList_SetParamStringValue(ANSC_HANDL
     {
         TELCOVOICEMGR_LOCK_OR_EXIT()
 
-        AnscCopyString(pHEAD->Alias,pString);
+        TELCOVOICEMGR_COPY_STRING(pHEAD->Alias, pString);
 
         TELCOVOICEMGR_UNLOCK()
 
@@ -5869,17 +5869,17 @@ ULONG TelcoVoiceMgrDml_CallControl_NumberingPlanList_GetParamStringValue(ANSC_HA
 
     if (strcmp(ParamName, "TerminationDigit") == 0)
     {
-        AnscCopyString(pValue,pHEAD->TerminationDigit);
+        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->TerminationDigit);
         ret = 0;
     }
     else if (strcmp(ParamName, "InvalidNumberTone") == 0)
     {
-        AnscCopyString(pValue,pHEAD->InvalidNumberTone);
+        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->InvalidNumberTone);
         ret = 0;
     }
     else if (strcmp(ParamName, "Alias") == 0)
     {
-        AnscCopyString(pValue,pHEAD->Alias);
+        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->Alias);
         ret = 0;
     }
     else
@@ -5966,7 +5966,7 @@ BOOL TelcoVoiceMgrDml_CallControl_NumberingPlanList_SetParamStringValue(ANSC_HAN
         {
             TELCOVOICEMGR_LOCK_OR_EXIT()
 
-            AnscCopyString(pHEAD->TerminationDigit,pString);
+            TELCOVOICEMGR_COPY_STRING(pHEAD->TerminationDigit, pString);
 
             TELCOVOICEMGR_UNLOCK()
 
@@ -5981,7 +5981,7 @@ BOOL TelcoVoiceMgrDml_CallControl_NumberingPlanList_SetParamStringValue(ANSC_HAN
         {
             TELCOVOICEMGR_LOCK_OR_EXIT()
 
-            AnscCopyString(pHEAD->InvalidNumberTone,pString);
+            TELCOVOICEMGR_COPY_STRING(pHEAD->InvalidNumberTone, pString);
 
             TELCOVOICEMGR_UNLOCK()
 
@@ -5992,7 +5992,7 @@ BOOL TelcoVoiceMgrDml_CallControl_NumberingPlanList_SetParamStringValue(ANSC_HAN
     {
         TELCOVOICEMGR_LOCK_OR_EXIT()
 
-        AnscCopyString(pHEAD->Alias,pString);
+        TELCOVOICEMGR_COPY_STRING(pHEAD->Alias, pString);
 
         TELCOVOICEMGR_UNLOCK()
 
@@ -6487,27 +6487,27 @@ ULONG TelcoVoiceMgrDml_CallControl_NumberingPlanList_PrefixInfoList_GetParamStri
 
     if (strcmp(ParamName, "PrefixRange") == 0)
     {
-        AnscCopyString(pValue,pHEAD->PrefixRange);
+        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->PrefixRange);
         ret = 0;
     }
     else if (strcmp(ParamName, "FacilityActionArgument") == 0)
     {
-        AnscCopyString(pValue,pHEAD->FacilityActionArgument);
+        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->FacilityActionArgument);
         ret = 0;
     }
     else if (strcmp(ParamName, "FacilityAction") == 0)
     {
-        AnscCopyString(pValue,pHEAD->FacilityAction);
+        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->FacilityAction);
         ret = 0;
     }
     else if (strcmp(ParamName, "DialTone") == 0)
     {
-        AnscCopyString(pValue,pHEAD->DialTone);
+        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->DialTone);
         ret = 0;
     }
     else if (strcmp(ParamName, "Alias") == 0)
     {
-        AnscCopyString(pValue,pHEAD->Alias);
+        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->Alias);
         ret = 0;
     }
     else
@@ -6604,7 +6604,7 @@ BOOL TelcoVoiceMgrDml_CallControl_NumberingPlanList_PrefixInfoList_SetParamStrin
         {
             TELCOVOICEMGR_LOCK_OR_EXIT()
 
-            AnscCopyString(pHEAD->PrefixRange,pString);
+            TELCOVOICEMGR_COPY_STRING(pHEAD->PrefixRange, pString);
 
             TELCOVOICEMGR_UNLOCK()
 
@@ -6619,7 +6619,7 @@ BOOL TelcoVoiceMgrDml_CallControl_NumberingPlanList_PrefixInfoList_SetParamStrin
         {
             TELCOVOICEMGR_LOCK_OR_EXIT()
 
-            AnscCopyString(pHEAD->FacilityActionArgument,pString);
+            TELCOVOICEMGR_COPY_STRING(pHEAD->FacilityActionArgument, pString);
 
             TELCOVOICEMGR_UNLOCK()
 
@@ -6634,7 +6634,7 @@ BOOL TelcoVoiceMgrDml_CallControl_NumberingPlanList_PrefixInfoList_SetParamStrin
         {
             TELCOVOICEMGR_LOCK_OR_EXIT()
 
-            AnscCopyString(pHEAD->FacilityAction,pString);
+            TELCOVOICEMGR_COPY_STRING(pHEAD->FacilityAction, pString);
 
             TELCOVOICEMGR_UNLOCK()
 
@@ -6649,7 +6649,7 @@ BOOL TelcoVoiceMgrDml_CallControl_NumberingPlanList_PrefixInfoList_SetParamStrin
         {
             TELCOVOICEMGR_LOCK_OR_EXIT()
 
-            AnscCopyString(pHEAD->DialTone,pString);
+            TELCOVOICEMGR_COPY_STRING(pHEAD->DialTone, pString);
 
             TELCOVOICEMGR_UNLOCK()
 
@@ -6660,7 +6660,7 @@ BOOL TelcoVoiceMgrDml_CallControl_NumberingPlanList_PrefixInfoList_SetParamStrin
     {
         TELCOVOICEMGR_LOCK_OR_EXIT()
 
-        AnscCopyString(pHEAD->Alias,pString);
+        TELCOVOICEMGR_COPY_STRING(pHEAD->Alias, pString);
 
         TELCOVOICEMGR_UNLOCK()
 
@@ -7266,22 +7266,22 @@ ULONG TelcoVoiceMgrDml_CallControl_CallingFeatures_SetList_GetParamStringValue(A
 
     if (strcmp(ParamName, "CallForwardUnconditionalNumber") == 0)
     {
-        AnscCopyString(pValue,pHEAD->CallForwardUnconditionalNumber);
+        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->CallForwardUnconditionalNumber);
         ret = 0;
     }
     else if (strcmp(ParamName, "CallForwardOnNoAnswerNumber") == 0)
     {
-        AnscCopyString(pValue,pHEAD->CallForwardOnNoAnswerNumber);
+        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->CallForwardOnNoAnswerNumber);
         ret = 0;
     }
     else if (strcmp(ParamName, "CallForwardOnBusyNumber") == 0)
     {
-        AnscCopyString(pValue,pHEAD->CallForwardOnBusyNumber);
+        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->CallForwardOnBusyNumber);
         ret = 0;
     }
     else if (strcmp(ParamName, "Alias") == 0)
     {
-        AnscCopyString(pValue,pHEAD->Alias);
+        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->Alias);
         ret = 0;
     }
     else
@@ -7368,7 +7368,7 @@ BOOL TelcoVoiceMgrDml_CallControl_CallingFeatures_SetList_SetParamStringValue(AN
         {
             TELCOVOICEMGR_LOCK_OR_EXIT()
 
-            AnscCopyString(pHEAD->CallForwardUnconditionalNumber,pString);
+            TELCOVOICEMGR_COPY_STRING(pHEAD->CallForwardUnconditionalNumber, pString);
 
             TELCOVOICEMGR_UNLOCK()
 
@@ -7383,7 +7383,7 @@ BOOL TelcoVoiceMgrDml_CallControl_CallingFeatures_SetList_SetParamStringValue(AN
         {
             TELCOVOICEMGR_LOCK_OR_EXIT()
 
-            AnscCopyString(pHEAD->CallForwardOnNoAnswerNumber,pString);
+            TELCOVOICEMGR_COPY_STRING(pHEAD->CallForwardOnNoAnswerNumber, pString);
 
             TELCOVOICEMGR_UNLOCK()
 
@@ -7398,7 +7398,7 @@ BOOL TelcoVoiceMgrDml_CallControl_CallingFeatures_SetList_SetParamStringValue(AN
         {
             TELCOVOICEMGR_LOCK_OR_EXIT()
 
-            AnscCopyString(pHEAD->CallForwardOnBusyNumber,pString);
+            TELCOVOICEMGR_COPY_STRING(pHEAD->CallForwardOnBusyNumber, pString);
 
             TELCOVOICEMGR_UNLOCK()
 
@@ -7409,7 +7409,7 @@ BOOL TelcoVoiceMgrDml_CallControl_CallingFeatures_SetList_SetParamStringValue(AN
     {
         TELCOVOICEMGR_LOCK_OR_EXIT()
 
-        AnscCopyString(pHEAD->Alias,pString);
+        TELCOVOICEMGR_COPY_STRING(pHEAD->Alias, pString);
 
         TELCOVOICEMGR_UNLOCK()
 
@@ -8274,27 +8274,27 @@ ULONG TelcoVoiceMgrDml_CallControl_CallingFeatures_SetList_CFTList_GetParamStrin
 
     if (strcmp(ParamName, "StartTime") == 0)
     {
-        AnscCopyString(pValue,pHEAD->StartTime);
+        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->StartTime);
         ret = 0;
     }
     else if (strcmp(ParamName, "ForwardedToNumber") == 0)
     {
-        AnscCopyString(pValue,pHEAD->ForwardedToNumber);
+        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->ForwardedToNumber);
         ret = 0;
     }
     else if (strcmp(ParamName, "EndTime") == 0)
     {
-        AnscCopyString(pValue,pHEAD->EndTime);
+        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->EndTime);
         ret = 0;
     }
     else if (strcmp(ParamName, "Day") == 0)
     {
-        AnscCopyString(pValue, "Monday");
+        TelcoVoiceMgr_CopyString(pValue, *pulSize, "Monday");
         ret = 0;
     }
     else if (strcmp(ParamName, "Alias") == 0)
     {
-        AnscCopyString(pValue,pHEAD->Alias);
+        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->Alias);
         ret = 0;
     }
     else
@@ -8391,7 +8391,7 @@ BOOL TelcoVoiceMgrDml_CallControl_CallingFeatures_SetList_CFTList_SetParamString
         {
             TELCOVOICEMGR_LOCK_OR_EXIT()
 
-            AnscCopyString(pHEAD->StartTime,pString);
+            TELCOVOICEMGR_COPY_STRING(pHEAD->StartTime, pString);
 
             TELCOVOICEMGR_UNLOCK()
 
@@ -8406,7 +8406,7 @@ BOOL TelcoVoiceMgrDml_CallControl_CallingFeatures_SetList_CFTList_SetParamString
         {
             TELCOVOICEMGR_LOCK_OR_EXIT()
 
-            AnscCopyString(pHEAD->ForwardedToNumber,pString);
+            TELCOVOICEMGR_COPY_STRING(pHEAD->ForwardedToNumber, pString);
 
             TELCOVOICEMGR_UNLOCK()
 
@@ -8421,7 +8421,7 @@ BOOL TelcoVoiceMgrDml_CallControl_CallingFeatures_SetList_CFTList_SetParamString
         {
             TELCOVOICEMGR_LOCK_OR_EXIT()
 
-            AnscCopyString(pHEAD->EndTime,pString);
+            TELCOVOICEMGR_COPY_STRING(pHEAD->EndTime, pString);
 
             TELCOVOICEMGR_UNLOCK()
 
@@ -8440,7 +8440,7 @@ BOOL TelcoVoiceMgrDml_CallControl_CallingFeatures_SetList_CFTList_SetParamString
         {
             TELCOVOICEMGR_LOCK_OR_EXIT()
 
-            //AnscCopyString(pHEAD->Day,pString);
+            //TELCOVOICEMGR_COPY_STRING(pHEAD->Day, pString);
 
             TELCOVOICEMGR_UNLOCK()
 
@@ -8451,7 +8451,7 @@ BOOL TelcoVoiceMgrDml_CallControl_CallingFeatures_SetList_CFTList_SetParamString
     {
         TELCOVOICEMGR_LOCK_OR_EXIT()
 
-        AnscCopyString(pHEAD->Alias,pString);
+        TELCOVOICEMGR_COPY_STRING(pHEAD->Alias, pString);
 
         TELCOVOICEMGR_UNLOCK()
 
@@ -8883,17 +8883,17 @@ ULONG TelcoVoiceMgrDml_CallControl_CallingFeatures_SetList_SCFList_GetParamStrin
 
     if (strcmp(ParamName, "ForwardedToNumber") == 0)
     {
-        AnscCopyString(pValue,pHEAD->ForwardedToNumber);
+        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->ForwardedToNumber);
         ret = 0;
     }
     else if (strcmp(ParamName, "CallingNumber") == 0)
     {
-        AnscCopyString(pValue,pHEAD->CallingNumber);
+        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->CallingNumber);
         ret = 0;
     }
     else if (strcmp(ParamName, "Alias") == 0)
     {
-        AnscCopyString(pValue,pHEAD->Alias);
+        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->Alias);
         ret = 0;
     }
     else
@@ -8990,7 +8990,7 @@ BOOL TelcoVoiceMgrDml_CallControl_CallingFeatures_SetList_SCFList_SetParamString
         {
             TELCOVOICEMGR_LOCK_OR_EXIT()
 
-            AnscCopyString(pHEAD->ForwardedToNumber,pString);
+            TELCOVOICEMGR_COPY_STRING(pHEAD->ForwardedToNumber, pString);
 
             TELCOVOICEMGR_UNLOCK()
 
@@ -9005,7 +9005,7 @@ BOOL TelcoVoiceMgrDml_CallControl_CallingFeatures_SetList_SCFList_SetParamString
         {
             TELCOVOICEMGR_LOCK_OR_EXIT()
 
-            AnscCopyString(pHEAD->CallingNumber,pString);
+            TELCOVOICEMGR_COPY_STRING(pHEAD->CallingNumber, pString);
 
             TELCOVOICEMGR_UNLOCK()
 
@@ -9016,7 +9016,7 @@ BOOL TelcoVoiceMgrDml_CallControl_CallingFeatures_SetList_SCFList_SetParamString
     {
         TELCOVOICEMGR_LOCK_OR_EXIT()
 
-        AnscCopyString(pHEAD->Alias,pString);
+        TELCOVOICEMGR_COPY_STRING(pHEAD->Alias, pString);
 
         TELCOVOICEMGR_UNLOCK()
 
@@ -9450,12 +9450,12 @@ ULONG TelcoVoiceMgrDml_CallControl_CallingFeatures_SetList_SCREJList_GetParamStr
 
     if (strcmp(ParamName, "CallingNumber") == 0)
     {
-        AnscCopyString(pValue,pHEAD->CallingNumber);
+        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->CallingNumber);
         ret = 0;
     }
     else if (strcmp(ParamName, "Alias") == 0)
     {
-        AnscCopyString(pValue,pHEAD->Alias);
+        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->Alias);
         ret = 0;
     }
     else
@@ -9552,7 +9552,7 @@ BOOL TelcoVoiceMgrDml_CallControl_CallingFeatures_SetList_SCREJList_SetParamStri
         {
             TELCOVOICEMGR_LOCK_OR_EXIT()
 
-            AnscCopyString(pHEAD->CallingNumber,pString);
+            TELCOVOICEMGR_COPY_STRING(pHEAD->CallingNumber, pString);
 
             TELCOVOICEMGR_UNLOCK()
 
@@ -9563,7 +9563,7 @@ BOOL TelcoVoiceMgrDml_CallControl_CallingFeatures_SetList_SCREJList_SetParamStri
     {
         TELCOVOICEMGR_LOCK_OR_EXIT()
 
-        AnscCopyString(pHEAD->Alias,pString);
+        TELCOVOICEMGR_COPY_STRING(pHEAD->Alias, pString);
 
         TELCOVOICEMGR_UNLOCK()
 
@@ -10171,12 +10171,12 @@ ULONG TelcoVoiceMgrDml_CallControl_CallingFeatures_SetList_FollowMeList_GetParam
 
     if (strcmp(ParamName, "Number") == 0)
     {
-        AnscCopyString(pValue,pHEAD->Number);
+        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->Number);
         ret = 0;
     }
     else if (strcmp(ParamName, "Alias") == 0)
     {
-        AnscCopyString(pValue,pHEAD->Alias);
+        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->Alias);
         ret = 0;
     }
     else
@@ -10273,7 +10273,7 @@ BOOL TelcoVoiceMgrDml_CallControl_CallingFeatures_SetList_FollowMeList_SetParamS
         {
             TELCOVOICEMGR_LOCK_OR_EXIT()
 
-            AnscCopyString(pHEAD->Number,pString);
+            TELCOVOICEMGR_COPY_STRING(pHEAD->Number, pString);
 
             TELCOVOICEMGR_UNLOCK()
 
@@ -10284,7 +10284,7 @@ BOOL TelcoVoiceMgrDml_CallControl_CallingFeatures_SetList_FollowMeList_SetParamS
     {
         TELCOVOICEMGR_LOCK_OR_EXIT()
 
-        AnscCopyString(pHEAD->Alias,pString);
+        TELCOVOICEMGR_COPY_STRING(pHEAD->Alias, pString);
 
         TELCOVOICEMGR_UNLOCK()
 
@@ -10728,7 +10728,7 @@ ULONG TelcoVoiceMgrDml_CallControl_CallingFeatures_SetList_Voice2Mail_GetParamSt
 
     if (strcmp(ParamName, "EMailAddress") == 0)
     {
-        AnscCopyString(pValue,pHEAD->EMailAddress);
+        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->EMailAddress);
         ret = 0;
     }
     else
@@ -10817,7 +10817,7 @@ BOOL TelcoVoiceMgrDml_CallControl_CallingFeatures_SetList_Voice2Mail_SetParamStr
         {
             TELCOVOICEMGR_LOCK_OR_EXIT()
 
-            AnscCopyString(pHEAD->EMailAddress,pString);
+            TELCOVOICEMGR_COPY_STRING(pHEAD->EMailAddress, pString);
 
             TELCOVOICEMGR_UNLOCK()
 

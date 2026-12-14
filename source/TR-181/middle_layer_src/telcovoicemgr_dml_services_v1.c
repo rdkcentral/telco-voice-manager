@@ -416,22 +416,22 @@ LONG VoiceService_GetParamStringValue(ANSC_HANDLE hInsContext, char* ParamName, 
           {
             if (strcmp(ParamName, "X_RDK_BoundIfName") == 0)
             { 
-                AnscCopyString(pValue, pVoiceService->X_RDK_BoundIfName);
+                TelcoVoiceMgr_CopyString(pValue, *pUlSize, pVoiceService->X_RDK_BoundIfName);
                 ret = 0;
             }
             else if (strcmp(ParamName, "X_RDK_IpAddressFamily") == 0)
             {
-                AnscCopyString(pValue, pVoiceService->X_RDK_IpAddressFamily);
+                TelcoVoiceMgr_CopyString(pValue, *pUlSize, pVoiceService->X_RDK_IpAddressFamily);
                 ret = 0;
             }
             else if (strcmp(ParamName, "X_RDK_BoundIpAddr") == 0)
             {
-                AnscCopyString(pValue, pVoiceService->X_RDK_BoundIpAddr);
+                TelcoVoiceMgr_CopyString(pValue, *pUlSize, pVoiceService->X_RDK_BoundIpAddr);
                 ret = 0;
             }
             else if (strcmp(ParamName, "X_RDK_Firewall_Rule_Data") == 0)
             {
-                AnscCopyString(pValue, pVoiceService->X_RDK_Firewall_Rule_Data);
+                TelcoVoiceMgr_CopyString(pValue, *pUlSize, pVoiceService->X_RDK_Firewall_Rule_Data);
                 ret = 0;
             }
           }
@@ -497,7 +497,7 @@ BOOL VoiceService_SetParamStringValue(ANSC_HANDLE hInsContext, char* ParamName, 
                     TELCOVOICEMGR_DML_DATA* pTelcoVoiceMgrDmlData = TelcoVoiceMgrDmlGetDataLocked();
                     if(pTelcoVoiceMgrDmlData != NULL)
                     {
-                        AnscCopyString(pVoiceService->X_RDK_BoundIfName, pString);
+                        TELCOVOICEMGR_COPY_STRING(pVoiceService->X_RDK_BoundIfName, pString);
                         TelcoVoiceMgrDmlGetDataRelease(pTelcoVoiceMgrDmlData);
                         return TRUE;
                     }
@@ -510,7 +510,7 @@ BOOL VoiceService_SetParamStringValue(ANSC_HANDLE hInsContext, char* ParamName, 
                     TELCOVOICEMGR_DML_DATA* pTelcoVoiceMgrDmlData = TelcoVoiceMgrDmlGetDataLocked();
                     if(pTelcoVoiceMgrDmlData != NULL)
                     {
-                        AnscCopyString(pVoiceService->X_RDK_IpAddressFamily, pString);
+                        TELCOVOICEMGR_COPY_STRING(pVoiceService->X_RDK_IpAddressFamily, pString);
                         TelcoVoiceMgrDmlGetDataRelease(pTelcoVoiceMgrDmlData);
                         return TRUE;
                     }
@@ -725,22 +725,22 @@ LONG X_RDK_Debug_GetParamStringValue(ANSC_HANDLE hInsContext, char* ParamName, c
           {
             if (strcmp(ParamName, "CCTKTraceGroup") == 0)
             {
-                AnscCopyString(pValue, pVoiceService->X_RDK_DebugObj.CCTKTraceGroup);
+                TelcoVoiceMgr_CopyString(pValue, *pUlSize, pVoiceService->X_RDK_DebugObj.CCTKTraceGroup);
                 ret = 0;
             }
             else if (strcmp(ParamName, "CCTKTraceLevel") == 0)
             {
-                AnscCopyString(pValue, pVoiceService->X_RDK_DebugObj.CCTKTraceLevel);
+                TelcoVoiceMgr_CopyString(pValue, *pUlSize, pVoiceService->X_RDK_DebugObj.CCTKTraceLevel);
                 ret = 0;
             }
             else if (strcmp(ParamName, "ModuleLogLevels") == 0)
             {
-                AnscCopyString(pValue, pVoiceService->X_RDK_DebugObj.ModuleLogLevels);
+                TelcoVoiceMgr_CopyString(pValue, *pUlSize, pVoiceService->X_RDK_DebugObj.ModuleLogLevels);
                 ret = 0;
             }
             else if (strcmp(ParamName, "LogServer") == 0)
             {
-                AnscCopyString(pValue, pVoiceService->X_RDK_DebugObj.LogServer);
+                TelcoVoiceMgr_CopyString(pValue, *pUlSize, pVoiceService->X_RDK_DebugObj.LogServer);
                 ret = 0;
             }
           }
@@ -810,7 +810,7 @@ BOOL X_RDK_Debug_SetParamStringValue(ANSC_HANDLE hInsContext, char* ParamName, c
                     TELCOVOICEMGR_DML_DATA* pTelcoVoiceMgrDmlData = TelcoVoiceMgrDmlGetDataLocked();
                     if(pTelcoVoiceMgrDmlData != NULL)
                     {
-                        AnscCopyString(pVoiceService->X_RDK_DebugObj.CCTKTraceGroup, pString);
+                        TELCOVOICEMGR_COPY_STRING(pVoiceService->X_RDK_DebugObj.CCTKTraceGroup, pString);
                         TelcoVoiceMgrDmlGetDataRelease(pTelcoVoiceMgrDmlData);
                         return TRUE;
                     }
@@ -823,7 +823,7 @@ BOOL X_RDK_Debug_SetParamStringValue(ANSC_HANDLE hInsContext, char* ParamName, c
                     TELCOVOICEMGR_DML_DATA* pTelcoVoiceMgrDmlData = TelcoVoiceMgrDmlGetDataLocked();
                     if(pTelcoVoiceMgrDmlData != NULL)
                     {
-                        AnscCopyString(pVoiceService->X_RDK_DebugObj.CCTKTraceLevel, pString);
+                        TELCOVOICEMGR_COPY_STRING(pVoiceService->X_RDK_DebugObj.CCTKTraceLevel, pString);
                         TelcoVoiceMgrDmlGetDataRelease(pTelcoVoiceMgrDmlData);
                         return TRUE;
                     }
@@ -836,7 +836,7 @@ BOOL X_RDK_Debug_SetParamStringValue(ANSC_HANDLE hInsContext, char* ParamName, c
                     TELCOVOICEMGR_DML_DATA* pTelcoVoiceMgrDmlData = TelcoVoiceMgrDmlGetDataLocked();
                     if(pTelcoVoiceMgrDmlData != NULL)
                     {
-                        AnscCopyString(pVoiceService->X_RDK_DebugObj.ModuleLogLevels, pString);
+                        TELCOVOICEMGR_COPY_STRING(pVoiceService->X_RDK_DebugObj.ModuleLogLevels, pString);
                         TelcoVoiceMgrDmlGetDataRelease(pTelcoVoiceMgrDmlData);
                         return TRUE;
                     }
@@ -855,7 +855,7 @@ BOOL X_RDK_Debug_SetParamStringValue(ANSC_HANDLE hInsContext, char* ParamName, c
                     TELCOVOICEMGR_DML_DATA* pTelcoVoiceMgrDmlData = TelcoVoiceMgrDmlGetDataLocked();
                     if(pTelcoVoiceMgrDmlData != NULL)
                     {
-                        AnscCopyString(pVoiceService->X_RDK_DebugObj.LogServer, pString);
+                        TELCOVOICEMGR_COPY_STRING(pVoiceService->X_RDK_DebugObj.LogServer, pString);
                         TelcoVoiceMgrDmlGetDataRelease(pTelcoVoiceMgrDmlData);
                         return TRUE;
                     }

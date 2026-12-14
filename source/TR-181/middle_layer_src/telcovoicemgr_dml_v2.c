@@ -520,34 +520,34 @@ ULONG VoiceService_GetParamStringValue(ANSC_HANDLE hInsContext, char* ParamName,
 
     if (strcmp(ParamName, "X_RDK_IpAddressFamily") == 0)
     {
-        AnscCopyString(pValue,pHEAD->X_RDK_IpAddressFamily);
+        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->X_RDK_IpAddressFamily);
         ret = 0;
     }
     else if (strcmp(ParamName, "X_RDK_BoundIpAddr") == 0)
     {
-        AnscCopyString(pValue,pHEAD->X_RDK_BoundIpAddr);
+        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->X_RDK_BoundIpAddr);
         ret = 0;
     }
     else if (strcmp(ParamName, "X_RDK_BoundIfName") == 0)
     {
-        AnscCopyString(pValue,pHEAD->X_RDK_BoundIfName);
+        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->X_RDK_BoundIfName);
         ret = 0;
     }
     else if (strcmp(ParamName, "Alias") == 0)
     {
-        AnscCopyString(pValue,pHEAD->Alias);
+        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->Alias);
         ret = 0;
     }
     else if (strcmp(ParamName, "X_RDK_Firewall_Rule_Data") == 0)
     {
-        AnscCopyString(pValue,pHEAD->X_RDK_Firewall_Rule_Data);
+        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->X_RDK_Firewall_Rule_Data);
         ret = 0;
     }
     else if (strcmp(ParamName, "X_RDK_LocalTimeZone") == 0)
     {
         if(ANSC_STATUS_SUCCESS == TelcoVoiceMgrDmlGetX_RDK_LocalTimeZone(pHEAD->X_RDK_LocalTimeZone))
         {
-            AnscCopyString(pValue, pHEAD->X_RDK_LocalTimeZone);
+            TelcoVoiceMgr_CopyString(pValue, *pulSize, pHEAD->X_RDK_LocalTimeZone);
             ret = 0;
         }
     }
@@ -619,7 +619,7 @@ BOOL VoiceService_SetParamStringValue(ANSC_HANDLE hInsContext, char* ParamName, 
         {
             TELCOVOICEMGR_LOCK_OR_EXIT()
 
-            AnscCopyString(pVoiceService->X_RDK_BoundIfName, pString);
+            TELCOVOICEMGR_COPY_STRING(pVoiceService->X_RDK_BoundIfName, pString);
 
             TELCOVOICEMGR_UNLOCK()
 
@@ -632,7 +632,7 @@ BOOL VoiceService_SetParamStringValue(ANSC_HANDLE hInsContext, char* ParamName, 
         {
             TELCOVOICEMGR_LOCK_OR_EXIT()
 
-            AnscCopyString(pVoiceService->X_RDK_IpAddressFamily, pString);
+            TELCOVOICEMGR_COPY_STRING(pVoiceService->X_RDK_IpAddressFamily, pString);
 
             TELCOVOICEMGR_UNLOCK()
 
@@ -643,7 +643,7 @@ BOOL VoiceService_SetParamStringValue(ANSC_HANDLE hInsContext, char* ParamName, 
     {
         TELCOVOICEMGR_LOCK_OR_EXIT()
 
-        AnscCopyString(pVoiceService->Alias, pString);
+        TELCOVOICEMGR_COPY_STRING(pVoiceService->Alias, pString);
 
         TELCOVOICEMGR_UNLOCK()
 

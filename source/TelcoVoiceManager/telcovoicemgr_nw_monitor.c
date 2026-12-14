@@ -138,11 +138,11 @@ void voicemgr_create_nw_monitor()
     if(pDmlVoiceService->X_RDK_BoundIfName[0] != '\0')
     {
         CcspTraceWarning(("%s:%d:: boundIfName: %s\n", __FUNCTION__, __LINE__, pDmlVoiceService->X_RDK_BoundIfName));
-        AnscCopyString(boundIfName, pDmlVoiceService->X_RDK_BoundIfName);
+        snprintf(boundIfName, sizeof(boundIfName), "%s", pDmlVoiceService->X_RDK_BoundIfName);
     }
     else
     {
-        AnscCopyString(boundIfName, LAN_IF);
+        snprintf(boundIfName, sizeof(boundIfName), "%s", LAN_IF);
         CcspTraceWarning(("BoundIfName Null, proceed with LAN interface\n"));
     }
 
@@ -155,7 +155,7 @@ void voicemgr_create_nw_monitor()
     else
     {
         CcspTraceWarning(("Get IpAddressFamily Failed, Proceed with IPv4 !\n"));
-        AnscCopyString(ipAddrFamily, STR_IPV4);
+        snprintf(ipAddrFamily, sizeof(ipAddrFamily), "%s", STR_IPV4);
     }
     TelcoVoiceMgrDmlGetDataRelease(pTelcoVoiceMgrDmlData);
     /*LAN IPv6 address is not ready until WAN IPv6 address is ready.

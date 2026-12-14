@@ -76,12 +76,12 @@ ULONG TelcoVoiceMgrDml_ClkSync_GetParamStringValue(ANSC_HANDLE hInsContext, char
 
     if (strcmp(ParamName, "Description") == 0)
     {
-        AnscCopyString(pValue,pHEAD->Description);
+        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->Description);
         ret = 0;
     }
     else if (strcmp(ParamName, "CurrentSource") == 0)
     {
-        AnscCopyString(pValue,pHEAD->CurrentSource);
+        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->CurrentSource);
         ret = 0;
     }
     else
@@ -162,7 +162,7 @@ BOOL TelcoVoiceMgrDml_ClkSync_SetParamStringValue(ANSC_HANDLE hInsContext, char*
         {
             TELCOVOICEMGR_LOCK_OR_EXIT()
 
-            AnscCopyString(pHEAD->CurrentSource, pString);
+            TELCOVOICEMGR_COPY_STRING(pHEAD->CurrentSource, pString);
 
             TELCOVOICEMGR_UNLOCK()
 
@@ -657,12 +657,12 @@ ULONG TelcoVoiceMgrDml_ClkSync_ClkSourceList_GetParamStringValue(ANSC_HANDLE hIn
 
     if (strcmp(ParamName, "Interface") == 0)
     {
-        AnscCopyString(pValue,pHEAD->Interface);
+        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->Interface);
         ret = 0;
     }
     else if (strcmp(ParamName, "Alias") == 0)
     {
-        AnscCopyString(pValue,pHEAD->Alias);
+        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->Alias);
         ret = 0;
     }
     else
@@ -749,7 +749,7 @@ BOOL TelcoVoiceMgrDml_ClkSync_ClkSourceList_SetParamStringValue(ANSC_HANDLE hIns
         {
             TELCOVOICEMGR_LOCK_OR_EXIT()
 
-            AnscCopyString(pHEAD->Interface,pString);
+            TELCOVOICEMGR_COPY_STRING(pHEAD->Interface, pString);
 
             TELCOVOICEMGR_UNLOCK()
 
@@ -760,7 +760,7 @@ BOOL TelcoVoiceMgrDml_ClkSync_ClkSourceList_SetParamStringValue(ANSC_HANDLE hIns
     {
         TELCOVOICEMGR_LOCK_OR_EXIT()
 
-        AnscCopyString(pHEAD->Alias,pString);
+        TELCOVOICEMGR_COPY_STRING(pHEAD->Alias, pString);
 
         TELCOVOICEMGR_UNLOCK()
 

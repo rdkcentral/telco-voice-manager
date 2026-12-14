@@ -125,4 +125,13 @@ ANSC_STATUS TelcoVoiceMgr_BackEndManagerInitialize(ANSC_HANDLE hThisObject);
 
 ANSC_STATUS TelcoVoiceMgr_BackEndManagerRemove(ANSC_HANDLE hThisObject);
 
+/* Bounded copy into a fixed-size char array; truncates and always NUL-terminates. */
+void TelcoVoiceMgr_CopyString(char *destination, size_t destinationSize, const char *source);
+
+#define TELCOVOICEMGR_COPY_STRING(dst, src) \
+    do { \
+        _Static_assert(!__builtin_types_compatible_p(__typeof__(dst), char *), "destination must be a char array"); \
+        TelcoVoiceMgr_CopyString((dst), sizeof(dst), (src)); \
+    } while (0)
+
 #endif
