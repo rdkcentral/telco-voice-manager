@@ -2819,8 +2819,17 @@ ULONG TelcoVoiceMgrDml_CallControl_GroupList_GetParamStringValue(ANSC_HANDLE hIn
 
     if (strcmp(ParamName, "Extensions") == 0)
     {
-        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->Extensions);
-        ret = 0;
+        size_t requiredSize = strlen(pHEAD->Extensions) + 1;
+        if (requiredSize > *pulSize)
+        {
+            *pulSize = requiredSize;
+            ret = 1;
+        }
+        else
+        {
+            TelcoVoiceMgr_CopyString(pValue, *pulSize, pHEAD->Extensions);
+            ret = 0;
+        }
     }
     else if (strcmp(ParamName, "Alias") == 0)
     {
