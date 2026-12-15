@@ -1791,7 +1791,7 @@ typedef  struct _DML_CALLCONTROL_NUMBERINGPLAN_PREFIXINFO
     void*       pParentCallCtrlNumPlan;
     CHAR        Alias[STR_LEN_64];
     BOOL        Enable;
-    CHAR        PrefixRange[STR_LEN_42 + 1];
+    CHAR        PrefixRange[STR_LEN_42];
     UINT        PrefixMinNumberOfDigits;
     UINT        PrefixMaxNumberOfDigits;
     UINT        NumberOfDigitsToRemove;
@@ -1846,7 +1846,7 @@ typedef  struct _DML_CALLCONTROL_OUTGOINGMAP
     void*       pParentVoiceService;
     BOOL        Enable;
     CHAR        Alias[STR_LEN_64];
-    CHAR        CLIPNoScreeningNumber[STR_LEN_32 + 1];
+    CHAR        CLIPNoScreeningNumber[STR_LEN_32];
     CHAR        Extension[STR_LEN_256];
     CHAR        Line[STR_LEN_256];
     UINT        Order;
@@ -2049,7 +2049,7 @@ typedef  struct _DML_CALLCONTROL_LINE
     CHAR                                  Alias[STR_LEN_64];
     TELCOVOICEMGR_CALL_STATE_ENUM         CallStatus;
     LINE_ORIGIN_ENUM                      Origin;
-    CHAR                                  DirectoryNumber[STR_LEN_32 + 1];
+    CHAR                                  DirectoryNumber[STR_LEN_32];
     CHAR                                  Provider[STR_LEN_256];
     CHAR                                  CallingFeatures[STR_LEN_256];
     DML_CALLCONTROL_LINE_STATS            Stats;
@@ -2088,9 +2088,9 @@ typedef  struct _DML_CALLCONTROL_CALLINGFEATURES_SET_CFT
     BOOL        Enable;
     CHAR        Alias[STR_LEN_64];
     DAY_ENUM    Day;
-    CHAR        StartTime[STR_LEN_5 + 1];
-    CHAR        EndTime[STR_LEN_5 + 1];
-    CHAR        ForwardedToNumber[STR_LEN_32 + 1];
+    CHAR        StartTime[STR_LEN_5];
+    CHAR        EndTime[STR_LEN_5];
+    CHAR        ForwardedToNumber[STR_LEN_32];
  } DML_CALLCONTROL_CALLINGFEATURES_SET_CFT,*PDML_CALLCONTROL_CALLINGFEATURES_SET_CFT;
 
 typedef  struct _DML_CALLCONTROL_CALLINGFEATURES_SET_CFT_CTRL
@@ -2113,7 +2113,7 @@ typedef  struct _DML_CALLCONTROL_CALLINGFEATURES_SET_SCF
     BOOL    Enable;
     CHAR    Alias[STR_LEN_64];
     CHAR    CallingNumber[STR_LEN_32];
-    CHAR    ForwardedToNumber[STR_LEN_32 + 1];
+    CHAR    ForwardedToNumber[STR_LEN_32];
  } DML_CALLCONTROL_CALLINGFEATURES_SET_SCF,*PDML_CALLCONTROL_CALLINGFEATURES_SET_SCF;
 
 typedef  struct _DML_CALLCONTROL_CALLINGFEATURES_SET_SCF_CTRL
@@ -2192,7 +2192,7 @@ typedef  struct _DML_CALLCONTROL_CALLINGFEATURES_SET
     BOOL                                                    CallerIDNameEnable;
     BOOL                                                    CallWaitingEnable;
     BOOL                                                    CallForwardUnconditionalEnable;
-    CHAR                                                    CallForwardUnconditionalNumber[STR_LEN_32 + 1];
+    CHAR                                                    CallForwardUnconditionalNumber[STR_LEN_32];
     BOOL                                                    CallForwardOnBusyEnable;
     CHAR                                                    CallForwardOnBusyNumber[STR_LEN_32];
     UINT                                                    CallForwardOnBusyRingTimeout;

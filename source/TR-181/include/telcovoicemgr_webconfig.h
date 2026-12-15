@@ -81,7 +81,7 @@ typedef struct
     unsigned char           IsHoldEnablePresent;
     unsigned char           X_RDK_Central_COM_PhoneCallerIDEnable;
     unsigned char           IsPhoneCallerIDEnablePresent;
-    char                    DirectoryNumber[BUFFER_LENGTH_32 + 1];
+    char                    DirectoryNumber[BUFFER_LENGTH_32];
     unsigned char           IsDirectoryNumberPresent;
     char                    LineEnable[BUFFER_LENGTH_16];
     unsigned char           IsLineEnablePresent;
@@ -227,7 +227,7 @@ typedef struct
     unsigned char           IsHoldEnablePresent;
     unsigned char           PhoneCallerIDEnable;
     unsigned char           IsPhoneCallerIDEnablePresent;
-    char                    DirectoryNumber[BUFFER_LENGTH_32 + 1];
+    char                    DirectoryNumber[BUFFER_LENGTH_32];
     unsigned char           IsDirectoryNumberPresent;
     char                    LineProvider[BUFFER_LENGTH_256];
     unsigned char           IsLineProviderPresent;
