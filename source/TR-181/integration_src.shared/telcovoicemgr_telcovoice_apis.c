@@ -1013,20 +1013,16 @@ ANSC_STATUS TelcoVoiceMgrDmlTelcoVoiceDataSet(const void *pData, size_t len)
         else if (strncmp(map_ptr->key.via.str.ptr, "subdoc_name",map_ptr->key.via.str.size) == 0)
         {
             if (map_ptr->val.type == MSGPACK_OBJECT_STR) {
-                char subdocName[sizeof(pWebConfig->subdoc_name)] = { 0 };
-                if (map_ptr->val.via.str.size < sizeof(subdocName)) {
-                    if (map_ptr->val.via.str.size > 0) {
-                        memcpy(subdocName, map_ptr->val.via.str.ptr, map_ptr->val.via.str.size);
-                    }
-                    subdocName[map_ptr->val.via.str.size] = '\0';
-                }
-                if (map_ptr->val.via.str.size >= sizeof(subdocName) ||
-                    strcpy_s(pWebConfig->subdoc_name, sizeof(pWebConfig->subdoc_name), subdocName) != 0) {
+                if (map_ptr->val.via.str.size >= sizeof(pWebConfig->subdoc_name)) {
                     CcspTraceError(("%s: Failed to copy subdoc name\n", __FUNCTION__));
                     msgpack_unpacked_destroy( &msg );
                     TelcoVoiceMgr_WebConfig_Free(pWebConfig);
                     return ANSC_STATUS_FAILURE;
                 }
+                if (map_ptr->val.via.str.size > 0) {
+                    memcpy(pWebConfig->subdoc_name, map_ptr->val.via.str.ptr, map_ptr->val.via.str.size);
+                }
+                pWebConfig->subdoc_name[map_ptr->val.via.str.size] = '\0';
                 CcspTraceInfo(("subdoc name :%s\n", pWebConfig->subdoc_name));
             }
         }

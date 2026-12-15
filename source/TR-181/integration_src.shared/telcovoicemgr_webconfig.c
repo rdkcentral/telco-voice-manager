@@ -137,22 +137,16 @@ ANSC_STATUS TelcoVoiceMgr_WebConfig_Process_LineTable( WebConfig_LineTable_t *e,
         {
             if( 0 == match(p, "DirectoryNumber") )
             {
-                char directoryNumber[BUFFER_LENGTH_32 + 1] = { 0 };
-                if( p->val.via.str.size >= sizeof(directoryNumber) )
+                if( p->val.via.str.size >= sizeof(e->DirectoryNumber) )
                 {
                     CcspTraceError(("%s: DirectoryNumber exceeds buffer size\n", __FUNCTION__));
                     return ANSC_STATUS_FAILURE;
                 }
                 if( p->val.via.str.size > 0 )
                 {
-                    memcpy(directoryNumber, p->val.via.str.ptr, p->val.via.str.size);
+                    memcpy(e->DirectoryNumber, p->val.via.str.ptr, p->val.via.str.size);
                 }
-                directoryNumber[p->val.via.str.size] = '\0';
-                if( strcpy_s(e->DirectoryNumber, sizeof(e->DirectoryNumber), directoryNumber) != 0 )
-                {
-                    CcspTraceError(("%s: Failed to copy DirectoryNumber\n", __FUNCTION__));
-                    return ANSC_STATUS_FAILURE;
-                }
+                e->DirectoryNumber[p->val.via.str.size] = '\0';
                 e->IsDirectoryNumberPresent = TRUE;
                 CcspTraceInfo(("DirectoryNumber :%s\n", e->DirectoryNumber));
             }

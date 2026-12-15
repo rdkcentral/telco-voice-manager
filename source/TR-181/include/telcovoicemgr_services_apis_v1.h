@@ -30,7 +30,6 @@
 #include <time.h>
 #include "ansc_platform.h"
 #include "ansc_string_util.h"
-#include "safec_lib_common.h"
 
 #define SYSEVENT_UPDATE_IFNAME             "telcovoicemgr_bound_ifname"
 #define SYSEVENT_UPDATE_IPFAMILY           "telcovoicemgr_ipaddr_family"

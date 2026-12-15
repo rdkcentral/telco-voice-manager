@@ -30,7 +30,6 @@
 #include <time.h>
 #include "ansc_platform.h"
 #include "ansc_string_util.h"
-#include "safec_lib_common.h"
 
  /***********************************
      Actual definition declaration

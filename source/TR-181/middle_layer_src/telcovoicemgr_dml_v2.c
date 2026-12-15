@@ -619,7 +619,8 @@ BOOL VoiceService_SetParamStringValue(ANSC_HANDLE hInsContext, char* ParamName, 
         {
             TELCOVOICEMGR_LOCK_OR_EXIT()
 
-            if( strcpy_s(pVoiceService->X_RDK_BoundIfName, sizeof(pVoiceService->X_RDK_BoundIfName), pString) != 0 )
+            int copyResult = snprintf(pVoiceService->X_RDK_BoundIfName, sizeof(pVoiceService->X_RDK_BoundIfName), "%s", pString);
+            if( copyResult < 0 || (size_t)copyResult >= sizeof(pVoiceService->X_RDK_BoundIfName) )
             {
                 CcspTraceError(("%s: Failed to copy X_RDK_BoundIfName\n", __FUNCTION__));
                 TELCOVOICEMGR_UNLOCK()

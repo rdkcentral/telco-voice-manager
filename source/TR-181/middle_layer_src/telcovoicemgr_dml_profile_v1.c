@@ -1066,7 +1066,8 @@ BOOL SIP_SetParamStringValue(ANSC_HANDLE hInsContext, char* ParamName, char* pSt
                         TELCOVOICEMGR_DML_DATA* pTelcoVoiceMgrDmlData = TelcoVoiceMgrDmlGetDataLocked();
                         if(pTelcoVoiceMgrDmlData != NULL)
                         {
-                            if( strcpy_s(pVoiceProfile->SIPObj.ConferencingURI, sizeof(pVoiceProfile->SIPObj.ConferencingURI), pString) != 0 )
+                            int copyResult = snprintf(pVoiceProfile->SIPObj.ConferencingURI, sizeof(pVoiceProfile->SIPObj.ConferencingURI), "%s", pString);
+                            if( copyResult < 0 || (size_t)copyResult >= sizeof(pVoiceProfile->SIPObj.ConferencingURI) )
                             {
                                 CcspTraceError(("%s: Failed to copy ConferencingURI\n", __FUNCTION__));
                                 TelcoVoiceMgrDmlGetDataRelease(pTelcoVoiceMgrDmlData);

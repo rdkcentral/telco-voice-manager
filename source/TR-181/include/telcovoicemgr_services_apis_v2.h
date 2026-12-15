@@ -30,7 +30,6 @@
 #include <time.h>
 #include "ansc_platform.h"
 #include "ansc_string_util.h"
-#include "safec_lib_common.h"
 
 #define TELCOVOICE_DATA_MAX                                128
 #define TELCOVOICEMGR_DATA_MAX_VOICE_SERVICES              1

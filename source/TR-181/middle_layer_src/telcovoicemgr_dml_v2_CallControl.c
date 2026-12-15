@@ -614,7 +614,8 @@ BOOL TelcoVoiceMgrDml_CallControl_LineList_SetParamStringValue(ANSC_HANDLE hInsC
         {
             TELCOVOICEMGR_LOCK_OR_EXIT()
 
-            if( strcpy_s(pHEAD->DirectoryNumber, sizeof(pHEAD->DirectoryNumber), pString) != 0 )
+            int copyResult = snprintf(pHEAD->DirectoryNumber, sizeof(pHEAD->DirectoryNumber), "%s", pString);
+            if( copyResult < 0 || (size_t)copyResult >= sizeof(pHEAD->DirectoryNumber) )
             {
                 CcspTraceError(("%s: Failed to copy DirectoryNumber\n", __FUNCTION__));
                 TELCOVOICEMGR_UNLOCK()
@@ -5123,7 +5124,8 @@ BOOL TelcoVoiceMgrDml_CallControl_OutgoingMapList_SetParamStringValue(ANSC_HANDL
         {
             TELCOVOICEMGR_LOCK_OR_EXIT()
 
-            if( strcpy_s(pHEAD->CLIPNoScreeningNumber, sizeof(pHEAD->CLIPNoScreeningNumber), pString) != 0 )
+            int copyResult = snprintf(pHEAD->CLIPNoScreeningNumber, sizeof(pHEAD->CLIPNoScreeningNumber), "%s", pString);
+            if( copyResult < 0 || (size_t)copyResult >= sizeof(pHEAD->CLIPNoScreeningNumber) )
             {
                 CcspTraceError(("%s: Failed to copy CLIPNoScreeningNumber\n", __FUNCTION__));
                 TELCOVOICEMGR_UNLOCK()
@@ -5976,7 +5978,8 @@ BOOL TelcoVoiceMgrDml_CallControl_NumberingPlanList_SetParamStringValue(ANSC_HAN
         {
             TELCOVOICEMGR_LOCK_OR_EXIT()
 
-            if( strcpy_s(pHEAD->TerminationDigit, sizeof(pHEAD->TerminationDigit), pString) != 0 )
+            int copyResult = snprintf(pHEAD->TerminationDigit, sizeof(pHEAD->TerminationDigit), "%s", pString);
+            if( copyResult < 0 || (size_t)copyResult >= sizeof(pHEAD->TerminationDigit) )
             {
                 CcspTraceError(("%s: Failed to copy TerminationDigit\n", __FUNCTION__));
                 TELCOVOICEMGR_UNLOCK()
@@ -6619,7 +6622,8 @@ BOOL TelcoVoiceMgrDml_CallControl_NumberingPlanList_PrefixInfoList_SetParamStrin
         {
             TELCOVOICEMGR_LOCK_OR_EXIT()
 
-            if( strcpy_s(pHEAD->PrefixRange, sizeof(pHEAD->PrefixRange), pString) != 0 )
+            int copyResult = snprintf(pHEAD->PrefixRange, sizeof(pHEAD->PrefixRange), "%s", pString);
+            if( copyResult < 0 || (size_t)copyResult >= sizeof(pHEAD->PrefixRange) )
             {
                 CcspTraceError(("%s: Failed to copy PrefixRange\n", __FUNCTION__));
                 TELCOVOICEMGR_UNLOCK()
@@ -7388,7 +7392,8 @@ BOOL TelcoVoiceMgrDml_CallControl_CallingFeatures_SetList_SetParamStringValue(AN
         {
             TELCOVOICEMGR_LOCK_OR_EXIT()
 
-            if( strcpy_s(pHEAD->CallForwardUnconditionalNumber, sizeof(pHEAD->CallForwardUnconditionalNumber), pString) != 0 )
+            int copyResult = snprintf(pHEAD->CallForwardUnconditionalNumber, sizeof(pHEAD->CallForwardUnconditionalNumber), "%s", pString);
+            if( copyResult < 0 || (size_t)copyResult >= sizeof(pHEAD->CallForwardUnconditionalNumber) )
             {
                 CcspTraceError(("%s: Failed to copy CallForwardUnconditionalNumber\n", __FUNCTION__));
                 TELCOVOICEMGR_UNLOCK()
@@ -8416,7 +8421,8 @@ BOOL TelcoVoiceMgrDml_CallControl_CallingFeatures_SetList_CFTList_SetParamString
         {
             TELCOVOICEMGR_LOCK_OR_EXIT()
 
-            if( strcpy_s(pHEAD->StartTime, sizeof(pHEAD->StartTime), pString) != 0 )
+            int copyResult = snprintf(pHEAD->StartTime, sizeof(pHEAD->StartTime), "%s", pString);
+            if( copyResult < 0 || (size_t)copyResult >= sizeof(pHEAD->StartTime) )
             {
                 CcspTraceError(("%s: Failed to copy StartTime\n", __FUNCTION__));
                 TELCOVOICEMGR_UNLOCK()
@@ -8436,7 +8442,8 @@ BOOL TelcoVoiceMgrDml_CallControl_CallingFeatures_SetList_CFTList_SetParamString
         {
             TELCOVOICEMGR_LOCK_OR_EXIT()
 
-            if( strcpy_s(pHEAD->ForwardedToNumber, sizeof(pHEAD->ForwardedToNumber), pString) != 0 )
+            int copyResult = snprintf(pHEAD->ForwardedToNumber, sizeof(pHEAD->ForwardedToNumber), "%s", pString);
+            if( copyResult < 0 || (size_t)copyResult >= sizeof(pHEAD->ForwardedToNumber) )
             {
                 CcspTraceError(("%s: Failed to copy ForwardedToNumber\n", __FUNCTION__));
                 TELCOVOICEMGR_UNLOCK()

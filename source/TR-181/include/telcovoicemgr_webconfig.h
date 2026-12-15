@@ -35,7 +35,6 @@
 #include "ansc_platform.h"
 #include "ansc_string_util.h"
 #include "webconfig_framework.h"
-#include "safec_lib_common.h"
 /* Buffer Length Macros */
 
 #define BUFFER_LENGTH_16                16
