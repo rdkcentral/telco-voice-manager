@@ -137,7 +137,7 @@ ANSC_STATUS TelcoVoiceMgr_WebConfig_Process_LineTable( WebConfig_LineTable_t *e,
         {
             if( 0 == match(p, "DirectoryNumber") )
             {
-                char directoryNumber[sizeof(e->DirectoryNumber)] = { 0 };
+                char directoryNumber[BUFFER_LENGTH_32 + 1] = { 0 };
                 if( p->val.via.str.size >= sizeof(directoryNumber) )
                 {
                     CcspTraceError(("%s: DirectoryNumber exceeds buffer size\n", __FUNCTION__));

@@ -886,6 +886,28 @@ int TelcoVoiceMgr_TelcoVoiceData_Rollback_Handler(void)
     return 0;
 }
 
+static void TelcoVoiceMgr_WebConfig_Free(TelcoVoice_WebConfig_t *pWebConfig)
+{
+    if (NULL == pWebConfig)
+    {
+        return;
+    }
+
+    if (NULL != pWebConfig->pstServiceInfo)
+    {
+        free(pWebConfig->pstServiceInfo->pstLineInfo);
+#ifdef FEATURE_RDKB_VOICE_DM_TR104_V2
+        free(pWebConfig->pstServiceInfo->pstSipNwInfo);
+        free(pWebConfig->pstServiceInfo->pstSipClientInfo);
+        free(pWebConfig->pstServiceInfo->pstVoIPInfo);
+        free(pWebConfig->pstServiceInfo->pstPOTSFxsInfo);
+#endif
+        free(pWebConfig->pstServiceInfo);
+    }
+
+    free(pWebConfig);
+}
+
 /* API to free the resources after blob apply */
 void TelcoVoiceMgr_TelcoVoiceData_Free_Resources(void *arg)
 {
@@ -903,42 +925,7 @@ void TelcoVoiceMgr_TelcoVoiceData_Free_Resources(void *arg)
 
     if ( NULL != pWebConfig )
     {
-        if( NULL != pWebConfig->pstServiceInfo )
-        {
-            if( NULL != pWebConfig->pstServiceInfo->pstLineInfo )
-            {
-                free(pWebConfig->pstServiceInfo->pstLineInfo);
-                pWebConfig->pstServiceInfo->pstLineInfo = NULL;
-            }
-#ifdef FEATURE_RDKB_VOICE_DM_TR104_V2
-            if( NULL != pWebConfig->pstServiceInfo->pstSipNwInfo )
-            {
-                free(pWebConfig->pstServiceInfo->pstSipNwInfo);
-                pWebConfig->pstServiceInfo->pstSipNwInfo = NULL;
-            }
-            if( NULL != pWebConfig->pstServiceInfo->pstSipClientInfo )
-            {
-                free(pWebConfig->pstServiceInfo->pstSipClientInfo);
-                pWebConfig->pstServiceInfo->pstSipClientInfo = NULL;
-            }
-            if( NULL != pWebConfig->pstServiceInfo->pstVoIPInfo )
-            {
-                free(pWebConfig->pstServiceInfo->pstVoIPInfo);
-                pWebConfig->pstServiceInfo->pstVoIPInfo = NULL;
-            }
-            if( NULL != pWebConfig->pstServiceInfo->pstPOTSFxsInfo )
-            {
-                free(pWebConfig->pstServiceInfo->pstPOTSFxsInfo);
-                pWebConfig->pstServiceInfo->pstPOTSFxsInfo = NULL;
-            }
-#endif
-            free(pWebConfig->pstServiceInfo);
-            pWebConfig->pstServiceInfo = NULL;
-        }
-
-        free(pWebConfig);
-        pWebConfig = NULL;
-
+        TelcoVoiceMgr_WebConfig_Free(pWebConfig);
         CcspTraceInfo(("%s:Success in clearing TelcoVoice webconfig resources\n",__FUNCTION__));
     }
 }
@@ -1019,43 +1006,7 @@ ANSC_STATUS TelcoVoiceMgrDmlTelcoVoiceDataSet(const void *pData, size_t len)
             if (TelcoVoiceMgr_WebConfig_Process_TelcoVoipParams(map_ptr->val, pWebConfig) != ANSC_STATUS_SUCCESS) {
                 CcspTraceError(("%s:Failed to copy telcovoip params",__FUNCTION__));
                 msgpack_unpacked_destroy( &msg );
-                if ( NULL != pWebConfig ) {
-                    if( NULL != pWebConfig->pstServiceInfo )
-                    {
-                        if( NULL != pWebConfig->pstServiceInfo->pstLineInfo )
-                        {
-                            free(pWebConfig->pstServiceInfo->pstLineInfo);
-                            pWebConfig->pstServiceInfo->pstLineInfo = NULL;
-                        }
-#ifdef FEATURE_RDKB_VOICE_DM_TR104_V2
-                        if( NULL != pWebConfig->pstServiceInfo->pstSipNwInfo )
-                        {
-                            free(pWebConfig->pstServiceInfo->pstSipNwInfo);
-                            pWebConfig->pstServiceInfo->pstSipNwInfo = NULL;
-                        }
-                        if( NULL != pWebConfig->pstServiceInfo->pstSipClientInfo )
-                        {
-                            free(pWebConfig->pstServiceInfo->pstSipClientInfo);
-                            pWebConfig->pstServiceInfo->pstSipClientInfo = NULL;
-                        }
-                        if( NULL != pWebConfig->pstServiceInfo->pstVoIPInfo )
-                        {
-                            free(pWebConfig->pstServiceInfo->pstVoIPInfo);
-                            pWebConfig->pstServiceInfo->pstVoIPInfo = NULL;
-                        }
-                        if( NULL != pWebConfig->pstServiceInfo->pstPOTSFxsInfo )
-                        {
-                            free(pWebConfig->pstServiceInfo->pstPOTSFxsInfo);
-                            pWebConfig->pstServiceInfo->pstPOTSFxsInfo = NULL;
-                        }
-#endif
-                        free(pWebConfig->pstServiceInfo);
-                        pWebConfig->pstServiceInfo = NULL;
-                    }
-                    free(pWebConfig);
-                    pWebConfig = NULL;
-                }
-
+                TelcoVoiceMgr_WebConfig_Free(pWebConfig);
                 return ANSC_STATUS_FAILURE;
             }
         }
@@ -1073,10 +1024,7 @@ ANSC_STATUS TelcoVoiceMgrDmlTelcoVoiceDataSet(const void *pData, size_t len)
                     strcpy_s(pWebConfig->subdoc_name, sizeof(pWebConfig->subdoc_name), subdocName) != 0) {
                     CcspTraceError(("%s: Failed to copy subdoc name\n", __FUNCTION__));
                     msgpack_unpacked_destroy( &msg );
-                    if (NULL != pWebConfig) {
-                        free(pWebConfig);
-                        pWebConfig = NULL;
-                    }
+                    TelcoVoiceMgr_WebConfig_Free(pWebConfig);
                     return ANSC_STATUS_FAILURE;
                 }
                 CcspTraceInfo(("subdoc name :%s\n", pWebConfig->subdoc_name));
@@ -1123,7 +1071,7 @@ ANSC_STATUS TelcoVoiceMgrDmlTelcoVoiceDataSet(const void *pData, size_t len)
     else
     {
         CcspTraceError(("%s: Failed to allocate execData\n", __FUNCTION__));
-        TelcoVoiceMgr_TelcoVoiceData_Free_Resources(pWebConfig);
+        TelcoVoiceMgr_WebConfig_Free(pWebConfig);
         return ANSC_STATUS_FAILURE;
     }
 
