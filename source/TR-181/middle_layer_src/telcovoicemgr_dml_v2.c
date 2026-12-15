@@ -619,7 +619,12 @@ BOOL VoiceService_SetParamStringValue(ANSC_HANDLE hInsContext, char* ParamName, 
         {
             TELCOVOICEMGR_LOCK_OR_EXIT()
 
-            AnscCopyString(pVoiceService->X_RDK_BoundIfName, pString);
+            if( strcpy_s(pVoiceService->X_RDK_BoundIfName, sizeof(pVoiceService->X_RDK_BoundIfName), pString) != 0 )
+            {
+                CcspTraceError(("%s: Failed to copy X_RDK_BoundIfName\n", __FUNCTION__));
+                TELCOVOICEMGR_UNLOCK()
+                return FALSE;
+            }
 
             TELCOVOICEMGR_UNLOCK()
 

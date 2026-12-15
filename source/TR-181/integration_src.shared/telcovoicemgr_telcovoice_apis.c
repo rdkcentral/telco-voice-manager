@@ -1057,8 +1057,22 @@ ANSC_STATUS TelcoVoiceMgrDmlTelcoVoiceDataSet(const void *pData, size_t len)
         else if (match(map_ptr, "subdoc_name") == 0)
         {
             if (map_ptr->val.type == MSGPACK_OBJECT_STR) {
-                if (TelcoVoiceMgr_WebConfig_CopyString(pWebConfig->subdoc_name, sizeof(pWebConfig->subdoc_name), &map_ptr->val.via.str, "subdoc_name") != ANSC_STATUS_SUCCESS) {
-                    goto cleanup_failure;
+                char subdocName[sizeof(pWebConfig->subdoc_name)] = { 0 };
+                if (map_ptr->val.via.str.size < sizeof(subdocName)) {
+                    if (map_ptr->val.via.str.size > 0) {
+                        memcpy(subdocName, map_ptr->val.via.str.ptr, map_ptr->val.via.str.size);
+                    }
+                    subdocName[map_ptr->val.via.str.size] = '\0';
+                }
+                if (map_ptr->val.via.str.size >= sizeof(subdocName) ||
+                    strcpy_s(pWebConfig->subdoc_name, sizeof(pWebConfig->subdoc_name), subdocName) != 0) {
+                    CcspTraceError(("%s: Failed to copy subdoc name\n", __FUNCTION__));
+                    msgpack_unpacked_destroy( &msg );
+                    if (NULL != pWebConfig) {
+                        free(pWebConfig);
+                        pWebConfig = NULL;
+                    }
+                    return ANSC_STATUS_FAILURE;
                 }
                 CcspTraceInfo(("subdoc name :%s\n", pWebConfig->subdoc_name));
             }
@@ -1100,6 +1114,12 @@ ANSC_STATUS TelcoVoiceMgrDmlTelcoVoiceDataSet(const void *pData, size_t len)
         execDataPf->freeResources = TelcoVoiceMgr_TelcoVoiceData_Free_Resources;
         PushBlobRequest(execDataPf);
         CcspTraceInfo(("%s PushBlobRequest Complete\n",__FUNCTION__));
+    }
+    else
+    {
+        CcspTraceError(("%s: Failed to allocate execData\n", __FUNCTION__));
+        TelcoVoiceMgr_TelcoVoiceData_Free_Resources(pWebConfig);
+        return ANSC_STATUS_FAILURE;
     }
 
     return ANSC_STATUS_SUCCESS;

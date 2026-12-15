@@ -497,7 +497,12 @@ BOOL VoiceService_SetParamStringValue(ANSC_HANDLE hInsContext, char* ParamName, 
                     TELCOVOICEMGR_DML_DATA* pTelcoVoiceMgrDmlData = TelcoVoiceMgrDmlGetDataLocked();
                     if(pTelcoVoiceMgrDmlData != NULL)
                     {
-                        AnscCopyString(pVoiceService->X_RDK_BoundIfName, pString);
+                        if( strcpy_s(pVoiceService->X_RDK_BoundIfName, sizeof(pVoiceService->X_RDK_BoundIfName), pString) != 0 )
+                        {
+                            CcspTraceError(("%s: Failed to copy X_RDK_BoundIfName\n", __FUNCTION__));
+                            TelcoVoiceMgrDmlGetDataRelease(pTelcoVoiceMgrDmlData);
+                            return FALSE;
+                        }
                         TelcoVoiceMgrDmlGetDataRelease(pTelcoVoiceMgrDmlData);
                         return TRUE;
                     }
@@ -836,7 +841,12 @@ BOOL X_RDK_Debug_SetParamStringValue(ANSC_HANDLE hInsContext, char* ParamName, c
                     TELCOVOICEMGR_DML_DATA* pTelcoVoiceMgrDmlData = TelcoVoiceMgrDmlGetDataLocked();
                     if(pTelcoVoiceMgrDmlData != NULL)
                     {
-                        AnscCopyString(pVoiceService->X_RDK_DebugObj.ModuleLogLevels, pString);
+                        if( strcpy_s(pVoiceService->X_RDK_DebugObj.ModuleLogLevels, sizeof(pVoiceService->X_RDK_DebugObj.ModuleLogLevels), pString) != 0 )
+                        {
+                            CcspTraceError(("%s: Failed to copy ModuleLogLevels\n", __FUNCTION__));
+                            TelcoVoiceMgrDmlGetDataRelease(pTelcoVoiceMgrDmlData);
+                            return FALSE;
+                        }
                         TelcoVoiceMgrDmlGetDataRelease(pTelcoVoiceMgrDmlData);
                         return TRUE;
                     }
