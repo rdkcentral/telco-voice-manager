@@ -159,43 +159,43 @@ ANSC_STATUS TelcoVoiceMgr_WebConfig_Process_LineTable( WebConfig_LineTable_t *e,
 #ifndef FEATURE_RDKB_VOICE_DM_TR104_V2
             else if( 0 == match(p, "LineEnable") )
             {
-                if( ANSC_STATUS_SUCCESS != TelcoVoiceMgr_WebConfig_CopyString(e->LineEnable, sizeof(e->LineEnable), &p->val.via.str, "LineEnable") )
-                    return ANSC_STATUS_FAILURE;
+                strncpy(e->LineEnable,p->val.via.str.ptr, p->val.via.str.size);
+                e->LineEnable[p->val.via.str.size] = '\0';
                 e->IsLineEnablePresent = TRUE;
                 CcspTraceInfo(("LineEnable :%s\n", e->LineEnable));
             }
             else if( 0 == match(p, "SIPAuthUserName") )
             {
-                if( ANSC_STATUS_SUCCESS != TelcoVoiceMgr_WebConfig_CopyString(e->SIPAuthUserName, sizeof(e->SIPAuthUserName), &p->val.via.str, "SIPAuthUserName") )
-                    return ANSC_STATUS_FAILURE;
+                strncpy(e->SIPAuthUserName,p->val.via.str.ptr, p->val.via.str.size);
+                e->SIPAuthUserName[p->val.via.str.size] = '\0';
                 e->IsSIPAuthUserNamePresent = TRUE;
                 CcspTraceInfo(("SIPAuthUserName :%s\n", e->SIPAuthUserName));
             }
             else if( 0 == match(p, "SIPAuthPassword") )
             {
-                if( ANSC_STATUS_SUCCESS != TelcoVoiceMgr_WebConfig_CopyString(e->SIPAuthPassword, sizeof(e->SIPAuthPassword), &p->val.via.str, "SIPAuthPassword") )
-                    return ANSC_STATUS_FAILURE;
+                strncpy(e->SIPAuthPassword,p->val.via.str.ptr, p->val.via.str.size);
+                e->SIPAuthPassword[p->val.via.str.size] = '\0';
                 e->IsSIPAuthPasswordPresent = TRUE;
             }
             else if( 0 == match(p, "SIPURI") )
             {
-                if( ANSC_STATUS_SUCCESS != TelcoVoiceMgr_WebConfig_CopyString(e->SIPURI, sizeof(e->SIPURI), &p->val.via.str, "SIPURI") )
-                    return ANSC_STATUS_FAILURE;
+                strncpy(e->SIPURI,p->val.via.str.ptr, p->val.via.str.size);
+                e->SIPURI[p->val.via.str.size] = '\0';
                 e->IsSIPURIPresent = TRUE;
                 CcspTraceInfo(("SIPURI :%s\n", e->SIPURI));
             }
 #else
             else if( 0 == match(p, "LineProvider") )
             {
-                if( ANSC_STATUS_SUCCESS != TelcoVoiceMgr_WebConfig_CopyString(e->LineProvider, sizeof(e->LineProvider), &p->val.via.str, "LineProvider") )
-                    return ANSC_STATUS_FAILURE;
+                strncpy(e->LineProvider,p->val.via.str.ptr, p->val.via.str.size);
+                e->LineProvider[p->val.via.str.size] = '\0';
                 e->IsLineProviderPresent = TRUE;
                 CcspTraceInfo(("LineProvider :%s\n", e->LineProvider));
             }
             else if( 0 == match(p, "LineCallingFeatures") )
             {
-                if( ANSC_STATUS_SUCCESS != TelcoVoiceMgr_WebConfig_CopyString(e->LineCallingFeatures, sizeof(e->LineCallingFeatures), &p->val.via.str, "LineCallingFeatures") )
-                    return ANSC_STATUS_FAILURE;
+                strncpy(e->LineCallingFeatures,p->val.via.str.ptr, p->val.via.str.size);
+                e->LineCallingFeatures[p->val.via.str.size] = '\0';
                 e->IsLineCallingFeaturesPresent = TRUE;
                 CcspTraceInfo(("LineCallingFeatures :%s\n", e->LineCallingFeatures));
             }
@@ -260,50 +260,50 @@ ANSC_STATUS TelcoVoiceMgr_WebConfig_Process_VoiceServiceParams( WebConfig_VoiceS
         {
             if( 0 == match(p, "OutboundProxy") )
             {
-                if( ANSC_STATUS_SUCCESS != TelcoVoiceMgr_WebConfig_CopyString(e->OutboundProxy, sizeof(e->OutboundProxy), &p->val.via.str, "OutboundProxy") )
-                    return ANSC_STATUS_FAILURE;
+                strncpy(e->OutboundProxy,p->val.via.str.ptr, p->val.via.str.size);
+                e->OutboundProxy[p->val.via.str.size] = '\0';
                 e->IsOutboundProxyPresent = TRUE;
                 CcspTraceInfo(("OutboundProxy :%s\n", e->OutboundProxy));
             }
             else if( 0 == match(p, "ProxyServer") )
             {
-                if( ANSC_STATUS_SUCCESS != TelcoVoiceMgr_WebConfig_CopyString(e->ProxyServer, sizeof(e->ProxyServer), &p->val.via.str, "ProxyServer") )
-                    return ANSC_STATUS_FAILURE;
+                strncpy(e->ProxyServer,p->val.via.str.ptr, p->val.via.str.size);
+                e->ProxyServer[p->val.via.str.size] = '\0';
                 e->IsProxyServerPresent = TRUE;
                 CcspTraceInfo(("ProxyServer :%s\n", e->ProxyServer));
             }
             else if( 0 == match(p, "RegistrarServer") )
             {
-                if( ANSC_STATUS_SUCCESS != TelcoVoiceMgr_WebConfig_CopyString(e->RegistrarServer, sizeof(e->RegistrarServer), &p->val.via.str, "RegistrarServer") )
-                    return ANSC_STATUS_FAILURE;
+                strncpy(e->RegistrarServer,p->val.via.str.ptr, p->val.via.str.size);
+                e->RegistrarServer[p->val.via.str.size] = '\0';
                 e->IsRegistrarServerPresent = TRUE;
                 CcspTraceInfo(("RegistrarServer :%s\n", e->RegistrarServer));
             }
             else if( 0 == match(p, "UserAgentDomain") )
             {
-                if( ANSC_STATUS_SUCCESS != TelcoVoiceMgr_WebConfig_CopyString(e->UserAgentDomain, sizeof(e->UserAgentDomain), &p->val.via.str, "UserAgentDomain") )
-                    return ANSC_STATUS_FAILURE;
+                strncpy(e->UserAgentDomain,p->val.via.str.ptr, p->val.via.str.size);
+                e->UserAgentDomain[p->val.via.str.size] = '\0';
                 e->IsUserAgentDomainPresent = TRUE;
                 CcspTraceInfo(("UserAgentDomain :%s\n", e->UserAgentDomain));
             }
             else if( 0 == match(p, "X_RDK-Central_COM_ConferencingURI") )
             {
-                if( ANSC_STATUS_SUCCESS != TelcoVoiceMgr_WebConfig_CopyString(e->X_RDK_Central_COM_ConferencingURI, sizeof(e->X_RDK_Central_COM_ConferencingURI), &p->val.via.str, "ConferencingURI") )
-                    return ANSC_STATUS_FAILURE;
+                strncpy(e->X_RDK_Central_COM_ConferencingURI,p->val.via.str.ptr, p->val.via.str.size);
+                e->X_RDK_Central_COM_ConferencingURI[p->val.via.str.size] = '\0';
                 e->IsConferencingURIPresent = TRUE;
                 CcspTraceInfo(("X_RDK_Central_COM_ConferencingURI :%s\n", e->X_RDK_Central_COM_ConferencingURI));
             }
             else if( 0 == match(p, "X_RDK-Central_COM_DigitMap") )
             {
-                if( ANSC_STATUS_SUCCESS != TelcoVoiceMgr_WebConfig_CopyString(e->X_RDK_Central_COM_DigitMap, sizeof(e->X_RDK_Central_COM_DigitMap), &p->val.via.str, "DigitMap") )
-                    return ANSC_STATUS_FAILURE;
+                strncpy(e->X_RDK_Central_COM_DigitMap,p->val.via.str.ptr, p->val.via.str.size);
+                e->X_RDK_Central_COM_DigitMap[p->val.via.str.size] = '\0';
                 e->IsDigitMapPresent = TRUE;
                 CcspTraceInfo(("X_RDK_Central_COM_DigitMap :%s\n", e->X_RDK_Central_COM_DigitMap));
             }
             else if( 0 == match(p, "X_RDK-Central_COM_EmergencyDigitMap") )
             {
-                if( ANSC_STATUS_SUCCESS != TelcoVoiceMgr_WebConfig_CopyString(e->X_RDK_Central_COM_EmergencyDigitMap, sizeof(e->X_RDK_Central_COM_EmergencyDigitMap), &p->val.via.str, "EmergencyDigitMap") )
-                    return ANSC_STATUS_FAILURE;
+                strncpy(e->X_RDK_Central_COM_EmergencyDigitMap,p->val.via.str.ptr, p->val.via.str.size);
+                e->X_RDK_Central_COM_EmergencyDigitMap[p->val.via.str.size] = '\0';
                 e->IsEmergencyDigitMapPresent = TRUE;
                 CcspTraceInfo(("X_RDK_Central_COM_EmergencyDigitMap :%s\n", e->X_RDK_Central_COM_EmergencyDigitMap));
             }
@@ -619,64 +619,64 @@ ANSC_STATUS TelcoVoiceMgr_WebConfig_Process_SipNetworkTable( WebConfig_SipNwTabl
         {
             if( 0 == match(p, "OutboundProxy") )
             {
-                if( ANSC_STATUS_SUCCESS != TelcoVoiceMgr_WebConfig_CopyString(e->OutboundProxy, sizeof(e->OutboundProxy), &p->val.via.str, "OutboundProxy") )
-                    return ANSC_STATUS_FAILURE;
+                strncpy(e->OutboundProxy,p->val.via.str.ptr, p->val.via.str.size);
+                e->OutboundProxy[p->val.via.str.size] = '\0';
                 e->IsOutboundProxyPresent = TRUE;
                 CcspTraceInfo(("OutboundProxy :%s\n", e->OutboundProxy));
             }
             else if( 0 == match(p, "ProxyServer") )
             {
-                if( ANSC_STATUS_SUCCESS != TelcoVoiceMgr_WebConfig_CopyString(e->ProxyServer, sizeof(e->ProxyServer), &p->val.via.str, "ProxyServer") )
-                    return ANSC_STATUS_FAILURE;
+                strncpy(e->ProxyServer,p->val.via.str.ptr, p->val.via.str.size);
+                e->ProxyServer[p->val.via.str.size] = '\0';
                 e->IsProxyServerPresent = TRUE;
                 CcspTraceInfo(("ProxyServer :%s\n", e->ProxyServer));
             }
             else if( 0 == match(p, "ProxyServerTransport") )
             {
-                if( ANSC_STATUS_SUCCESS != TelcoVoiceMgr_WebConfig_CopyString(e->ProxyServerTransport, sizeof(e->ProxyServerTransport), &p->val.via.str, "ProxyServerTransport") )
-                    return ANSC_STATUS_FAILURE;
+                strncpy(e->ProxyServerTransport,p->val.via.str.ptr, p->val.via.str.size);
+                e->ProxyServerTransport[p->val.via.str.size] = '\0';
                 e->IsProxyServerTransportPresent = TRUE;
                 CcspTraceInfo(("ProxyServerTransport :%s\n", e->ProxyServerTransport));
             }
             else if( 0 == match(p, "RegistrarServer") )
             {
-                if( ANSC_STATUS_SUCCESS != TelcoVoiceMgr_WebConfig_CopyString(e->RegistrarServer, sizeof(e->RegistrarServer), &p->val.via.str, "RegistrarServer") )
-                    return ANSC_STATUS_FAILURE;
+                strncpy(e->RegistrarServer,p->val.via.str.ptr, p->val.via.str.size);
+                e->RegistrarServer[p->val.via.str.size] = '\0';
                 e->IsRegistrarServerPresent = TRUE;
                 CcspTraceInfo(("RegistrarServer :%s\n", e->RegistrarServer));
             }
             else if( 0 == match(p, "RegistrarServerTransport") )
             {
-                if( ANSC_STATUS_SUCCESS != TelcoVoiceMgr_WebConfig_CopyString(e->RegistrarServerTransport, sizeof(e->RegistrarServerTransport), &p->val.via.str, "RegistrarServerTransport") )
-                    return ANSC_STATUS_FAILURE;
+                strncpy(e->RegistrarServerTransport,p->val.via.str.ptr, p->val.via.str.size);
+                e->RegistrarServerTransport[p->val.via.str.size] = '\0';
                 e->IsRegistrarServerTransportPresent = TRUE;
                 CcspTraceInfo(("RegistrarServerTransport :%s\n", e->RegistrarServerTransport));
             }
             else if( 0 == match(p, "UserAgentDomain") )
             {
-                if( ANSC_STATUS_SUCCESS != TelcoVoiceMgr_WebConfig_CopyString(e->UserAgentDomain, sizeof(e->UserAgentDomain), &p->val.via.str, "UserAgentDomain") )
-                    return ANSC_STATUS_FAILURE;
+                strncpy(e->UserAgentDomain,p->val.via.str.ptr, p->val.via.str.size);
+                e->UserAgentDomain[p->val.via.str.size] = '\0';
                 e->IsUserAgentDomainPresent = TRUE;
                 CcspTraceInfo(("UserAgentDomain :%s\n", e->UserAgentDomain));
             }
             else if( 0 == match(p, "UserAgentTransport") )
             {
-                if( ANSC_STATUS_SUCCESS != TelcoVoiceMgr_WebConfig_CopyString(e->UserAgentTransport, sizeof(e->UserAgentTransport), &p->val.via.str, "UserAgentTransport") )
-                    return ANSC_STATUS_FAILURE;
+                strncpy(e->UserAgentTransport,p->val.via.str.ptr, p->val.via.str.size);
+                e->UserAgentTransport[p->val.via.str.size] = '\0';
                 e->IsUserAgentTransportPresent = TRUE;
                 CcspTraceInfo(("UserAgentTransport :%s\n", e->UserAgentTransport));
             }
             else if( 0 == match(p, "SIPNetworkVoIPProfile") )
             {
-                if( ANSC_STATUS_SUCCESS != TelcoVoiceMgr_WebConfig_CopyString(e->SIPNetworkVoIPProfile, sizeof(e->SIPNetworkVoIPProfile), &p->val.via.str, "SIPNetworkVoIPProfile") )
-                    return ANSC_STATUS_FAILURE;
+                strncpy(e->SIPNetworkVoIPProfile,p->val.via.str.ptr, p->val.via.str.size);
+                e->SIPNetworkVoIPProfile[p->val.via.str.size] = '\0';
                 e->IsSIPNetworkVoIPProfilePresent = TRUE;
                 CcspTraceInfo(("SIPNetworkVoIPProfile :%s\n", e->SIPNetworkVoIPProfile));
             }
             else if( 0 == match(p, "ConferencingURI") )
             {
-                if( ANSC_STATUS_SUCCESS != TelcoVoiceMgr_WebConfig_CopyString(e->ConferencingURI, sizeof(e->ConferencingURI), &p->val.via.str, "ConferencingURI") )
-                    return ANSC_STATUS_FAILURE;
+                strncpy(e->ConferencingURI,p->val.via.str.ptr, p->val.via.str.size);
+                e->ConferencingURI[p->val.via.str.size] = '\0';
                 e->IsConferencingURIPresent = TRUE;
                 CcspTraceInfo(("ConferencingURI :%s\n", e->ConferencingURI));
             }
@@ -782,28 +782,28 @@ ANSC_STATUS TelcoVoiceMgr_WebConfig_Process_SipClientTable( WebConfig_SipClientT
         {
             if( 0 == match(p, "SIPAuthUserName") )
             {
-                if( ANSC_STATUS_SUCCESS != TelcoVoiceMgr_WebConfig_CopyString(e->SIPAuthUserName, sizeof(e->SIPAuthUserName), &p->val.via.str, "SIPAuthUserName") )
-                    return ANSC_STATUS_FAILURE;
+                strncpy(e->SIPAuthUserName,p->val.via.str.ptr, p->val.via.str.size);
+                e->SIPAuthUserName[p->val.via.str.size] = '\0';
                 e->IsSIPAuthUserNamePresent = TRUE;
                 CcspTraceInfo(("SIPAuthUserName :%s\n", e->SIPAuthUserName));
             }
             else if( 0 == match(p, "SIPAuthPassword") )
             {
-                if( ANSC_STATUS_SUCCESS != TelcoVoiceMgr_WebConfig_CopyString(e->SIPAuthPassword, sizeof(e->SIPAuthPassword), &p->val.via.str, "SIPAuthPassword") )
-                    return ANSC_STATUS_FAILURE;
+                strncpy(e->SIPAuthPassword,p->val.via.str.ptr, p->val.via.str.size);
+                e->SIPAuthPassword[p->val.via.str.size] = '\0';
                 e->IsSIPAuthPasswordPresent = TRUE;
             }
             else if( 0 == match(p, "SIPURI") )
             {
-                if( ANSC_STATUS_SUCCESS != TelcoVoiceMgr_WebConfig_CopyString(e->SIPURI, sizeof(e->SIPURI), &p->val.via.str, "SIPURI") )
-                    return ANSC_STATUS_FAILURE;
+                strncpy(e->SIPURI,p->val.via.str.ptr, p->val.via.str.size);
+                e->SIPURI[p->val.via.str.size] = '\0';
                 e->IsSIPURIPresent = TRUE;
                 CcspTraceInfo(("SIPURI :%s\n", e->SIPURI));
             }
             else if( 0 == match(p, "SIPClientNetwork") )
             {
-                if( ANSC_STATUS_SUCCESS != TelcoVoiceMgr_WebConfig_CopyString(e->SIPClientNetwork, sizeof(e->SIPClientNetwork), &p->val.via.str, "SIPClientNetwork") )
-                    return ANSC_STATUS_FAILURE;
+                strncpy(e->SIPClientNetwork,p->val.via.str.ptr, p->val.via.str.size);
+                e->SIPClientNetwork[p->val.via.str.size] = '\0';
                 e->IsSIPClientNetworkPresent = TRUE;
                 CcspTraceInfo(("SIPClientNetwork :%s\n", e->SIPClientNetwork));
             }
@@ -886,15 +886,15 @@ ANSC_STATUS TelcoVoiceMgr_WebConfig_Process_ProfileTable( WebConfig_VoIPTable_t 
         {
             if( 0 == match(p, "DigitMap") )
             {
-                if( ANSC_STATUS_SUCCESS != TelcoVoiceMgr_WebConfig_CopyString(e->DigitMap, sizeof(e->DigitMap), &p->val.via.str, "DigitMap") )
-                    return ANSC_STATUS_FAILURE;
+                strncpy(e->DigitMap,p->val.via.str.ptr, p->val.via.str.size);
+                e->DigitMap[p->val.via.str.size] = '\0';
                 e->IsDigitMapPresent = TRUE;
                 CcspTraceInfo(("DigitMap :%s\n", e->DigitMap));
             }
             else if( 0 == match(p, "EmergencyDigitMap") )
             {
-                if( ANSC_STATUS_SUCCESS != TelcoVoiceMgr_WebConfig_CopyString(e->EmergencyDigitMap, sizeof(e->EmergencyDigitMap), &p->val.via.str, "EmergencyDigitMap") )
-                    return ANSC_STATUS_FAILURE;
+                strncpy(e->EmergencyDigitMap,p->val.via.str.ptr, p->val.via.str.size);
+                e->EmergencyDigitMap[p->val.via.str.size] = '\0';
                 e->IsEmergencyDigitMapPresent = TRUE;
                 CcspTraceInfo(("EmergencyDigitMap :%s\n", e->EmergencyDigitMap));
             }
@@ -1012,8 +1012,8 @@ ANSC_STATUS TelcoVoiceMgr_WebConfig_Process_TelcoVoipParams(msgpack_object obj, 
         if ( 0 == match(p, "Spec") )
         {
             if (p->val.type == MSGPACK_OBJECT_STR) {
-                if( ANSC_STATUS_SUCCESS != TelcoVoiceMgr_WebConfig_CopyString(pWebConfig->spec, sizeof(pWebConfig->spec), &p->val.via.str, "Spec") )
-                    return ANSC_STATUS_FAILURE;
+                strncpy(pWebConfig->spec,p->val.via.str.ptr, p->val.via.str.size);
+                pWebConfig->spec[p->val.via.str.size] = '\0';
                 CcspTraceInfo(("Spec :%s\n", pWebConfig->spec));
                 if(strcmp(pWebConfig->spec, CURRENT_DML_VERSION))
                 {

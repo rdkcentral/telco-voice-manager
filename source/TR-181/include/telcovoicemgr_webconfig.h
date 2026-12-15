@@ -65,7 +65,7 @@
      WEBCONFIG Part
  */
 
-#define match(p, s) (((p)->key.type != MSGPACK_OBJECT_STR || (p)->key.via.str.size != strlen(s)) ? 1 : strncmp((p)->key.via.str.ptr, s, (p)->key.via.str.size))
+#define match(p, s) strncmp((p)->key.via.str.ptr, s, (p)->key.via.str.size)
 #define member_size(type, member) sizeof(((type *)0)->member)
 
 #ifndef FEATURE_RDKB_VOICE_DM_TR104_V2
@@ -274,7 +274,6 @@ typedef struct {
     WebConfig_VoiceServiceTable_t   *pstServiceInfo;
 } TelcoVoice_WebConfig_t;
 
-ANSC_STATUS TelcoVoiceMgr_WebConfig_CopyString(char *destination, size_t destinationSize, const msgpack_object_str *source, const char *fieldName);
 ANSC_STATUS TelcoVoiceMgr_WebConfig_Process_TelcoVoipParams(msgpack_object obj, TelcoVoice_WebConfig_t *pWebConfig);
 ANSC_STATUS TelcoVoiceMgr_WebConfig_Process_VoiceServiceParams( WebConfig_VoiceServiceTable_t *e, msgpack_object_map *map );
 ANSC_STATUS TelcoVoiceMgr_WebConfig_Process_LineTable( WebConfig_LineTable_t *e, msgpack_object_map *map );
