@@ -1061,18 +1061,25 @@ BOOL SIP_SetParamStringValue(ANSC_HANDLE hInsContext, char* ParamName, char* pSt
                 }
                 else if (strcmp(ParamName, "X_RDK-Central_COM_ConferencingURI") == 0)
                 {
+                    char conferencingURI[sizeof(pVoiceProfile->SIPObj.ConferencingURI)];
+                    int copyResult = snprintf(conferencingURI, sizeof(conferencingURI), "%s", pString);
+                    if( copyResult < 0 )
+                    {
+                        CcspTraceError(("%s: Failed to format ConferencingURI\n", __FUNCTION__));
+                        return FALSE;
+                    }
+                    if( (size_t)copyResult >= sizeof(conferencingURI) )
+                    {
+                        CcspTraceError(("%s: ConferencingURI exceeds buffer size\n", __FUNCTION__));
+                        return FALSE;
+                    }
+
                     if(TelcoVoiceMgrDmlSetConferencingURI(uVsIndex, uVpIndex, pString) == ANSC_STATUS_SUCCESS)
                     {
                         TELCOVOICEMGR_DML_DATA* pTelcoVoiceMgrDmlData = TelcoVoiceMgrDmlGetDataLocked();
                         if(pTelcoVoiceMgrDmlData != NULL)
                         {
-                            int copyResult = snprintf(pVoiceProfile->SIPObj.ConferencingURI, sizeof(pVoiceProfile->SIPObj.ConferencingURI), "%s", pString);
-                            if( copyResult < 0 || (size_t)copyResult >= sizeof(pVoiceProfile->SIPObj.ConferencingURI) )
-                            {
-                                CcspTraceError(("%s: Failed to copy ConferencingURI\n", __FUNCTION__));
-                                TelcoVoiceMgrDmlGetDataRelease(pTelcoVoiceMgrDmlData);
-                                return FALSE;
-                            }
+                            memcpy(pVoiceProfile->SIPObj.ConferencingURI, conferencingURI, (size_t)copyResult + 1);
                             TelcoVoiceMgrDmlGetDataRelease(pTelcoVoiceMgrDmlData);
                             return TRUE;
                         }

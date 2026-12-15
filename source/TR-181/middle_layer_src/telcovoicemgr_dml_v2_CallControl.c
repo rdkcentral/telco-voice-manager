@@ -610,17 +610,17 @@ BOOL TelcoVoiceMgrDml_CallControl_LineList_SetParamStringValue(ANSC_HANDLE hInsC
     {
         snprintf(HalName, MAX_STR_LEN, "Device.Services.VoiceService.%d.CallControl.Line.%d.DirectoryNumber",uVsIndex,uLineIndex);
 
+        if (strlen(pString) >= sizeof(pHEAD->DirectoryNumber))
+        {
+            CcspTraceError(("%s: DirectoryNumber too long\n", __FUNCTION__));
+            return FALSE;
+        }
+
         if (TelcoVoiceMgrHal_SetParamString(HalName,pString) == ANSC_STATUS_SUCCESS)
         {
             TELCOVOICEMGR_LOCK_OR_EXIT()
 
-            int copyResult = snprintf(pHEAD->DirectoryNumber, sizeof(pHEAD->DirectoryNumber), "%s", pString);
-            if( copyResult < 0 || (size_t)copyResult >= sizeof(pHEAD->DirectoryNumber) )
-            {
-                CcspTraceError(("%s: Failed to copy DirectoryNumber\n", __FUNCTION__));
-                TELCOVOICEMGR_UNLOCK()
-                return FALSE;
-            }
+            snprintf(pHEAD->DirectoryNumber, sizeof(pHEAD->DirectoryNumber), "%s", pString);
 
             TELCOVOICEMGR_UNLOCK()
 
@@ -5120,17 +5120,17 @@ BOOL TelcoVoiceMgrDml_CallControl_OutgoingMapList_SetParamStringValue(ANSC_HANDL
     {
         snprintf(HalName, MAX_STR_LEN, "Device.Services.VoiceService.%d.CallControl.OutgoingMap.%d.CLIPNoScreeningNumber",uVsIndex,uOutMapIndex);
 
+        if (strlen(pString) >= sizeof(pHEAD->CLIPNoScreeningNumber))
+        {
+            CcspTraceError(("%s: CLIPNoScreeningNumber too long\n", __FUNCTION__));
+            return FALSE;
+        }
+
         if (TelcoVoiceMgrHal_SetParamString(HalName,pString) == ANSC_STATUS_SUCCESS)
         {
             TELCOVOICEMGR_LOCK_OR_EXIT()
 
-            int copyResult = snprintf(pHEAD->CLIPNoScreeningNumber, sizeof(pHEAD->CLIPNoScreeningNumber), "%s", pString);
-            if( copyResult < 0 || (size_t)copyResult >= sizeof(pHEAD->CLIPNoScreeningNumber) )
-            {
-                CcspTraceError(("%s: Failed to copy CLIPNoScreeningNumber\n", __FUNCTION__));
-                TELCOVOICEMGR_UNLOCK()
-                return FALSE;
-            }
+            snprintf(pHEAD->CLIPNoScreeningNumber, sizeof(pHEAD->CLIPNoScreeningNumber), "%s", pString);
 
             TELCOVOICEMGR_UNLOCK()
 
@@ -5974,17 +5974,17 @@ BOOL TelcoVoiceMgrDml_CallControl_NumberingPlanList_SetParamStringValue(ANSC_HAN
     {
         snprintf(HalName, MAX_STR_LEN, "Device.Services.VoiceService.%d.CallControl.NumberingPlan.%d.TerminationDigit",uVsIndex,uNumPlanIndex);
 
+        if (strlen(pString) >= sizeof(pHEAD->TerminationDigit))
+        {
+            CcspTraceError(("%s: TerminationDigit too long\n", __FUNCTION__));
+            return FALSE;
+        }
+
         if (TelcoVoiceMgrHal_SetParamString(HalName,pString) == ANSC_STATUS_SUCCESS)
         {
             TELCOVOICEMGR_LOCK_OR_EXIT()
 
-            int copyResult = snprintf(pHEAD->TerminationDigit, sizeof(pHEAD->TerminationDigit), "%s", pString);
-            if( copyResult < 0 || (size_t)copyResult >= sizeof(pHEAD->TerminationDigit) )
-            {
-                CcspTraceError(("%s: Failed to copy TerminationDigit\n", __FUNCTION__));
-                TELCOVOICEMGR_UNLOCK()
-                return FALSE;
-            }
+            snprintf(pHEAD->TerminationDigit, sizeof(pHEAD->TerminationDigit), "%s", pString);
 
             TELCOVOICEMGR_UNLOCK()
 
@@ -6618,17 +6618,17 @@ BOOL TelcoVoiceMgrDml_CallControl_NumberingPlanList_PrefixInfoList_SetParamStrin
     {
         snprintf(HalName, MAX_STR_LEN, "Device.Services.VoiceService.%d.CallControl.NumberingPlan.%d.PrefixInfo.%d.PrefixRange",uVsIndex,uNumPlanIndex,uPrefixInfoIndex);
 
+        if (strlen(pString) >= sizeof(pHEAD->PrefixRange))
+        {
+            CcspTraceError(("%s: PrefixRange too long\n", __FUNCTION__));
+            return FALSE;
+        }
+
         if (TelcoVoiceMgrHal_SetParamString(HalName,pString) == ANSC_STATUS_SUCCESS)
         {
             TELCOVOICEMGR_LOCK_OR_EXIT()
 
-            int copyResult = snprintf(pHEAD->PrefixRange, sizeof(pHEAD->PrefixRange), "%s", pString);
-            if( copyResult < 0 || (size_t)copyResult >= sizeof(pHEAD->PrefixRange) )
-            {
-                CcspTraceError(("%s: Failed to copy PrefixRange\n", __FUNCTION__));
-                TELCOVOICEMGR_UNLOCK()
-                return FALSE;
-            }
+            snprintf(pHEAD->PrefixRange, sizeof(pHEAD->PrefixRange), "%s", pString);
 
             TELCOVOICEMGR_UNLOCK()
 
@@ -7388,17 +7388,17 @@ BOOL TelcoVoiceMgrDml_CallControl_CallingFeatures_SetList_SetParamStringValue(AN
     {
         snprintf(HalName, MAX_STR_LEN, "Device.Services.VoiceService.%d.CallControl.CallingFeatures.Set.%d.CallForwardUnconditionalNumber",uVsIndex,uSetIndex);
 
+        if (strlen(pString) >= sizeof(pHEAD->CallForwardUnconditionalNumber))
+        {
+            CcspTraceError(("%s: CallForwardUnconditionalNumber too long\n", __FUNCTION__));
+            return FALSE;
+        }
+
         if (TelcoVoiceMgrHal_SetParamString(HalName,pString) == ANSC_STATUS_SUCCESS)
         {
             TELCOVOICEMGR_LOCK_OR_EXIT()
 
-            int copyResult = snprintf(pHEAD->CallForwardUnconditionalNumber, sizeof(pHEAD->CallForwardUnconditionalNumber), "%s", pString);
-            if( copyResult < 0 || (size_t)copyResult >= sizeof(pHEAD->CallForwardUnconditionalNumber) )
-            {
-                CcspTraceError(("%s: Failed to copy CallForwardUnconditionalNumber\n", __FUNCTION__));
-                TELCOVOICEMGR_UNLOCK()
-                return FALSE;
-            }
+            snprintf(pHEAD->CallForwardUnconditionalNumber, sizeof(pHEAD->CallForwardUnconditionalNumber), "%s", pString);
 
             TELCOVOICEMGR_UNLOCK()
 
@@ -8417,17 +8417,17 @@ BOOL TelcoVoiceMgrDml_CallControl_CallingFeatures_SetList_CFTList_SetParamString
     {
         snprintf(HalName, MAX_STR_LEN, "Device.Services.VoiceService.%d.CallControl.CallingFeatures.Set.%d.CFT.%d.StartTime",uVsIndex,uSetIndex,uCFTIndex);
 
+        if (strlen(pString) >= sizeof(pHEAD->StartTime))
+        {
+            CcspTraceError(("%s: StartTime too long\n", __FUNCTION__));
+            return FALSE;
+        }
+
         if (TelcoVoiceMgrHal_SetParamString(HalName,pString) == ANSC_STATUS_SUCCESS)
         {
             TELCOVOICEMGR_LOCK_OR_EXIT()
 
-            int copyResult = snprintf(pHEAD->StartTime, sizeof(pHEAD->StartTime), "%s", pString);
-            if( copyResult < 0 || (size_t)copyResult >= sizeof(pHEAD->StartTime) )
-            {
-                CcspTraceError(("%s: Failed to copy StartTime\n", __FUNCTION__));
-                TELCOVOICEMGR_UNLOCK()
-                return FALSE;
-            }
+            snprintf(pHEAD->StartTime, sizeof(pHEAD->StartTime), "%s", pString);
 
             TELCOVOICEMGR_UNLOCK()
 
@@ -8438,17 +8438,17 @@ BOOL TelcoVoiceMgrDml_CallControl_CallingFeatures_SetList_CFTList_SetParamString
     {
         snprintf(HalName, MAX_STR_LEN, "Device.Services.VoiceService.%d.CallControl.CallingFeatures.Set.%d.CFT.%d.ForwardedToNumber",uVsIndex,uSetIndex,uCFTIndex);
 
+        if (strlen(pString) >= sizeof(pHEAD->ForwardedToNumber))
+        {
+            CcspTraceError(("%s: ForwardedToNumber too long\n", __FUNCTION__));
+            return FALSE;
+        }
+
         if (TelcoVoiceMgrHal_SetParamString(HalName,pString) == ANSC_STATUS_SUCCESS)
         {
             TELCOVOICEMGR_LOCK_OR_EXIT()
 
-            int copyResult = snprintf(pHEAD->ForwardedToNumber, sizeof(pHEAD->ForwardedToNumber), "%s", pString);
-            if( copyResult < 0 || (size_t)copyResult >= sizeof(pHEAD->ForwardedToNumber) )
-            {
-                CcspTraceError(("%s: Failed to copy ForwardedToNumber\n", __FUNCTION__));
-                TELCOVOICEMGR_UNLOCK()
-                return FALSE;
-            }
+            snprintf(pHEAD->ForwardedToNumber, sizeof(pHEAD->ForwardedToNumber), "%s", pString);
 
             TELCOVOICEMGR_UNLOCK()
 

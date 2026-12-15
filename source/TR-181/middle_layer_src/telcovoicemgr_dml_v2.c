@@ -615,17 +615,16 @@ BOOL VoiceService_SetParamStringValue(ANSC_HANDLE hInsContext, char* ParamName, 
 
     if (strcmp(ParamName, "X_RDK_BoundIfName") == 0)
     {
+        if(strlen(pString) >= sizeof(pVoiceService->X_RDK_BoundIfName))
+        {
+            CcspTraceError(("%s: X_RDK_BoundIfName too long\n", __FUNCTION__));
+            return FALSE;
+        }
         if(TelcoVoiceMgrDmlSetBoundIfname(pVoiceService->InstanceNumber, pString) == ANSC_STATUS_SUCCESS)
         {
             TELCOVOICEMGR_LOCK_OR_EXIT()
 
-            int copyResult = snprintf(pVoiceService->X_RDK_BoundIfName, sizeof(pVoiceService->X_RDK_BoundIfName), "%s", pString);
-            if( copyResult < 0 || (size_t)copyResult >= sizeof(pVoiceService->X_RDK_BoundIfName) )
-            {
-                CcspTraceError(("%s: Failed to copy X_RDK_BoundIfName\n", __FUNCTION__));
-                TELCOVOICEMGR_UNLOCK()
-                return FALSE;
-            }
+            snprintf(pVoiceService->X_RDK_BoundIfName, sizeof(pVoiceService->X_RDK_BoundIfName), "%s", pString);
 
             TELCOVOICEMGR_UNLOCK()
 
