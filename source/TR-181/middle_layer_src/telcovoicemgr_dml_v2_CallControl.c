@@ -608,7 +608,7 @@ BOOL TelcoVoiceMgrDml_CallControl_LineList_SetParamStringValue(ANSC_HANDLE hInsC
     }
     else if (strcmp(ParamName, "DirectoryNumber") == 0)
     {
-        snprintf(HalName, MAX_STR_LEN + 1, "Device.Services.VoiceService.%d.CallControl.Line.%d.DirectoryNumber",uVsIndex,uLineIndex);
+        snprintf(HalName, sizeof(HalName), "Device.Services.VoiceService.%d.CallControl.Line.%d.DirectoryNumber",uVsIndex,uLineIndex);
 
         if (strlen(pString) >= sizeof(pHEAD->DirectoryNumber))
         {
