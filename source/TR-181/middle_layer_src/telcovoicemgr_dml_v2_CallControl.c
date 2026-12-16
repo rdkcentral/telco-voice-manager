@@ -5118,7 +5118,7 @@ BOOL TelcoVoiceMgrDml_CallControl_OutgoingMapList_SetParamStringValue(ANSC_HANDL
     }
     else if (strcmp(ParamName, "CLIPNoScreeningNumber") == 0)
     {
-        snprintf(HalName, MAX_STR_LEN, "Device.Services.VoiceService.%d.CallControl.OutgoingMap.%d.CLIPNoScreeningNumber",uVsIndex,uOutMapIndex);
+        snprintf(HalName, sizeof(HalName), "Device.Services.VoiceService.%d.CallControl.OutgoingMap.%d.CLIPNoScreeningNumber",uVsIndex,uOutMapIndex);
 
         if (strlen(pString) >= sizeof(pHEAD->CLIPNoScreeningNumber))
         {
@@ -5972,7 +5972,7 @@ BOOL TelcoVoiceMgrDml_CallControl_NumberingPlanList_SetParamStringValue(ANSC_HAN
 
     if (strcmp(ParamName, "TerminationDigit") == 0)
     {
-        snprintf(HalName, MAX_STR_LEN, "Device.Services.VoiceService.%d.CallControl.NumberingPlan.%d.TerminationDigit",uVsIndex,uNumPlanIndex);
+        snprintf(HalName, sizeof(HalName), "Device.Services.VoiceService.%d.CallControl.NumberingPlan.%d.TerminationDigit",uVsIndex,uNumPlanIndex);
 
         if (strlen(pString) >= sizeof(pHEAD->TerminationDigit))
         {
@@ -6616,7 +6616,7 @@ BOOL TelcoVoiceMgrDml_CallControl_NumberingPlanList_PrefixInfoList_SetParamStrin
 
     if (strcmp(ParamName, "PrefixRange") == 0)
     {
-        snprintf(HalName, MAX_STR_LEN, "Device.Services.VoiceService.%d.CallControl.NumberingPlan.%d.PrefixInfo.%d.PrefixRange",uVsIndex,uNumPlanIndex,uPrefixInfoIndex);
+        snprintf(HalName, sizeof(HalName), "Device.Services.VoiceService.%d.CallControl.NumberingPlan.%d.PrefixInfo.%d.PrefixRange",uVsIndex,uNumPlanIndex,uPrefixInfoIndex);
 
         if (strlen(pString) >= sizeof(pHEAD->PrefixRange))
         {
@@ -7386,7 +7386,7 @@ BOOL TelcoVoiceMgrDml_CallControl_CallingFeatures_SetList_SetParamStringValue(AN
 
     if (strcmp(ParamName, "CallForwardUnconditionalNumber") == 0)
     {
-        snprintf(HalName, MAX_STR_LEN, "Device.Services.VoiceService.%d.CallControl.CallingFeatures.Set.%d.CallForwardUnconditionalNumber",uVsIndex,uSetIndex);
+        snprintf(HalName, sizeof(HalName), "Device.Services.VoiceService.%d.CallControl.CallingFeatures.Set.%d.CallForwardUnconditionalNumber",uVsIndex,uSetIndex);
 
         if (strlen(pString) >= sizeof(pHEAD->CallForwardUnconditionalNumber))
         {
@@ -8415,7 +8415,7 @@ BOOL TelcoVoiceMgrDml_CallControl_CallingFeatures_SetList_CFTList_SetParamString
 
     if (strcmp(ParamName, "StartTime") == 0)
     {
-        snprintf(HalName, MAX_STR_LEN, "Device.Services.VoiceService.%d.CallControl.CallingFeatures.Set.%d.CFT.%d.StartTime",uVsIndex,uSetIndex,uCFTIndex);
+        snprintf(HalName, sizeof(HalName), "Device.Services.VoiceService.%d.CallControl.CallingFeatures.Set.%d.CFT.%d.StartTime",uVsIndex,uSetIndex,uCFTIndex);
 
         if (strlen(pString) >= sizeof(pHEAD->StartTime))
         {
@@ -8436,7 +8436,7 @@ BOOL TelcoVoiceMgrDml_CallControl_CallingFeatures_SetList_CFTList_SetParamString
     }
     else if (strcmp(ParamName, "ForwardedToNumber") == 0)
     {
-        snprintf(HalName, MAX_STR_LEN, "Device.Services.VoiceService.%d.CallControl.CallingFeatures.Set.%d.CFT.%d.ForwardedToNumber",uVsIndex,uSetIndex,uCFTIndex);
+        snprintf(HalName, sizeof(HalName), "Device.Services.VoiceService.%d.CallControl.CallingFeatures.Set.%d.CFT.%d.ForwardedToNumber",uVsIndex,uSetIndex,uCFTIndex);
 
         if (strlen(pString) >= sizeof(pHEAD->ForwardedToNumber))
         {
