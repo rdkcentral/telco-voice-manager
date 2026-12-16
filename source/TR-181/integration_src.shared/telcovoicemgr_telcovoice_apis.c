@@ -895,17 +895,39 @@ static void TelcoVoiceMgr_WebConfig_Free(TelcoVoice_WebConfig_t *pWebConfig)
 
     if (NULL != pWebConfig->pstServiceInfo)
     {
-        free(pWebConfig->pstServiceInfo->pstLineInfo);
+        if( NULL != pWebConfig->pstServiceInfo->pstLineInfo )
+        {
+            free(pWebConfig->pstServiceInfo->pstLineInfo);
+            pWebConfig->pstServiceInfo->pstLineInfo = NULL;
+        }
 #ifdef FEATURE_RDKB_VOICE_DM_TR104_V2
-        free(pWebConfig->pstServiceInfo->pstSipNwInfo);
-        free(pWebConfig->pstServiceInfo->pstSipClientInfo);
-        free(pWebConfig->pstServiceInfo->pstVoIPInfo);
-        free(pWebConfig->pstServiceInfo->pstPOTSFxsInfo);
+        if( NULL != pWebConfig->pstServiceInfo->pstSipNwInfo )
+        {
+            free(pWebConfig->pstServiceInfo->pstSipNwInfo);
+            pWebConfig->pstServiceInfo->pstSipNwInfo = NULL;
+        }
+        if( NULL != pWebConfig->pstServiceInfo->pstSipClientInfo )
+        {
+            free(pWebConfig->pstServiceInfo->pstSipClientInfo);
+            pWebConfig->pstServiceInfo->pstSipClientInfo = NULL;
+        }
+        if( NULL != pWebConfig->pstServiceInfo->pstVoIPInfo )
+        {
+            free(pWebConfig->pstServiceInfo->pstVoIPInfo);
+            pWebConfig->pstServiceInfo->pstVoIPInfo = NULL;
+        }
+        if( NULL != pWebConfig->pstServiceInfo->pstPOTSFxsInfo )
+        {
+            free(pWebConfig->pstServiceInfo->pstPOTSFxsInfo);
+            pWebConfig->pstServiceInfo->pstPOTSFxsInfo = NULL;
+        }
 #endif
         free(pWebConfig->pstServiceInfo);
+        pWebConfig->pstServiceInfo = NULL;
     }
 
     free(pWebConfig);
+    pWebConfig = NULL;
 }
 
 /* API to free the resources after blob apply */

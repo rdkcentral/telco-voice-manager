@@ -35,6 +35,7 @@
 #include "ansc_platform.h"
 #include "ansc_string_util.h"
 #include "webconfig_framework.h"
+
 /* Buffer Length Macros */
 
 #define BUFFER_LENGTH_16                16
@@ -81,7 +82,7 @@ typedef struct
     unsigned char           IsHoldEnablePresent;
     unsigned char           X_RDK_Central_COM_PhoneCallerIDEnable;
     unsigned char           IsPhoneCallerIDEnablePresent;
-    char                    DirectoryNumber[BUFFER_LENGTH_32];
+    char                    DirectoryNumber[BUFFER_LENGTH_32 + 1];
     unsigned char           IsDirectoryNumberPresent;
     char                    LineEnable[BUFFER_LENGTH_16];
     unsigned char           IsLineEnablePresent;
@@ -227,7 +228,7 @@ typedef struct
     unsigned char           IsHoldEnablePresent;
     unsigned char           PhoneCallerIDEnable;
     unsigned char           IsPhoneCallerIDEnablePresent;
-    char                    DirectoryNumber[BUFFER_LENGTH_32];
+    char                    DirectoryNumber[BUFFER_LENGTH_32 + 1];
     unsigned char           IsDirectoryNumberPresent;
     char                    LineProvider[BUFFER_LENGTH_256];
     unsigned char           IsLineProviderPresent;
