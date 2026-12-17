@@ -868,7 +868,7 @@ typedef struct _TELCOVOICEMGR_DML_LINE
     void                                       *pParentVoiceProfile;
     TELCOVOICEMGR_ENABLE_ENUM                  Enable;
     CHAR                                       Alias[64];
-    CHAR                                       DirectoryNumber[32];
+    CHAR                                       DirectoryNumber[32 + 1];
     TELCOVOICEMGR_LINE_STATUS_ENUM             Status;
     TELCOVOICEMGR_CALL_STATE_ENUM              CallState;
     CHAR                                       X_RDK_OutboundProxyAddresses[BUF_LEN_256];
