@@ -443,22 +443,22 @@ ULONG TelcoVoiceMgrDml_MGCP_ClientList_GetParamStringValue(ANSC_HANDLE hInsConte
 
     if (strcmp(ParamName, "User") == 0)
     {
-        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->User);
+        AnscCopyString(pValue,pHEAD->User);
         ret = 0;
     }
     else if (strcmp(ParamName, "Network") == 0)
     {
-        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->Network);
+        AnscCopyString(pValue,pHEAD->Network);
         ret = 0;
     }
     else if (strcmp(ParamName, "Domain") == 0)
     {
-        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->Domain);
+        AnscCopyString(pValue,pHEAD->Domain);
         ret = 0;
     }
     else if (strcmp(ParamName, "Alias") == 0)
     {
-        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->Alias);
+        AnscCopyString(pValue,pHEAD->Alias);
         ret = 0;
     }
     else
@@ -546,7 +546,7 @@ BOOL TelcoVoiceMgrDml_MGCP_ClientList_SetParamStringValue(ANSC_HANDLE hInsContex
         {
             TELCOVOICEMGR_LOCK_OR_EXIT()
 
-            TELCOVOICEMGR_COPY_STRING(pHEAD->User, pString);
+            AnscCopyString(pHEAD->User,pString);
 
             TELCOVOICEMGR_UNLOCK()
 
@@ -561,7 +561,7 @@ BOOL TelcoVoiceMgrDml_MGCP_ClientList_SetParamStringValue(ANSC_HANDLE hInsContex
         {
             TELCOVOICEMGR_LOCK_OR_EXIT()
 
-            TELCOVOICEMGR_COPY_STRING(pHEAD->Network, pString);
+            AnscCopyString(pHEAD->Network,pString);
 
             TELCOVOICEMGR_UNLOCK()
 
@@ -576,7 +576,7 @@ BOOL TelcoVoiceMgrDml_MGCP_ClientList_SetParamStringValue(ANSC_HANDLE hInsContex
         {
             TELCOVOICEMGR_LOCK_OR_EXIT()
 
-            TELCOVOICEMGR_COPY_STRING(pHEAD->Domain, pString);
+            AnscCopyString(pHEAD->Domain,pString);
 
             TELCOVOICEMGR_UNLOCK()
 
@@ -587,7 +587,7 @@ BOOL TelcoVoiceMgrDml_MGCP_ClientList_SetParamStringValue(ANSC_HANDLE hInsContex
     {
         TELCOVOICEMGR_LOCK_OR_EXIT()
 
-        TELCOVOICEMGR_COPY_STRING(pHEAD->Alias, pString);
+        AnscCopyString(pHEAD->Alias,pString);
 
         TELCOVOICEMGR_UNLOCK()
 
@@ -1359,32 +1359,32 @@ ULONG TelcoVoiceMgrDml_MGCP_NetworkList_GetParamStringValue(ANSC_HANDLE hInsCont
 
     if (strcmp(ParamName, "VoIPProfile") == 0)
     {
-        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->VoIPProfile);
+        AnscCopyString(pValue,pHEAD->VoIPProfile);
         ret = 0;
     }
     else if (strcmp(ParamName, "STUNServer") == 0)
     {
-        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->STUNServer);
+        AnscCopyString(pValue,pHEAD->STUNServer);
         ret = 0;
     }
     else if (strcmp(ParamName, "CodecList") == 0)
     {
-        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->CodecList);
+        AnscCopyString(pValue,pHEAD->CodecList);
         ret = 0;
     }
     else if (strcmp(ParamName, "CallAgent2") == 0)
     {
-        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->CallAgent2);
+        AnscCopyString(pValue,pHEAD->CallAgent2);
         ret = 0;
     }
     else if (strcmp(ParamName, "CallAgent1") == 0)
     {
-        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->CallAgent1);
+        AnscCopyString(pValue,pHEAD->CallAgent1);
         ret = 0;
     }
     else if (strcmp(ParamName, "Alias") == 0)
     {
-        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->Alias);
+        AnscCopyString(pValue,pHEAD->Alias);
         ret = 0;
     }
     else
@@ -1471,7 +1471,7 @@ BOOL TelcoVoiceMgrDml_MGCP_NetworkList_SetParamStringValue(ANSC_HANDLE hInsConte
         {
             TELCOVOICEMGR_LOCK_OR_EXIT()
 
-            TELCOVOICEMGR_COPY_STRING(pHEAD->VoIPProfile, pString);
+            AnscCopyString(pHEAD->VoIPProfile,pString);
 
             TELCOVOICEMGR_UNLOCK()
 
@@ -1486,7 +1486,7 @@ BOOL TelcoVoiceMgrDml_MGCP_NetworkList_SetParamStringValue(ANSC_HANDLE hInsConte
         {
             TELCOVOICEMGR_LOCK_OR_EXIT()
 
-            TELCOVOICEMGR_COPY_STRING(pHEAD->STUNServer, pString);
+            AnscCopyString(pHEAD->STUNServer,pString);
 
             TELCOVOICEMGR_UNLOCK()
 
@@ -1501,7 +1501,7 @@ BOOL TelcoVoiceMgrDml_MGCP_NetworkList_SetParamStringValue(ANSC_HANDLE hInsConte
         {
             TELCOVOICEMGR_LOCK_OR_EXIT()
 
-            TELCOVOICEMGR_COPY_STRING(pHEAD->CodecList, pString);
+            AnscCopyString(pHEAD->CodecList,pString);
 
             TELCOVOICEMGR_UNLOCK()
 
@@ -1516,7 +1516,7 @@ BOOL TelcoVoiceMgrDml_MGCP_NetworkList_SetParamStringValue(ANSC_HANDLE hInsConte
         {
             TELCOVOICEMGR_LOCK_OR_EXIT()
 
-            TELCOVOICEMGR_COPY_STRING(pHEAD->CallAgent2, pString);
+            AnscCopyString(pHEAD->CallAgent2,pString);
 
             TELCOVOICEMGR_UNLOCK()
 
@@ -1531,7 +1531,7 @@ BOOL TelcoVoiceMgrDml_MGCP_NetworkList_SetParamStringValue(ANSC_HANDLE hInsConte
         {
             TELCOVOICEMGR_LOCK_OR_EXIT()
 
-            TELCOVOICEMGR_COPY_STRING(pHEAD->CallAgent1, pString);
+            AnscCopyString(pHEAD->CallAgent1,pString);
 
             TELCOVOICEMGR_UNLOCK()
 
@@ -1542,7 +1542,7 @@ BOOL TelcoVoiceMgrDml_MGCP_NetworkList_SetParamStringValue(ANSC_HANDLE hInsConte
     {
         TELCOVOICEMGR_LOCK_OR_EXIT()
 
-        TELCOVOICEMGR_COPY_STRING(pHEAD->Alias, pString);
+        AnscCopyString(pHEAD->Alias,pString);
 
         TELCOVOICEMGR_UNLOCK()
 

@@ -77,22 +77,22 @@ ULONG X_RDK_Debug_GetParamStringValue(ANSC_HANDLE hInsContext, char* ParamName, 
 
     if (strcmp(ParamName, "ModuleLogLevels") == 0)
     {
-        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->ModuleLogLevels);
+        AnscCopyString(pValue,pHEAD->ModuleLogLevels);
         ret = 0;
     }
     else if (strcmp(ParamName, "LogServer") == 0)
     {
-        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->LogServer);
+        AnscCopyString(pValue,pHEAD->LogServer);
         ret = 0;
     }
     else if (strcmp(ParamName, "CCTKTraceLevel") == 0)
     {
-        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->CCTKTraceLevel);
+        AnscCopyString(pValue,pHEAD->CCTKTraceLevel);
         ret = 0;
     }
     else if (strcmp(ParamName, "CCTKTraceGroup") == 0)
     {
-        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->CCTKTraceGroup);
+        AnscCopyString(pValue,pHEAD->CCTKTraceGroup);
         ret = 0;
     }
     else
@@ -222,7 +222,7 @@ BOOL X_RDK_Debug_SetParamStringValue(ANSC_HANDLE hInsContext, char* ParamName, c
         if(TelcoVoiceMgrDmlSetCCTKTraceGroup(uVsIndex, pString) == ANSC_STATUS_SUCCESS)
         {
             TELCOVOICEMGR_LOCK_OR_EXIT()
-            TELCOVOICEMGR_COPY_STRING(pVoiceService->X_RDK_DebugObj.CCTKTraceGroup, pString);
+            AnscCopyString(pVoiceService->X_RDK_DebugObj.CCTKTraceGroup, pString);
             TELCOVOICEMGR_UNLOCK()
             ret = TRUE;
         }
@@ -232,7 +232,7 @@ BOOL X_RDK_Debug_SetParamStringValue(ANSC_HANDLE hInsContext, char* ParamName, c
         if(TelcoVoiceMgrDmlSetCCTKTraceLevel(uVsIndex, pString) == ANSC_STATUS_SUCCESS)
         {
             TELCOVOICEMGR_LOCK_OR_EXIT()
-            TELCOVOICEMGR_COPY_STRING(pVoiceService->X_RDK_DebugObj.CCTKTraceLevel, pString);
+            AnscCopyString(pVoiceService->X_RDK_DebugObj.CCTKTraceLevel, pString);
             TELCOVOICEMGR_UNLOCK()
             ret = TRUE;
         }
@@ -242,7 +242,7 @@ BOOL X_RDK_Debug_SetParamStringValue(ANSC_HANDLE hInsContext, char* ParamName, c
         if(TelcoVoiceMgrDmlSetModuleLogLevel(uVsIndex, pString) == ANSC_STATUS_SUCCESS)
         {
             TELCOVOICEMGR_LOCK_OR_EXIT()
-            TELCOVOICEMGR_COPY_STRING(pVoiceService->X_RDK_DebugObj.ModuleLogLevels, pString);
+            AnscCopyString(pVoiceService->X_RDK_DebugObj.ModuleLogLevels, pString);
             TELCOVOICEMGR_UNLOCK()
             ret = TRUE;
         }
@@ -258,7 +258,7 @@ BOOL X_RDK_Debug_SetParamStringValue(ANSC_HANDLE hInsContext, char* ParamName, c
         if(TelcoVoiceMgrDmlSetLogServer(uVsIndex, pString) == ANSC_STATUS_SUCCESS)
         {
             TELCOVOICEMGR_LOCK_OR_EXIT()
-            TELCOVOICEMGR_COPY_STRING(pVoiceService->X_RDK_DebugObj.LogServer, pString);
+            AnscCopyString(pVoiceService->X_RDK_DebugObj.LogServer, pString);
             TELCOVOICEMGR_UNLOCK()
             ret = TRUE;
         }

@@ -209,14 +209,14 @@ X_RDK_Report_VoiceService_GetParamStringValue
         int bufsize = VoiceServiceReportGetSchemaBufferSize();
         if(!bufsize)
         {
-            TelcoVoiceMgr_CopyString(pValue, *pUlSize, EMPTY_BUFFER);
+            AnscCopyString(pValue, EMPTY_BUFFER);
             return FALSE;
         }
         else
         {
             if (bufsize < *pUlSize)
             {
-                TelcoVoiceMgr_CopyString(pValue, *pUlSize, VoiceServiceReportGetSchemaBuffer());
+                AnscCopyString(pValue, VoiceServiceReportGetSchemaBuffer());
                 return FALSE;
             }
             else
@@ -235,14 +235,14 @@ X_RDK_Report_VoiceService_GetParamStringValue
         if(!bufsize)
         {
             char result[1024] = "Schema Buffer is empty";
-            TelcoVoiceMgr_CopyString(pValue, *pUlSize, (char*)&result);
+            AnscCopyString(pValue, (char*)&result);
             return FALSE;
         }
         else
         {
             if (bufsize < *pUlSize)
             {
-                TelcoVoiceMgr_CopyString(pValue, *pUlSize, VoiceServiceReportGetSchemaIDBuffer());
+                AnscCopyString(pValue, VoiceServiceReportGetSchemaIDBuffer());
                 return FALSE;
             }
             else
@@ -407,7 +407,7 @@ X_RDK_Report_VoiceService_Validate
         BOOL validated = VoiceServiceReportValidateReportingPeriod(pVoiceServiceReport->ReportingPeriod);
         if(!validated)
         {
-            snprintf(pReturnParamName, sizeof("ReportingPeriod"), "%s", "ReportingPeriod");
+            AnscCopyString(pReturnParamName, "ReportingPeriod");
             *puLength = AnscSizeOfString("ReportingPeriod");
             return FALSE;
         }

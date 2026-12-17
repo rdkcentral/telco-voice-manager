@@ -76,12 +76,12 @@ ULONG TelcoVoiceMgrDml_ReservedPorts_GetParamStringValue(ANSC_HANDLE hInsContext
 
     if (strcmp(ParamName, "WANPortRange") == 0)
     {
-        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->WANPortRange);
+        AnscCopyString(pValue,pHEAD->WANPortRange);
         ret = 0;
     }
     else if (strcmp(ParamName, "LANPortRange") == 0)
     {
-        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->LANPortRange);
+        AnscCopyString(pValue,pHEAD->LANPortRange);
         ret = 0;
     }
     else
@@ -163,7 +163,7 @@ BOOL TelcoVoiceMgrDml_ReservedPorts_SetParamStringValue(ANSC_HANDLE hInsContext,
         {
             TELCOVOICEMGR_LOCK_OR_EXIT()
 
-            TELCOVOICEMGR_COPY_STRING(pHEAD->WANPortRange, pString);
+            AnscCopyString(pHEAD->WANPortRange, pString);
 
             TELCOVOICEMGR_UNLOCK()
 
@@ -178,7 +178,7 @@ BOOL TelcoVoiceMgrDml_ReservedPorts_SetParamStringValue(ANSC_HANDLE hInsContext,
         {
             TELCOVOICEMGR_LOCK_OR_EXIT()
 
-            TELCOVOICEMGR_COPY_STRING(pHEAD->LANPortRange, pString);
+            AnscCopyString(pHEAD->LANPortRange, pString);
 
             TELCOVOICEMGR_UNLOCK()
 

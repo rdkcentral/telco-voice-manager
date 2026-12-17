@@ -172,17 +172,17 @@ LONG PhyInterface_GetParamStringValue(ANSC_HANDLE hInsContext, char* ParamName, 
 
     if (strcmp(ParamName, "Alias") == 0)
     {
-        TelcoVoiceMgr_CopyString(pValue, *pUlSize,pDmlPhyInterface->Alias);
+        AnscCopyString(pValue,pDmlPhyInterface->Alias);
         ret = 0;
     }
     else if (strcmp(ParamName, "PhyPort") == 0)
     {
-        TelcoVoiceMgr_CopyString(pValue, *pUlSize,pDmlPhyInterface->PhyPort);
+        AnscCopyString(pValue,pDmlPhyInterface->PhyPort);
         ret = 0;
     } 
     else if (strcmp(ParamName, "Description") == 0)
     {
-        TelcoVoiceMgr_CopyString(pValue, *pUlSize,pDmlPhyInterface->Description);
+        AnscCopyString(pValue,pDmlPhyInterface->Description);
         ret = 0;
     }
     else
@@ -671,38 +671,38 @@ LONG PhyInterfaceTests_GetParamStringValue(ANSC_HANDLE hInsContext, char* ParamN
                  
             if(pDmlPhyInterfaceTests->TestSelector == PHYINTERFACE_TESTSELECTOR_PHONE_CONNECTIVITY_TEST)
             {
-                TelcoVoiceMgr_CopyString(pValue, *pUlSize,"PhoneConnectivityTest");
+                AnscCopyString(pValue,"PhoneConnectivityTest");
                 ret = 0;
             }
             else if(pDmlPhyInterfaceTests->TestSelector == PHYINTERFACE_TESTSELECTOR_HAZARD_POTENTIAL)
             {
-                TelcoVoiceMgr_CopyString(pValue, *pUlSize,"Hazard Potential");
+                AnscCopyString(pValue,"Hazard Potential");
                 ret = 0;
             }
             else if(pDmlPhyInterfaceTests->TestSelector == PHYINTERFACE_TESTSELECTOR_FOREIGN_VOLTAGE)
             {
-                TelcoVoiceMgr_CopyString(pValue, *pUlSize,"Foreign Voltage");
+                AnscCopyString(pValue,"Foreign Voltage");
                 ret = 0;
             }   
             else if(pDmlPhyInterfaceTests->TestSelector == PHYINTERFACE_TESTSELECTOR_RESISTIVE_FAULTS)
             {
-                TelcoVoiceMgr_CopyString(pValue, *pUlSize,"Resistive Faults");
+                AnscCopyString(pValue,"Resistive Faults");
                 ret = 0;
             }   
             else if(pDmlPhyInterfaceTests->TestSelector == PHYINTERFACE_TESTSELECTOR_OFF_HOOK)
             {
-                TelcoVoiceMgr_CopyString(pValue, *pUlSize,"Off-hook");
+                AnscCopyString(pValue,"Off-hook");
                 ret = 0;
             }   
             else if(pDmlPhyInterfaceTests->TestSelector == PHYINTERFACE_TESTSELECTOR_REN)
             {
-                TelcoVoiceMgr_CopyString(pValue, *pUlSize,"REN");
+                AnscCopyString(pValue,"REN");
                 ret = 0;
             }   
         }
         else if (strcmp(ParamName, "X_RDK_TestResult") == 0)
         {
-            TelcoVoiceMgr_CopyString(pValue, *pUlSize,pDmlPhyInterfaceTests->X_RDK_TestResult);
+            AnscCopyString(pValue,pDmlPhyInterfaceTests->X_RDK_TestResult);
             ret = 0;
         }
         else

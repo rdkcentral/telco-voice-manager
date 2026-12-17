@@ -154,7 +154,7 @@ LONG VoiceProfile_GetParamStringValue(ANSC_HANDLE hInsContext, char* ParamName, 
             { 
                 if(strlen(pVoiceProfile->X_RDK_DigitMap) < *pUlSize)
                 {
-                  TelcoVoiceMgr_CopyString(pValue, *pUlSize, pVoiceProfile->X_RDK_DigitMap);
+                  AnscCopyString(pValue, pVoiceProfile->X_RDK_DigitMap);
                   ret = 0;
                 }
                 else
@@ -172,7 +172,7 @@ LONG VoiceProfile_GetParamStringValue(ANSC_HANDLE hInsContext, char* ParamName, 
             {
                 if(strlen(pVoiceProfile->EmergencyDigitMap) < *pUlSize)
                 {
-                  TelcoVoiceMgr_CopyString(pValue, *pUlSize, pVoiceProfile->EmergencyDigitMap);
+                  AnscCopyString(pValue, pVoiceProfile->EmergencyDigitMap);
                   ret = 0;
                 }
                 else
@@ -188,32 +188,32 @@ LONG VoiceProfile_GetParamStringValue(ANSC_HANDLE hInsContext, char* ParamName, 
             }
             else if (strcmp(ParamName, "Alias") == 0)
             {
-                TelcoVoiceMgr_CopyString(pValue, *pUlSize, pVoiceProfile->Alias);
+                AnscCopyString(pValue, pVoiceProfile->Alias);
                 ret = 0;
             }
             else if (strcmp(ParamName, "Name") == 0)
             {
-                TelcoVoiceMgr_CopyString(pValue, *pUlSize, pVoiceProfile->Name);
+                AnscCopyString(pValue, pVoiceProfile->Name);
                 ret = 0;
             }
             else if (strcmp(ParamName, "SignalingProtocol") == 0)
             {
-                TelcoVoiceMgr_CopyString(pValue, *pUlSize, pVoiceProfile->SignalingProtocol);
+                AnscCopyString(pValue, pVoiceProfile->SignalingProtocol);
                 ret = 0;
             }
             else if (strcmp(ParamName, "Region") == 0)
             {
-                TelcoVoiceMgr_CopyString(pValue, *pUlSize, pVoiceProfile->Region);
+                AnscCopyString(pValue, pVoiceProfile->Region);
                 ret = 0;
             }
             else if (strcmp(ParamName, "DigitMap") == 0)
             {
-                TelcoVoiceMgr_CopyString(pValue, *pUlSize, pVoiceProfile->DigitMap);
+                AnscCopyString(pValue, pVoiceProfile->DigitMap);
                 ret = 0;
             }
             else if (strcmp(ParamName, "STUNServer") == 0)
             {
-                TelcoVoiceMgr_CopyString(pValue, *pUlSize, pVoiceProfile->STUNServer);
+                AnscCopyString(pValue, pVoiceProfile->STUNServer);
                 ret = 0;
             }
             else
@@ -314,7 +314,7 @@ BOOL VoiceProfile_SetParamStringValue(ANSC_HANDLE hInsContext, char* ParamName, 
                         TELCOVOICEMGR_DML_DATA* pTelcoVoiceMgrDmlData = TelcoVoiceMgrDmlGetDataLocked();
                         if(pTelcoVoiceMgrDmlData != NULL)
                         {
-                            TELCOVOICEMGR_COPY_STRING(pVoiceProfile->DigitMap, pString);
+                            AnscCopyString(pVoiceProfile->DigitMap, pString);
                             TelcoVoiceMgrDmlGetDataRelease(pTelcoVoiceMgrDmlData);
                             return TRUE;
                         }
@@ -871,75 +871,75 @@ LONG SIP_GetParamStringValue(ANSC_HANDLE hInsContext, char* ParamName, char* pVa
           {
             if (strcmp(ParamName, "OutboundProxy") == 0)
             { 
-                TelcoVoiceMgr_CopyString(pValue, *pUlSize, pVoiceProfile->SIPObj.OutboundProxy);
+                AnscCopyString(pValue, pVoiceProfile->SIPObj.OutboundProxy);
                 ret = 0;
             }
             else if (strcmp(ParamName, "ProxyServer") == 0)
             {
-                TelcoVoiceMgr_CopyString(pValue, *pUlSize, pVoiceProfile->SIPObj.ProxyServer);
+                AnscCopyString(pValue, pVoiceProfile->SIPObj.ProxyServer);
                 ret = 0;
             }
             else if (strcmp(ParamName, "RegistrarServer") == 0)
             {
-                TelcoVoiceMgr_CopyString(pValue, *pUlSize, pVoiceProfile->SIPObj.RegistrarServer);
+                AnscCopyString(pValue, pVoiceProfile->SIPObj.RegistrarServer);
                 ret = 0;
             }
             else if (strcmp(ParamName, "UserAgentDomain") == 0)
             {
-                TelcoVoiceMgr_CopyString(pValue, *pUlSize, pVoiceProfile->SIPObj.UserAgentDomain);
+                AnscCopyString(pValue, pVoiceProfile->SIPObj.UserAgentDomain);
                 ret = 0;
             }
             else if (strcmp(ParamName, "X_RDK-Central_COM_ConferencingURI") == 0)
             {
-                TelcoVoiceMgr_CopyString(pValue, *pUlSize, pVoiceProfile->SIPObj.ConferencingURI);
+                AnscCopyString(pValue, pVoiceProfile->SIPObj.ConferencingURI);
                 ret = 0;
             }
             else if (strcmp(ParamName, "UserAgentTransport") == 0)
             {
-                TelcoVoiceMgr_CopyString(pValue, *pUlSize, pVoiceProfile->SIPObj.UserAgentTransport);
+                AnscCopyString(pValue, pVoiceProfile->SIPObj.UserAgentTransport);
                 ret = 0;
             }
             else if (strcmp(ParamName, "RegistrarServerTransport") == 0)
             {
-                TelcoVoiceMgr_CopyString(pValue, *pUlSize, pVoiceProfile->SIPObj.RegistrarServerTransport);
+                AnscCopyString(pValue, pVoiceProfile->SIPObj.RegistrarServerTransport);
                 ret = 0;
             }
             else if (strcmp(ParamName, "Organization") == 0)
             {
-                TelcoVoiceMgr_CopyString(pValue, *pUlSize, pVoiceProfile->SIPObj.Organization);
+                AnscCopyString(pValue, pVoiceProfile->SIPObj.Organization);
                 ret = 0;
             }
             else if (strcmp(ParamName, "InboundAuth") == 0)
             {
                 if(pVoiceProfile->SIPObj.InboundAuth == SIP_INBOUNDAUTH_NONE)
                 {
-                    TelcoVoiceMgr_CopyString(pValue, *pUlSize, "None");
+                    AnscCopyString(pValue, "None");
                 }
                 else if(pVoiceProfile->SIPObj.InboundAuth == SIP_INBOUNDAUTH_DIGEST)
                 {
-                    TelcoVoiceMgr_CopyString(pValue, *pUlSize, "Digest");
+                    AnscCopyString(pValue, "Digest");
                 }
                 
                 ret = 0;
             }
             else if (strcmp(ParamName, "InboundAuthUsername") == 0)
             {
-                TelcoVoiceMgr_CopyString(pValue, *pUlSize, pVoiceProfile->SIPObj.InboundAuthUsername);
+                AnscCopyString(pValue, pVoiceProfile->SIPObj.InboundAuthUsername);
                 ret = 0;
             }
             else if (strcmp(ParamName, "InboundAuthPassword") == 0)
             {
-                TelcoVoiceMgr_CopyString(pValue, *pUlSize, pVoiceProfile->SIPObj.InboundAuthPassword);
+                AnscCopyString(pValue, pVoiceProfile->SIPObj.InboundAuthPassword);
                 ret = 0;
             }
             else if (strcmp(ParamName, "RegistrarServerTransport") == 0)
             {
-                TelcoVoiceMgr_CopyString(pValue, *pUlSize, pVoiceProfile->SIPObj.RegistrarServerTransport);
+                AnscCopyString(pValue, pVoiceProfile->SIPObj.RegistrarServerTransport);
                 ret = 0;
             }
             else if (strcmp(ParamName, "ProxyServerTransport") == 0)
             {
-                TelcoVoiceMgr_CopyString(pValue, *pUlSize, pVoiceProfile->SIPObj.ProxyServerTransport);
+                AnscCopyString(pValue, pVoiceProfile->SIPObj.ProxyServerTransport);
                 ret = 0;
             }
             else
@@ -1014,7 +1014,7 @@ BOOL SIP_SetParamStringValue(ANSC_HANDLE hInsContext, char* ParamName, char* pSt
                         TELCOVOICEMGR_DML_DATA* pTelcoVoiceMgrDmlData = TelcoVoiceMgrDmlGetDataLocked();
                         if(pTelcoVoiceMgrDmlData != NULL)
                         {
-                            TELCOVOICEMGR_COPY_STRING(pVoiceProfile->SIPObj.OutboundProxy, pString);
+                            AnscCopyString(pVoiceProfile->SIPObj.OutboundProxy, pString);
                             TelcoVoiceMgrDmlGetDataRelease(pTelcoVoiceMgrDmlData);
                             return TRUE;
                         }
@@ -1027,7 +1027,7 @@ BOOL SIP_SetParamStringValue(ANSC_HANDLE hInsContext, char* ParamName, char* pSt
                         TELCOVOICEMGR_DML_DATA* pTelcoVoiceMgrDmlData = TelcoVoiceMgrDmlGetDataLocked();
                         if(pTelcoVoiceMgrDmlData != NULL)
                         {
-                            TELCOVOICEMGR_COPY_STRING(pVoiceProfile->SIPObj.ProxyServer, pString);
+                            AnscCopyString(pVoiceProfile->SIPObj.ProxyServer, pString);
                             TelcoVoiceMgrDmlGetDataRelease(pTelcoVoiceMgrDmlData);
                             return TRUE;
                         }
@@ -1040,7 +1040,7 @@ BOOL SIP_SetParamStringValue(ANSC_HANDLE hInsContext, char* ParamName, char* pSt
                         TELCOVOICEMGR_DML_DATA* pTelcoVoiceMgrDmlData = TelcoVoiceMgrDmlGetDataLocked();
                         if(pTelcoVoiceMgrDmlData != NULL)
                         {
-                            TELCOVOICEMGR_COPY_STRING(pVoiceProfile->SIPObj.RegistrarServer, pString);
+                            AnscCopyString(pVoiceProfile->SIPObj.RegistrarServer, pString);
                             TelcoVoiceMgrDmlGetDataRelease(pTelcoVoiceMgrDmlData);
                             return TRUE;
                         }
@@ -1053,7 +1053,7 @@ BOOL SIP_SetParamStringValue(ANSC_HANDLE hInsContext, char* ParamName, char* pSt
                         TELCOVOICEMGR_DML_DATA* pTelcoVoiceMgrDmlData = TelcoVoiceMgrDmlGetDataLocked();
                         if(pTelcoVoiceMgrDmlData != NULL)
                         {
-                            TELCOVOICEMGR_COPY_STRING(pVoiceProfile->SIPObj.UserAgentDomain, pString);
+                            AnscCopyString(pVoiceProfile->SIPObj.UserAgentDomain, pString);
                             TelcoVoiceMgrDmlGetDataRelease(pTelcoVoiceMgrDmlData);
                             return TRUE;
                         }
@@ -1066,7 +1066,7 @@ BOOL SIP_SetParamStringValue(ANSC_HANDLE hInsContext, char* ParamName, char* pSt
                         TELCOVOICEMGR_DML_DATA* pTelcoVoiceMgrDmlData = TelcoVoiceMgrDmlGetDataLocked();
                         if(pTelcoVoiceMgrDmlData != NULL)
                         {
-                            TELCOVOICEMGR_COPY_STRING(pVoiceProfile->SIPObj.ConferencingURI, pString);
+                            AnscCopyString(pVoiceProfile->SIPObj.ConferencingURI, pString);
                             TelcoVoiceMgrDmlGetDataRelease(pTelcoVoiceMgrDmlData);
                             return TRUE;
                         }
@@ -2451,7 +2451,7 @@ LONG RTCP_GetParamStringValue(ANSC_HANDLE hInsContext, char* ParamName, char* pV
 
             if (strcmp(ParamName, "LocalCName") == 0)
             {
-                TelcoVoiceMgr_CopyString(pValue, *pUlSize,pVoiceProfile->RTPObj.RTCPObj.LocalCName);
+                AnscCopyString(pValue,pVoiceProfile->RTPObj.RTCPObj.LocalCName);
                 ret = 0;
             }
             else
@@ -2985,12 +2985,12 @@ LONG SRTP_GetParamStringValue(ANSC_HANDLE hInsContext, char* ParamName, char* pV
     {
         if (strcmp(ParamName, "KeyingMethods") == 0)
         {
-            TelcoVoiceMgr_CopyString(pValue, *pUlSize,pDml_RTP_SRTP->KeyingMethods);
+            AnscCopyString(pValue,pDml_RTP_SRTP->KeyingMethods);
             ret = 0;
         }
         else if (strcmp(ParamName, "EncryptionKeySizes") == 0)
         {
-            TelcoVoiceMgr_CopyString(pValue, *pUlSize,pDml_RTP_SRTP->EncryptionKeySizes);
+            AnscCopyString(pValue,pDml_RTP_SRTP->EncryptionKeySizes);
             ret = 0;
         }
         else
@@ -3204,22 +3204,22 @@ LONG H323_GetParamStringValue(ANSC_HANDLE hInsContext, char* ParamName, char* pV
     {
         if (strcmp(ParamName, "GatekeeperID") == 0)
         {
-            TelcoVoiceMgr_CopyString(pValue, *pUlSize,pDmlH323->GatekeeperID);
+            AnscCopyString(pValue,pDmlH323->GatekeeperID);
             ret = 0;
         }
         else if (strcmp(ParamName, "Gatekeeper") == 0)
         {
-            TelcoVoiceMgr_CopyString(pValue, *pUlSize,pDmlH323->Gatekeeper);
+            AnscCopyString(pValue,pDmlH323->Gatekeeper);
             ret = 0;
         }
         else if (strcmp(ParamName, "AuthPassword") == 0)
         {
-            TelcoVoiceMgr_CopyString(pValue, *pUlSize,pDmlH323->AuthPassword);
+            AnscCopyString(pValue,pDmlH323->AuthPassword);
             ret = 0;
         }
         else if (strcmp(ParamName, "SendersID") == 0)
         {
-            TelcoVoiceMgr_CopyString(pValue, *pUlSize,pDmlH323->SendersID);
+            AnscCopyString(pValue,pDmlH323->SendersID);
             ret = 0;
         }
         else
@@ -4927,22 +4927,22 @@ LONG SIPEventSubscribe_GetParamStringValue(ANSC_HANDLE hInsContext, char* ParamN
     
     if (strcmp(ParamName, "Alias") == 0)
     {
-        TelcoVoiceMgr_CopyString(pValue, *pUlSize,pDmlSIPEvtSubscribe->Alias);
+        AnscCopyString(pValue,pDmlSIPEvtSubscribe->Alias);
         ret = 0;
     }
     else if (strcmp(ParamName, "Event") == 0)
     {
-        TelcoVoiceMgr_CopyString(pValue, *pUlSize,pDmlSIPEvtSubscribe->Event);
+        AnscCopyString(pValue,pDmlSIPEvtSubscribe->Event);
         ret = 0;
     }
     else if (strcmp(ParamName, "NotifierTransport") == 0)
     {
-        TelcoVoiceMgr_CopyString(pValue, *pUlSize,pDmlSIPEvtSubscribe->NotifierTransport);
+        AnscCopyString(pValue,pDmlSIPEvtSubscribe->NotifierTransport);
         ret = 0;
     }
     else if (strcmp(ParamName, "Notifier") == 0)
     {
-        TelcoVoiceMgr_CopyString(pValue, *pUlSize,pDmlSIPEvtSubscribe->Notifier);
+        AnscCopyString(pValue,pDmlSIPEvtSubscribe->Notifier);
         ret = 0;
     }
     else
@@ -5250,35 +5250,35 @@ LONG MGCP_GetParamStringValue(ANSC_HANDLE hInsContext, char* ParamName, char* pV
     {
         if (strcmp(ParamName, "CallAgent1") == 0)
         {
-            TelcoVoiceMgr_CopyString(pValue, *pUlSize, pDmlMGCP->CallAgent1);
+            AnscCopyString(pValue, pDmlMGCP->CallAgent1);
             ret = 0;
         }
         else if (strcmp(ParamName, "CallAgent2") == 0)
         {
-            TelcoVoiceMgr_CopyString(pValue, *pUlSize, pDmlMGCP->CallAgent1);
+            AnscCopyString(pValue, pDmlMGCP->CallAgent1);
             ret = 0;
         }
         else if (strcmp(ParamName, "RegisterMode") == 0)
         {
             if (MGCP_REGISTERMODE_WILDCARD == pDmlMGCP->RegisterMode)
             {
-                TelcoVoiceMgr_CopyString(pValue, *pUlSize, "Wildcard");
+                AnscCopyString(pValue, "Wildcard");
                 ret = 0;
             }
             else if (MGCP_REGISTERMODE_INDIVIDUAL == pDmlMGCP->RegisterMode)
             {
-                TelcoVoiceMgr_CopyString(pValue, *pUlSize, "Individual");
+                AnscCopyString(pValue, "Individual");
                 ret = 0;
             }
         }
         else if (strcmp(ParamName, "Domain") == 0)
         {
-            TelcoVoiceMgr_CopyString(pValue, *pUlSize, pDmlMGCP->Domain);
+            AnscCopyString(pValue, pDmlMGCP->Domain);
             ret = 0;
         }
         else if (strcmp(ParamName, "User") == 0)
         {
-            TelcoVoiceMgr_CopyString(pValue, *pUlSize, pDmlMGCP->User);
+            AnscCopyString(pValue, pDmlMGCP->User);
             ret = 0;
         }
         else

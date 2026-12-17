@@ -943,31 +943,6 @@ void TelcoVoiceMgr_TelcoVoiceData_Free_Resources(void *arg)
     }
 }
 
-void TelcoVoiceMgr_CopyString(char *destination, size_t destinationSize, const char *source)
-{
-    size_t length = 0;
-
-    if( ( NULL == destination ) || ( 0 == destinationSize ) )
-    {
-        return;
-    }
-
-    if( NULL == source )
-    {
-        destination[0] = '\0';
-        return;
-    }
-
-    length = strnlen(source, destinationSize - 1);
-    memcpy(destination, source, length);
-    destination[length] = '\0';
-
-    if( '\0' != source[length] )
-    {
-        CcspTraceWarning(("%s Input truncated to %zu bytes\n", __FUNCTION__, destinationSize - 1));
-    }
-}
-
 /* TelcoVoiceMgrDmlTelcoVoiceDataSet: */
 /**
 * @description set private data blob for telcovoice params

@@ -316,12 +316,12 @@ ULONG TelcoVoiceMgrDml_TerminalList_GetParamStringValue(ANSC_HANDLE hInsContext,
         }
         if (strcmp(ParamName, "ToneEventProfile") == 0)
         {
-            TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->ToneEventProfile);
+            AnscCopyString(pValue,pHEAD->ToneEventProfile);
             ret = 0;
         }
         else if (strcmp(ParamName, "Alias") == 0)
         {
-            TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->Alias);
+            AnscCopyString(pValue,pHEAD->Alias);
             ret = 0;
         }
         else
@@ -409,7 +409,7 @@ BOOL TelcoVoiceMgrDml_TerminalList_SetParamStringValue(ANSC_HANDLE hInsContext, 
         {
             TELCOVOICEMGR_LOCK_OR_EXIT()
 
-            TELCOVOICEMGR_COPY_STRING(pHEAD->ToneEventProfile, pString);
+            AnscCopyString(pHEAD->ToneEventProfile,pString);
 
             TELCOVOICEMGR_UNLOCK()
 
@@ -420,7 +420,7 @@ BOOL TelcoVoiceMgrDml_TerminalList_SetParamStringValue(ANSC_HANDLE hInsContext, 
     {
         TELCOVOICEMGR_LOCK_OR_EXIT()
 
-        TELCOVOICEMGR_COPY_STRING(pHEAD->Alias, pString);
+        AnscCopyString(pHEAD->Alias,pString);
 
         TELCOVOICEMGR_UNLOCK()
 
@@ -871,12 +871,12 @@ ULONG TelcoVoiceMgrDml_TerminalList_AudioList_GetParamStringValue(ANSC_HANDLE hI
 
     if (strcmp(ParamName, "Name") == 0)
     {
-        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->Name);
+        AnscCopyString(pValue,pHEAD->Name);
         ret = 0;
     }
     else if (strcmp(ParamName, "Alias") == 0)
     {
-        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->Alias);
+        AnscCopyString(pValue,pHEAD->Alias);
         ret = 0;
     }
     else
@@ -973,7 +973,7 @@ BOOL TelcoVoiceMgrDml_TerminalList_AudioList_SetParamStringValue(ANSC_HANDLE hIn
         {
             TELCOVOICEMGR_LOCK_OR_EXIT()
 
-            TELCOVOICEMGR_COPY_STRING(pHEAD->Name, pString);
+            AnscCopyString(pHEAD->Name,pString);
 
             TELCOVOICEMGR_UNLOCK()
 
@@ -984,7 +984,7 @@ BOOL TelcoVoiceMgrDml_TerminalList_AudioList_SetParamStringValue(ANSC_HANDLE hIn
     {
         TELCOVOICEMGR_LOCK_OR_EXIT()
 
-        TELCOVOICEMGR_COPY_STRING(pHEAD->Alias, pString);
+        AnscCopyString(pHEAD->Alias,pString);
 
         TELCOVOICEMGR_UNLOCK()
 
@@ -1671,32 +1671,32 @@ ULONG TelcoVoiceMgrDml_TerminalList_ButtonMap_ButtonList_GetParamStringValue(ANS
 
     if (strcmp(ParamName, "QuickDialNumber") == 0)
     {
-        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->QuickDialNumber);
+        AnscCopyString(pValue,pHEAD->QuickDialNumber);
         ret = 0;
     }
     else if (strcmp(ParamName, "FacilityActionArgument") == 0)
     {
-        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->FacilityActionArgument);
+        AnscCopyString(pValue,pHEAD->FacilityActionArgument);
         ret = 0;
     }
     else if (strcmp(ParamName, "FacilityAction") == 0)
     {
-        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->FacilityAction);
+        AnscCopyString(pValue,pHEAD->FacilityAction);
         ret = 0;
     }
     else if (strcmp(ParamName, "ButtonName") == 0)
     {
-        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->ButtonName);
+        AnscCopyString(pValue,pHEAD->ButtonName);
         ret = 0;
     }
     else if (strcmp(ParamName, "ButtonMessage") == 0)
     {
-        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->ButtonMessage);
+        AnscCopyString(pValue,pHEAD->ButtonMessage);
         ret = 0;
     }
     else if (strcmp(ParamName, "Alias") == 0)
     {
-        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->Alias);
+        AnscCopyString(pValue,pHEAD->Alias);
         ret = 0;
     }
     else
@@ -1793,7 +1793,7 @@ BOOL TelcoVoiceMgrDml_TerminalList_ButtonMap_ButtonList_SetParamStringValue(ANSC
         {
             TELCOVOICEMGR_LOCK_OR_EXIT()
 
-            TELCOVOICEMGR_COPY_STRING(pHEAD->QuickDialNumber, pString);
+            AnscCopyString(pHEAD->QuickDialNumber, pString);
 
             TELCOVOICEMGR_UNLOCK()
 
@@ -1808,7 +1808,7 @@ BOOL TelcoVoiceMgrDml_TerminalList_ButtonMap_ButtonList_SetParamStringValue(ANSC
         {
             TELCOVOICEMGR_LOCK_OR_EXIT()
 
-            TELCOVOICEMGR_COPY_STRING(pHEAD->FacilityActionArgument, pString);
+            AnscCopyString(pHEAD->FacilityActionArgument, pString);
 
             TELCOVOICEMGR_UNLOCK()
 
@@ -1823,7 +1823,7 @@ BOOL TelcoVoiceMgrDml_TerminalList_ButtonMap_ButtonList_SetParamStringValue(ANSC
         {
             TELCOVOICEMGR_LOCK_OR_EXIT()
 
-            TELCOVOICEMGR_COPY_STRING(pHEAD->FacilityAction, pString);
+            AnscCopyString(pHEAD->FacilityAction, pString);
 
             TELCOVOICEMGR_UNLOCK()
 
@@ -1838,7 +1838,7 @@ BOOL TelcoVoiceMgrDml_TerminalList_ButtonMap_ButtonList_SetParamStringValue(ANSC
         {
             TELCOVOICEMGR_LOCK_OR_EXIT()
 
-            TELCOVOICEMGR_COPY_STRING(pHEAD->ButtonMessage, pString);
+            AnscCopyString(pHEAD->ButtonMessage, pString);
 
             TELCOVOICEMGR_UNLOCK()
 
@@ -1849,7 +1849,7 @@ BOOL TelcoVoiceMgrDml_TerminalList_ButtonMap_ButtonList_SetParamStringValue(ANSC
     {
         TELCOVOICEMGR_LOCK_OR_EXIT()
 
-        TELCOVOICEMGR_COPY_STRING(pHEAD->Alias, pString);
+        AnscCopyString(pHEAD->Alias, pString);
 
         TELCOVOICEMGR_UNLOCK()
 
@@ -2289,22 +2289,22 @@ ULONG TelcoVoiceMgrDml_TerminalList_Ringer_DescList_GetParamStringValue(ANSC_HAN
 
     if (strcmp(ParamName, "RingPattern") == 0)
     {
-        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->RingPattern);
+        AnscCopyString(pValue,pHEAD->RingPattern);
         ret = 0;
     }
     else if (strcmp(ParamName, "RingName") == 0)
     {
-        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->RingName);
+        AnscCopyString(pValue,pHEAD->RingName);
         ret = 0;
     }
     else if (strcmp(ParamName, "RingFile") == 0)
     {
-        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->RingFile);
+        AnscCopyString(pValue,pHEAD->RingFile);
         ret = 0;
     }
     else if (strcmp(ParamName, "Alias") == 0)
     {
-        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->Alias);
+        AnscCopyString(pValue,pHEAD->Alias);
         ret = 0;
     }
     else
@@ -2400,7 +2400,7 @@ BOOL TelcoVoiceMgrDml_TerminalList_Ringer_DescList_SetParamStringValue(ANSC_HAND
         {
             TELCOVOICEMGR_LOCK_OR_EXIT()
 
-            TELCOVOICEMGR_COPY_STRING(pHEAD->RingPattern, pString);
+            AnscCopyString(pHEAD->RingPattern,pString);
 
             TELCOVOICEMGR_UNLOCK()
 
@@ -2415,7 +2415,7 @@ BOOL TelcoVoiceMgrDml_TerminalList_Ringer_DescList_SetParamStringValue(ANSC_HAND
         {
             TELCOVOICEMGR_LOCK_OR_EXIT()
 
-            TELCOVOICEMGR_COPY_STRING(pHEAD->RingName, pString);
+            AnscCopyString(pHEAD->RingName,pString);
 
             TELCOVOICEMGR_UNLOCK()
 
@@ -2430,7 +2430,7 @@ BOOL TelcoVoiceMgrDml_TerminalList_Ringer_DescList_SetParamStringValue(ANSC_HAND
         {
             TELCOVOICEMGR_LOCK_OR_EXIT()
 
-            TELCOVOICEMGR_COPY_STRING(pHEAD->RingFile, pString);
+            AnscCopyString(pHEAD->RingFile,pString);
 
             TELCOVOICEMGR_UNLOCK()
 
@@ -2441,7 +2441,7 @@ BOOL TelcoVoiceMgrDml_TerminalList_Ringer_DescList_SetParamStringValue(ANSC_HAND
     {
         TELCOVOICEMGR_LOCK_OR_EXIT()
 
-        TELCOVOICEMGR_COPY_STRING(pHEAD->Alias, pString);
+        AnscCopyString(pHEAD->Alias,pString);
 
         TELCOVOICEMGR_UNLOCK()
 
@@ -3035,12 +3035,12 @@ ULONG TelcoVoiceMgrDml_TerminalList_Ringer_PatternList_GetParamStringValue(ANSC_
 
     if (strcmp(ParamName, "NextPattern") == 0)
     {
-        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->NextPattern);
+        AnscCopyString(pValue,pHEAD->NextPattern);
         ret = 0;
     }
     else if (strcmp(ParamName, "Alias") == 0)
     {
-        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->Alias);
+        AnscCopyString(pValue,pHEAD->Alias);
         ret = 0;
     }
     else
@@ -3137,7 +3137,7 @@ BOOL TelcoVoiceMgrDml_TerminalList_Ringer_PatternList_SetParamStringValue(ANSC_H
         {
             TELCOVOICEMGR_LOCK_OR_EXIT()
 
-            TELCOVOICEMGR_COPY_STRING(pHEAD->NextPattern, pString);
+            AnscCopyString(pHEAD->NextPattern,pString);
 
             TELCOVOICEMGR_UNLOCK()
 
@@ -3148,7 +3148,7 @@ BOOL TelcoVoiceMgrDml_TerminalList_Ringer_PatternList_SetParamStringValue(ANSC_H
     {
         TELCOVOICEMGR_LOCK_OR_EXIT()
 
-        TELCOVOICEMGR_COPY_STRING(pHEAD->Alias, pString);
+        AnscCopyString(pHEAD->Alias,pString);
 
         TELCOVOICEMGR_UNLOCK()
 
@@ -3473,13 +3473,13 @@ ULONG TelcoVoiceMgrDml_TerminalList_DiagTests_GetParamStringValue(ANSC_HANDLE hI
         snprintf(req_param.name, sizeof(req_param.name), DML_VOICESERVICE_TERMINAL_PARAM_NAME"%s", uVsIndex, uTerminalIndex, "DiagTests.X_RDK_TestResult");
         if (ANSC_STATUS_SUCCESS == TelcoVoiceHal_GetSingleParameter(&req_param))
         {
-            TelcoVoiceMgr_CopyString(pValue, *pulSize,req_param.value);
+            AnscCopyString(pValue,req_param.value);
             ret = TRUE;
         }
         else
         {
             CcspTraceError(("%s:%d:: Result:get failed \n", __FUNCTION__, __LINE__));
-            TelcoVoiceMgr_CopyString(pValue, *pulSize,"Failure");
+            AnscCopyString(pValue,"Failure");
             ret = TRUE;
         }
 
@@ -3489,32 +3489,32 @@ ULONG TelcoVoiceMgrDml_TerminalList_DiagTests_GetParamStringValue(ANSC_HANDLE hI
     {
         if(pHEAD->TestSelector == DIAG_TESTSELECTOR_PHONE_CONNECTIVITY_TEST)
         {
-            TelcoVoiceMgr_CopyString(pValue, *pulSize,"PhoneConnectivityTest");
+            AnscCopyString(pValue,"PhoneConnectivityTest");
             ret = 0;
         }
         else if(pHEAD->TestSelector == DIAG_TESTSELECTOR_HAZARD_POTENTIAL)
         {
-            TelcoVoiceMgr_CopyString(pValue, *pulSize,"Hazard Potential");
+            AnscCopyString(pValue,"Hazard Potential");
             ret = 0;
         }
         else if(pHEAD->TestSelector == DIAG_TESTSELECTOR_FOREIGN_VOLTAGE)
         {
-            TelcoVoiceMgr_CopyString(pValue, *pulSize,"Foreign Voltage");
+            AnscCopyString(pValue,"Foreign Voltage");
             ret = 0;
         }
         else if(pHEAD->TestSelector == DIAG_TESTSELECTOR_RESISTIVE_FAULTS)
         {
-            TelcoVoiceMgr_CopyString(pValue, *pulSize,"Resistive Faults");
+            AnscCopyString(pValue,"Resistive Faults");
             ret = 0;
         }
         else if(pHEAD->TestSelector == DIAG_TESTSELECTOR_OFF_HOOK)
         {
-            TelcoVoiceMgr_CopyString(pValue, *pulSize,"Off-hook");
+            AnscCopyString(pValue,"Off-hook");
             ret = 0;
         }
         else if(pHEAD->TestSelector == DIAG_TESTSELECTOR_REN)
         {
-            TelcoVoiceMgr_CopyString(pValue, *pulSize,"REN");
+            AnscCopyString(pValue,"REN");
             ret = 0;
         }
         else
@@ -3608,7 +3608,7 @@ BOOL TelcoVoiceMgrDml_TerminalList_DiagTests_SetParamStringValue(ANSC_HANDLE hIn
         {
             TELCOVOICEMGR_LOCK_OR_EXIT()
 
-            TELCOVOICEMGR_COPY_STRING(pHEAD->X_RDK_TestResult, pString);
+            AnscCopyString(pHEAD->X_RDK_TestResult,pString);
 
             TELCOVOICEMGR_UNLOCK()
 

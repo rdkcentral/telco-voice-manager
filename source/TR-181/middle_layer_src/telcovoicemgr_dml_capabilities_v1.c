@@ -450,32 +450,32 @@ LONG Capabilities_GetParamStringValue(ANSC_HANDLE hInsContext, char* ParamName, 
 
         if (strcmp(ParamName, "SignalingProtocols") == 0)
         {
-            TelcoVoiceMgr_CopyString(pValue, *pUlSize,pDmlCapabilities->SignalingProtocols);
+            AnscCopyString(pValue,pDmlCapabilities->SignalingProtocols);
             ret = 0;
         }
         else if (strcmp(ParamName, "Regions") == 0)
         {
-            TelcoVoiceMgr_CopyString(pValue, *pUlSize,pDmlCapabilities->Regions);
+            AnscCopyString(pValue,pDmlCapabilities->Regions);
             ret = 0;
         }
         else if (strcmp(ParamName, "SRTPKeyingMethods") == 0)
         {
-            TelcoVoiceMgr_CopyString(pValue, *pUlSize,pDmlCapabilities->SRTPKeyingMethods);
+            AnscCopyString(pValue,pDmlCapabilities->SRTPKeyingMethods);
             ret = 0;
         }
         else if (strcmp(ParamName, "SRTPEncryptionKeySizes") == 0)
         {
-            TelcoVoiceMgr_CopyString(pValue, *pUlSize,pDmlCapabilities->SRTPEncryptionKeySizes);
+            AnscCopyString(pValue,pDmlCapabilities->SRTPEncryptionKeySizes);
             ret = 0;
         }
         else if (strcmp(ParamName, "ToneFileFormats") == 0)
         {
-            TelcoVoiceMgr_CopyString(pValue, *pUlSize,pDmlCapabilities->ToneFileFormats);
+            AnscCopyString(pValue,pDmlCapabilities->ToneFileFormats);
             ret = 0;
         }
         else if (strcmp(ParamName, "RingFileFormats") == 0)
         {
-            TelcoVoiceMgr_CopyString(pValue, *pUlSize,pDmlCapabilities->RingFileFormats);
+            AnscCopyString(pValue,pDmlCapabilities->RingFileFormats);
             ret = 0;
         }
         else
@@ -631,17 +631,17 @@ LONG CapabilitiesSIP_GetParamStringValue(ANSC_HANDLE hInsContext, char* ParamNam
         {
             if(pDmlCapabilitiesSIP->Role == SIP_ROLE_USER_AGENT)
             {
-                TelcoVoiceMgr_CopyString(pValue, *pUlSize,"UserAgent");
+                AnscCopyString(pValue,"UserAgent");
                 ret = 0;
             }
             else if(pDmlCapabilitiesSIP->Role == SIP_ROLE_B2B_USER_AGENT)
             {
-                TelcoVoiceMgr_CopyString(pValue, *pUlSize,"BackToBackUserAgents");
+                AnscCopyString(pValue,"BackToBackUserAgents");
                 ret = 0;
             }
             else if(pDmlCapabilitiesSIP->Role == SIP_ROLE_OUTBOUND_PROXY)
             {
-                TelcoVoiceMgr_CopyString(pValue, *pUlSize,"OutboundProxy");
+                AnscCopyString(pValue,"OutboundProxy");
                 ret = 0;
             }
             else
@@ -651,42 +651,42 @@ LONG CapabilitiesSIP_GetParamStringValue(ANSC_HANDLE hInsContext, char* ParamNam
         }
         else if (strcmp(ParamName, "Extensions") == 0)
         {
-            TelcoVoiceMgr_CopyString(pValue, *pUlSize,pDmlCapabilitiesSIP->Extensions);
+            AnscCopyString(pValue,pDmlCapabilitiesSIP->Extensions);
             ret = 0;
         }
         else if (strcmp(ParamName, "Transports") == 0)
         {
-            TelcoVoiceMgr_CopyString(pValue, *pUlSize,pDmlCapabilitiesSIP->Transports);
+            AnscCopyString(pValue,pDmlCapabilitiesSIP->Transports);
             ret = 0;
         }
         else if (strcmp(ParamName, "URISchemes") == 0)
         {
-            TelcoVoiceMgr_CopyString(pValue, *pUlSize,pDmlCapabilitiesSIP->URISchemes);
+            AnscCopyString(pValue,pDmlCapabilitiesSIP->URISchemes);
             ret = 0;
         }
         else if (strcmp(ParamName, "TLSAuthenticationProtocols") == 0)
         {
-            TelcoVoiceMgr_CopyString(pValue, *pUlSize,pDmlCapabilitiesSIP->TLSAuthenticationProtocols);
+            AnscCopyString(pValue,pDmlCapabilitiesSIP->TLSAuthenticationProtocols);
             ret = 0;
         }
         else if (strcmp(ParamName, "TLSAuthenticationKeySizes") == 0)
         {
-            TelcoVoiceMgr_CopyString(pValue, *pUlSize,pDmlCapabilitiesSIP->TLSAuthenticationKeySizes);
+            AnscCopyString(pValue,pDmlCapabilitiesSIP->TLSAuthenticationKeySizes);
             ret = 0;
         }
         else if (strcmp(ParamName, "TLSEncryptionKeySizes") == 0)
         {
-            TelcoVoiceMgr_CopyString(pValue, *pUlSize,pDmlCapabilitiesSIP->TLSEncryptionKeySizes);
+            AnscCopyString(pValue,pDmlCapabilitiesSIP->TLSEncryptionKeySizes);
             ret = 0;
         }
         else if (strcmp(ParamName, "TLSKeyExchangeProtocols") == 0)
         {
-            TelcoVoiceMgr_CopyString(pValue, *pUlSize,pDmlCapabilitiesSIP->TLSKeyExchangeProtocols);
+            AnscCopyString(pValue,pDmlCapabilitiesSIP->TLSKeyExchangeProtocols);
             ret = 0;
         }
         else if (strcmp(ParamName, "TLSEncryptionProtocols") == 0)
         {
-            TelcoVoiceMgr_CopyString(pValue, *pUlSize,pDmlCapabilitiesSIP->TLSEncryptionProtocols);
+            AnscCopyString(pValue,pDmlCapabilitiesSIP->TLSEncryptionProtocols);
             ret = 0;
         }
         else
@@ -764,7 +764,7 @@ LONG CapabilitiesMGCP_GetParamStringValue(ANSC_HANDLE hInsContext, char* ParamNa
 
         if (strcmp(ParamName, "Extensions") == 0)
         {
-            TelcoVoiceMgr_CopyString(pValue, *pUlSize,pDmlCapabilitiesMGCP->Extensions);
+            AnscCopyString(pValue,pDmlCapabilitiesMGCP->Extensions);
             ret = 0;
         }
         else
@@ -912,7 +912,7 @@ LONG CapabilitiesH323_GetParamStringValue(ANSC_HANDLE hInsContext, char* ParamNa
     {
         if (strcmp(ParamName, "H235AuthenticationMethods") == 0)
         {
-            TelcoVoiceMgr_CopyString(pValue, *pUlSize,pDmlCapabilitiesH323->H235AuthenticationMethods);
+            AnscCopyString(pValue,pDmlCapabilitiesH323->H235AuthenticationMethods);
             ret = 0;
         }
         else
@@ -1028,17 +1028,17 @@ LONG CapabilitiesCodecs_GetParamStringValue(ANSC_HANDLE hInsContext, char* Param
             PTELCOVOICEMGR_DML_CAPABILITIES_CODECS pDmlCapCodecs = &(pDmlCapCodecList->dml);
             if (strcmp(ParamName, "Alias") == 0)
             {
-                TelcoVoiceMgr_CopyString(pValue, *pUlSize, pDmlCapCodecs->Alias);
+                AnscCopyString(pValue, pDmlCapCodecs->Alias);
                 ret = 0;
             }
             else if (strcmp(ParamName, "Codec") == 0)
             {
-                TelcoVoiceMgr_CopyString(pValue, *pUlSize, pDmlCapCodecs->Codec);
+                AnscCopyString(pValue, pDmlCapCodecs->Codec);
                 ret = 0;
             }
             else if (strcmp(ParamName, "PacketizationPeriod") == 0)
             {
-                TelcoVoiceMgr_CopyString(pValue, *pUlSize, pDmlCapCodecs->PacketizationPeriod);
+                AnscCopyString(pValue, pDmlCapCodecs->PacketizationPeriod);
                 ret = 0;
             }
             else

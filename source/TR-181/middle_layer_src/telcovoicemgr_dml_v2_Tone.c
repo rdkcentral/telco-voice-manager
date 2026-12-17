@@ -76,7 +76,7 @@ ULONG TelcoVoiceMgrDml_Tone_GetParamStringValue(ANSC_HANDLE hInsContext, char* P
 
     if (strcmp(ParamName, "DefautEventProfile") == 0)
     {
-        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->DefautEventProfile);
+        AnscCopyString(pValue,pHEAD->DefautEventProfile);
         ret = 0;
     }
     else
@@ -157,7 +157,7 @@ BOOL TelcoVoiceMgrDml_Tone_SetParamStringValue(ANSC_HANDLE hInsContext, char* Pa
         {
             TELCOVOICEMGR_LOCK_OR_EXIT()
 
-            TELCOVOICEMGR_COPY_STRING(pHEAD->DefautEventProfile, pString);
+            AnscCopyString(pHEAD->DefautEventProfile, pString);
 
             TELCOVOICEMGR_UNLOCK()
 
@@ -510,27 +510,27 @@ ULONG TelcoVoiceMgrDml_Tone_DescList_GetParamStringValue(ANSC_HANDLE hInsContext
 
     if (strcmp(ParamName, "ToneText") == 0)
     {
-        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->ToneText);
+        AnscCopyString(pValue,pHEAD->ToneText);
         ret = 0;
     }
     else if (strcmp(ParamName, "TonePattern") == 0)
     {
-        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->TonePattern);
+        AnscCopyString(pValue,pHEAD->TonePattern);
         ret = 0;
     }
     else if (strcmp(ParamName, "ToneName") == 0)
     {
-        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->ToneName);
+        AnscCopyString(pValue,pHEAD->ToneName);
         ret = 0;
     }
     else if (strcmp(ParamName, "ToneFile") == 0)
     {
-        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->ToneFile);
+        AnscCopyString(pValue,pHEAD->ToneFile);
         ret = 0;
     }
     else if (strcmp(ParamName, "Alias") == 0)
     {
-        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->Alias);
+        AnscCopyString(pValue,pHEAD->Alias);
         ret = 0;
     }
     else
@@ -617,7 +617,7 @@ BOOL TelcoVoiceMgrDml_Tone_DescList_SetParamStringValue(ANSC_HANDLE hInsContext,
         {
             TELCOVOICEMGR_LOCK_OR_EXIT()
 
-            TELCOVOICEMGR_COPY_STRING(pHEAD->ToneText, pString);
+            AnscCopyString(pHEAD->ToneText,pString);
 
             TELCOVOICEMGR_UNLOCK()
 
@@ -632,7 +632,7 @@ BOOL TelcoVoiceMgrDml_Tone_DescList_SetParamStringValue(ANSC_HANDLE hInsContext,
         {
             TELCOVOICEMGR_LOCK_OR_EXIT()
 
-            TELCOVOICEMGR_COPY_STRING(pHEAD->TonePattern, pString);
+            AnscCopyString(pHEAD->TonePattern,pString);
 
             TELCOVOICEMGR_UNLOCK()
 
@@ -647,7 +647,7 @@ BOOL TelcoVoiceMgrDml_Tone_DescList_SetParamStringValue(ANSC_HANDLE hInsContext,
         {
             TELCOVOICEMGR_LOCK_OR_EXIT()
 
-            TELCOVOICEMGR_COPY_STRING(pHEAD->ToneName, pString);
+            AnscCopyString(pHEAD->ToneName,pString);
 
             TELCOVOICEMGR_UNLOCK()
 
@@ -662,7 +662,7 @@ BOOL TelcoVoiceMgrDml_Tone_DescList_SetParamStringValue(ANSC_HANDLE hInsContext,
         {
             TELCOVOICEMGR_LOCK_OR_EXIT()
 
-            TELCOVOICEMGR_COPY_STRING(pHEAD->ToneFile, pString);
+            AnscCopyString(pHEAD->ToneFile,pString);
 
             TELCOVOICEMGR_UNLOCK()
 
@@ -673,7 +673,7 @@ BOOL TelcoVoiceMgrDml_Tone_DescList_SetParamStringValue(ANSC_HANDLE hInsContext,
     {
         TELCOVOICEMGR_LOCK_OR_EXIT()
 
-        TELCOVOICEMGR_COPY_STRING(pHEAD->Alias, pString);
+        AnscCopyString(pHEAD->Alias,pString);
 
         TELCOVOICEMGR_UNLOCK()
 
@@ -1343,12 +1343,12 @@ ULONG TelcoVoiceMgrDml_Tone_PatternList_GetParamStringValue(ANSC_HANDLE hInsCont
 
     if (strcmp(ParamName, "NextPattern") == 0)
     {
-        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->NextPattern);
+        AnscCopyString(pValue,pHEAD->NextPattern);
         ret = 0;
     }
     else if (strcmp(ParamName, "Alias") == 0)
     {
-        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->Alias);
+        AnscCopyString(pValue,pHEAD->Alias);
         ret = 0;
     }
     else
@@ -1435,7 +1435,7 @@ BOOL TelcoVoiceMgrDml_Tone_PatternList_SetParamStringValue(ANSC_HANDLE hInsConte
         {
             TELCOVOICEMGR_LOCK_OR_EXIT()
 
-            TELCOVOICEMGR_COPY_STRING(pHEAD->NextPattern, pString);
+            AnscCopyString(pHEAD->NextPattern,pString);
 
             TELCOVOICEMGR_UNLOCK()
 
@@ -1446,7 +1446,7 @@ BOOL TelcoVoiceMgrDml_Tone_PatternList_SetParamStringValue(ANSC_HANDLE hInsConte
     {
         TELCOVOICEMGR_LOCK_OR_EXIT()
 
-        TELCOVOICEMGR_COPY_STRING(pHEAD->Alias, pString);
+        AnscCopyString(pHEAD->Alias,pString);
 
         TELCOVOICEMGR_UNLOCK()
 
@@ -2117,7 +2117,7 @@ ULONG TelcoVoiceMgrDml_Tone_EventProfileList_GetParamStringValue(ANSC_HANDLE hIn
 
     if (strcmp(ParamName, "Alias") == 0)
     {
-        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->Alias);
+        AnscCopyString(pValue,pHEAD->Alias);
         ret = 0;
     }
     else
@@ -2187,7 +2187,7 @@ BOOL TelcoVoiceMgrDml_Tone_EventProfileList_SetParamStringValue(ANSC_HANDLE hIns
     {
         TELCOVOICEMGR_LOCK_OR_EXIT()
 
-        TELCOVOICEMGR_COPY_STRING(pHEAD->Alias, pString);
+        AnscCopyString(pHEAD->Alias, pString);
 
         TELCOVOICEMGR_UNLOCK()
 
@@ -2466,17 +2466,17 @@ ULONG TelcoVoiceMgrDml_Tone_EventProfileList_EvtList_GetParamStringValue(ANSC_HA
 
     if (strcmp(ParamName, "Tone") == 0)
     {
-        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->Tone);
+        AnscCopyString(pValue,pHEAD->Tone);
         ret = 0;
     }
     else if (strcmp(ParamName, "Function") == 0)
     {
-        //TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->Function);
+        //AnscCopyString(pValue,pHEAD->Function);
         //ret = 0;
     }
     else if (strcmp(ParamName, "Alias") == 0)
     {
-        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->Alias);
+        AnscCopyString(pValue,pHEAD->Alias);
         ret = 0;
     }
     else
@@ -2573,7 +2573,7 @@ BOOL TelcoVoiceMgrDml_Tone_EventProfileList_EvtList_SetParamStringValue(ANSC_HAN
         {
             TELCOVOICEMGR_LOCK_OR_EXIT()
 
-            TELCOVOICEMGR_COPY_STRING(pHEAD->Tone, pString);
+            AnscCopyString(pHEAD->Tone,pString);
 
             TELCOVOICEMGR_UNLOCK()
 
@@ -2596,7 +2596,7 @@ BOOL TelcoVoiceMgrDml_Tone_EventProfileList_EvtList_SetParamStringValue(ANSC_HAN
         {
             TELCOVOICEMGR_LOCK_OR_EXIT()
 
-            //TELCOVOICEMGR_COPY_STRING(pHEAD->Function, pString);
+            //AnscCopyString(pHEAD->Function,pString);
 
             TELCOVOICEMGR_UNLOCK()
 
@@ -2607,7 +2607,7 @@ BOOL TelcoVoiceMgrDml_Tone_EventProfileList_EvtList_SetParamStringValue(ANSC_HAN
     {
         TELCOVOICEMGR_LOCK_OR_EXIT()
 
-        TELCOVOICEMGR_COPY_STRING(pHEAD->Alias, pString);
+        AnscCopyString(pHEAD->Alias,pString);
 
         TELCOVOICEMGR_UNLOCK()
 

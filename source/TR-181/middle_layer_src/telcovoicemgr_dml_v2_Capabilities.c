@@ -144,12 +144,12 @@ ULONG TelcoVoiceMgrDml_capabilities_GetParamStringValue(ANSC_HANDLE hInsContext,
 
     if (strcmp(ParamName, "UserConnectionModes") == 0)
     {
-        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->UserConnectionModes);
+        AnscCopyString(pValue,pHEAD->UserConnectionModes);
         ret = 0;
     }
     else if (strcmp(ParamName, "NetworkConnectionModes") == 0)
     {
-        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->NetworkConnectionModes);
+        AnscCopyString(pValue,pHEAD->NetworkConnectionModes);
         ret = 0;
     }
     else
@@ -365,27 +365,27 @@ ULONG TelcoVoiceMgrDml_capabilities_SIP_Client_GetParamStringValue(ANSC_HANDLE h
 
     if (strcmp(ParamName, "URISchemes") == 0)
     {
-        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->URISchemes);
+        AnscCopyString(pValue,pHEAD->URISchemes);
         ret = 0;
     }
     else if (strcmp(ParamName, "TLSEncryptionKeySizes") == 0)
     {
-        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->TLSEncryptionKeySizes);
+        AnscCopyString(pValue,pHEAD->TLSEncryptionKeySizes);
         ret = 0;
     }
     else if (strcmp(ParamName, "TLSAuthenticationKeySizes") == 0)
     {
-        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->TLSAuthenticationKeySizes);
+        AnscCopyString(pValue,pHEAD->TLSAuthenticationKeySizes);
         ret = 0;
     }
     else if (strcmp(ParamName, "Extensions") == 0)
     {
-        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->Extensions);
+        AnscCopyString(pValue,pHEAD->Extensions);
         ret = 0;
     }
     else if (strcmp(ParamName, "EventTypes") == 0)
     {
-        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->EventTypes);
+        AnscCopyString(pValue,pHEAD->EventTypes);
         ret = 0;
     }
     else
@@ -519,27 +519,27 @@ ULONG TelcoVoiceMgrDml_capabilities_SIP_Registrar_GetParamStringValue(ANSC_HANDL
 
     if (strcmp(ParamName, "URISchemes") == 0)
     {
-        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->URISchemes);
+        AnscCopyString(pValue,pHEAD->URISchemes);
         ret = 0;
     }
     else if (strcmp(ParamName, "TLSEncryptionKeySizes") == 0)
     {
-        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->TLSEncryptionKeySizes);
+        AnscCopyString(pValue,pHEAD->TLSEncryptionKeySizes);
         ret = 0;
     }
     else if (strcmp(ParamName, "TLSAuthenticationKeySizes") == 0)
     {
-        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->TLSAuthenticationKeySizes);
+        AnscCopyString(pValue,pHEAD->TLSAuthenticationKeySizes);
         ret = 0;
     }
     else if (strcmp(ParamName, "Extensions") == 0)
     {
-        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->Extensions);
+        AnscCopyString(pValue,pHEAD->Extensions);
         ret = 0;
     }
     else if (strcmp(ParamName, "EventTypes") == 0)
     {
-        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->EventTypes);
+        AnscCopyString(pValue,pHEAD->EventTypes);
         ret = 0;
     }
     else
@@ -604,7 +604,7 @@ ULONG TelcoVoiceMgrDml_capabilities_MGCP_GetParamStringValue(ANSC_HANDLE hInsCon
 
     if (strcmp(ParamName, "Extensions") == 0)
     {
-        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->Extensions);
+        AnscCopyString(pValue,pHEAD->Extensions);
         ret = 0;
     }
     else
@@ -1240,12 +1240,12 @@ ULONG TelcoVoiceMgrDml_capabilities_CodecList_GetParamStringValue(ANSC_HANDLE hI
 
     if (strcmp(ParamName, "PacketizationPeriod") == 0)
     {
-        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->PacketizationPeriod);
+        AnscCopyString(pValue,pHEAD->PacketizationPeriod);
         ret = 0;
     }
     else if (strcmp(ParamName, "Alias") == 0)
     {
-        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->Alias);
+        AnscCopyString(pValue,pHEAD->Alias);
         ret = 0;
     }
     else
@@ -1314,7 +1314,7 @@ BOOL TelcoVoiceMgrDml_capabilities_CodecList_SetParamStringValue(ANSC_HANDLE hIn
     {
         TELCOVOICEMGR_LOCK_OR_EXIT()
 
-        TELCOVOICEMGR_COPY_STRING(pDmlCapCodec->Alias, pString);
+        AnscCopyString(pDmlCapCodec->Alias, pString);
 
         TELCOVOICEMGR_UNLOCK()
 
@@ -1571,7 +1571,7 @@ ULONG TelcoVoiceMgrDml_capabilities_QualityIndicator_GetParamStringValue(ANSC_HA
 
     if (strcmp(ParamName, "QIModelsSupported") == 0)
     {
-        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->QIModelsSupported);
+        AnscCopyString(pValue,pHEAD->QIModelsSupported);
         ret = 0;
     }
     else

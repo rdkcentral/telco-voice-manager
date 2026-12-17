@@ -469,7 +469,7 @@ ULONG TelcoVoiceMgrDml_VoipProfileList_GetParamStringValue(ANSC_HANDLE hInsConte
     {
         if(strlen(pHEAD->X_RDK_Central_COM_EmergencyDigitMap) < *pulSize)
         {
-          TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->X_RDK_Central_COM_EmergencyDigitMap);
+          AnscCopyString(pValue,pHEAD->X_RDK_Central_COM_EmergencyDigitMap);
           ret = 0;
         }
         else
@@ -487,7 +487,7 @@ ULONG TelcoVoiceMgrDml_VoipProfileList_GetParamStringValue(ANSC_HANDLE hInsConte
     {
         if(strlen(pHEAD->X_RDK_Central_COM_DigitMap) < *pulSize)
         {
-          TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->X_RDK_Central_COM_DigitMap);
+          AnscCopyString(pValue,pHEAD->X_RDK_Central_COM_DigitMap);
           ret = 0;
         }
         else
@@ -503,17 +503,17 @@ ULONG TelcoVoiceMgrDml_VoipProfileList_GetParamStringValue(ANSC_HANDLE hInsConte
     }
     else if (strcmp(ParamName, "QIModelUsed") == 0)
     {
-        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->QIModelUsed);
+        AnscCopyString(pValue,pHEAD->QIModelUsed);
         ret = 0;
     }
     else if (strcmp(ParamName, "Name") == 0)
     {
-        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->Name);
+        AnscCopyString(pValue,pHEAD->Name);
         ret = 0;
     }
     else if (strcmp(ParamName, "Alias") == 0)
     {
-        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->Alias);
+        AnscCopyString(pValue,pHEAD->Alias);
         ret = 0;
     }
     else
@@ -630,7 +630,7 @@ BOOL TelcoVoiceMgrDml_VoipProfileList_SetParamStringValue(ANSC_HANDLE hInsContex
         {
             TELCOVOICEMGR_LOCK_OR_EXIT()
 
-            TELCOVOICEMGR_COPY_STRING(pHEAD->QIModelUsed, pString);
+            AnscCopyString(pHEAD->QIModelUsed,pString);
 
             TELCOVOICEMGR_UNLOCK()
 
@@ -645,7 +645,7 @@ BOOL TelcoVoiceMgrDml_VoipProfileList_SetParamStringValue(ANSC_HANDLE hInsContex
         {
             TELCOVOICEMGR_LOCK_OR_EXIT()
 
-            TELCOVOICEMGR_COPY_STRING(pHEAD->Name, pString);
+            AnscCopyString(pHEAD->Name,pString);
 
             TELCOVOICEMGR_UNLOCK()
 
@@ -656,7 +656,7 @@ BOOL TelcoVoiceMgrDml_VoipProfileList_SetParamStringValue(ANSC_HANDLE hInsContex
     {
         TELCOVOICEMGR_LOCK_OR_EXIT()
 
-        TELCOVOICEMGR_COPY_STRING(pHEAD->Alias, pString);
+        AnscCopyString(pHEAD->Alias,pString);
 
         TELCOVOICEMGR_UNLOCK()
 
@@ -1666,7 +1666,7 @@ ULONG TelcoVoiceMgrDml_VoipProfileList_RTP_RTCP_GetParamStringValue(ANSC_HANDLE 
 
     if (strcmp(ParamName, "LocalCName") == 0)
     {
-        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->LocalCName);
+        AnscCopyString(pValue,pHEAD->LocalCName);
         ret = 0;
     }
     else
@@ -1755,7 +1755,7 @@ BOOL TelcoVoiceMgrDml_VoipProfileList_RTP_RTCP_SetParamStringValue(ANSC_HANDLE h
         {
             TELCOVOICEMGR_LOCK_OR_EXIT()
 
-            TELCOVOICEMGR_COPY_STRING(pHEAD->LocalCName, pString);
+            AnscCopyString(pHEAD->LocalCName,pString);
 
             TELCOVOICEMGR_UNLOCK()
 
@@ -2123,7 +2123,7 @@ ULONG TelcoVoiceMgrDml_VoipProfileList_RTP_SRTP_GetParamStringValue(ANSC_HANDLE 
 
     if (strcmp(ParamName, "EncryptionKeySizes") == 0)
     {
-        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->EncryptionKeySizes);
+        AnscCopyString(pValue,pHEAD->EncryptionKeySizes);
         ret = 0;
     }
     else
@@ -2212,7 +2212,7 @@ BOOL TelcoVoiceMgrDml_VoipProfileList_RTP_SRTP_SetParamStringValue(ANSC_HANDLE h
         {
             TELCOVOICEMGR_LOCK_OR_EXIT()
 
-            TELCOVOICEMGR_COPY_STRING(pHEAD->EncryptionKeySizes, pString);
+            AnscCopyString(pHEAD->EncryptionKeySizes,pString);
 
             TELCOVOICEMGR_UNLOCK()
 

@@ -437,42 +437,42 @@ ULONG TelcoVoiceMgrDml_DECT_BaseList_GetParamStringValue(ANSC_HANDLE hInsContext
 
     if (strcmp(ParamName, "ToneEventProfile") == 0)
     {
-        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->ToneEventProfile);
+        AnscCopyString(pValue,pHEAD->ToneEventProfile);
         ret = 0;
     }
     else if (strcmp(ParamName, "RFPI") == 0)
     {
-        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->RFPI);
+        AnscCopyString(pValue,pHEAD->RFPI);
         ret = 0;
     }
     else if (strcmp(ParamName, "PIN") == 0)
     {
-        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->PIN);
+        AnscCopyString(pValue,pHEAD->PIN);
         ret = 0;
     }
     else if (strcmp(ParamName, "Name") == 0)
     {
-        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->Name);
+        AnscCopyString(pValue,pHEAD->Name);
         ret = 0;
     }
     else if (strcmp(ParamName, "HardwareVersion") == 0)
     {
-        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->HardwareVersion);
+        AnscCopyString(pValue,pHEAD->HardwareVersion);
         ret = 0;
     }
     else if (strcmp(ParamName, "FirmwareVersion") == 0)
     {
-        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->FirmwareVersion);
+        AnscCopyString(pValue,pHEAD->FirmwareVersion);
         ret = 0;
     }
     else if (strcmp(ParamName, "EepromVersion") == 0)
     {
-        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->EepromVersion);
+        AnscCopyString(pValue,pHEAD->EepromVersion);
         ret = 0;
     }
     else if (strcmp(ParamName, "Alias") == 0)
     {
-        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->Alias);
+        AnscCopyString(pValue,pHEAD->Alias);
         ret = 0;
     }
     else
@@ -560,7 +560,7 @@ BOOL TelcoVoiceMgrDml_DECT_BaseList_SetParamStringValue(ANSC_HANDLE hInsContext,
         {
             TELCOVOICEMGR_LOCK_OR_EXIT()
 
-            TELCOVOICEMGR_COPY_STRING(pHEAD->ToneEventProfile, pString);
+            AnscCopyString(pHEAD->ToneEventProfile,pString);
 
             TELCOVOICEMGR_UNLOCK()
 
@@ -575,7 +575,7 @@ BOOL TelcoVoiceMgrDml_DECT_BaseList_SetParamStringValue(ANSC_HANDLE hInsContext,
         {
             TELCOVOICEMGR_LOCK_OR_EXIT()
 
-            TELCOVOICEMGR_COPY_STRING(pHEAD->PIN, pString);
+            AnscCopyString(pHEAD->PIN,pString);
 
             TELCOVOICEMGR_UNLOCK()
 
@@ -586,7 +586,7 @@ BOOL TelcoVoiceMgrDml_DECT_BaseList_SetParamStringValue(ANSC_HANDLE hInsContext,
     {
         TELCOVOICEMGR_LOCK_OR_EXIT()
 
-        TELCOVOICEMGR_COPY_STRING(pHEAD->Alias, pString);
+        AnscCopyString(pHEAD->Alias,pString);
 
         TELCOVOICEMGR_UNLOCK()
 
@@ -1367,57 +1367,57 @@ ULONG TelcoVoiceMgrDml_DECT_PortableList_GetParamStringValue(ANSC_HANDLE hInsCon
 
     if (strcmp(ParamName, "SubscriptionTime") == 0)
     {
-        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->SubscriptionTime);
+        AnscCopyString(pValue,pHEAD->SubscriptionTime);
         ret = 0;
     }
     else if (strcmp(ParamName, "SoftwareVersion") == 0)
     {
-        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->SoftwareVersion);
+        AnscCopyString(pValue,pHEAD->SoftwareVersion);
         ret = 0;
     }
     else if (strcmp(ParamName, "PARK") == 0)
     {
-        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->PARK);
+        AnscCopyString(pValue,pHEAD->PARK);
         ret = 0;
     }
     else if (strcmp(ParamName, "OperatorName") == 0)
     {
-        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->OperatorName);
+        AnscCopyString(pValue,pHEAD->OperatorName);
         ret = 0;
     }
     else if (strcmp(ParamName, "LastUpdateDateTime") == 0)
     {
-        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->LastUpdateDateTime);
+        AnscCopyString(pValue,pHEAD->LastUpdateDateTime);
         ret = 0;
     }
     else if (strcmp(ParamName, "IPUI") == 0)
     {
-        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->IPUI);
+        AnscCopyString(pValue,pHEAD->IPUI);
         ret = 0;
     }
     else if (strcmp(ParamName, "IPEI") == 0)
     {
-        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->IPEI);
+        AnscCopyString(pValue,pHEAD->IPEI);
         ret = 0;
     }
     else if (strcmp(ParamName, "HardwareVersion") == 0)
     {
-        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->HardwareVersion);
+        AnscCopyString(pValue,pHEAD->HardwareVersion);
         ret = 0;
     }
     else if (strcmp(ParamName, "CodecList") == 0)
     {
-        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->CodecList);
+        AnscCopyString(pValue,pHEAD->CodecList);
         ret = 0;
     }
     else if (strcmp(ParamName, "BaseAttachedTo") == 0)
     {
-        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->BaseAttachedTo);
+        AnscCopyString(pValue,pHEAD->BaseAttachedTo);
         ret = 0;
     }
     else if (strcmp(ParamName, "Alias") == 0)
     {
-        TelcoVoiceMgr_CopyString(pValue, *pulSize,pHEAD->Alias);
+        AnscCopyString(pValue,pHEAD->Alias);
         ret = 0;
     }
     else
@@ -1504,7 +1504,7 @@ BOOL TelcoVoiceMgrDml_DECT_PortableList_SetParamStringValue(ANSC_HANDLE hInsCont
         {
             TELCOVOICEMGR_LOCK_OR_EXIT()
 
-            TELCOVOICEMGR_COPY_STRING(pHEAD->OperatorName, pString);
+            AnscCopyString(pHEAD->OperatorName,pString);
 
             TELCOVOICEMGR_UNLOCK()
 
@@ -1519,7 +1519,7 @@ BOOL TelcoVoiceMgrDml_DECT_PortableList_SetParamStringValue(ANSC_HANDLE hInsCont
         {
             TELCOVOICEMGR_LOCK_OR_EXIT()
 
-            TELCOVOICEMGR_COPY_STRING(pHEAD->CodecList, pString);
+            AnscCopyString(pHEAD->CodecList,pString);
 
             TELCOVOICEMGR_UNLOCK()
 
@@ -1530,7 +1530,7 @@ BOOL TelcoVoiceMgrDml_DECT_PortableList_SetParamStringValue(ANSC_HANDLE hInsCont
     {
         TELCOVOICEMGR_LOCK_OR_EXIT()
 
-        TELCOVOICEMGR_COPY_STRING(pHEAD->Alias, pString);
+        AnscCopyString(pHEAD->Alias,pString);
 
         TELCOVOICEMGR_UNLOCK()
 

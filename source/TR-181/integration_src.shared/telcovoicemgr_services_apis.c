@@ -1605,7 +1605,7 @@ ANSC_STATUS TelcoVoiceMgrDmlSetBoundIpAddress(uint32_t uiService, char *BoundIpA
         TelcoVoiceMgrDmlGetDataRelease(pTelcoVoiceMgrDmlData);
         return ANSC_STATUS_RESOURCES;
     }
-    snprintf(pDmlVoiceService->X_RDK_BoundIpAddr, sizeof(pDmlVoiceService->X_RDK_BoundIpAddr), "%s", BoundIpAddress);
+    AnscCopyString(pDmlVoiceService->X_RDK_BoundIpAddr, BoundIpAddress);
 
     TelcoVoiceMgrDmlGetDataRelease(pTelcoVoiceMgrDmlData);
 
@@ -1917,7 +1917,7 @@ static ANSC_STATUS TelcoVoiceMgrDmlGetDnsServers(char *dns_server_address)
     }
 
     //Get current IP family
-    snprintf(ipAddrFamily, sizeof(ipAddrFamily), "%s", pDmlVoiceService->X_RDK_IpAddressFamily);
+    AnscCopyString(ipAddrFamily, pDmlVoiceService->X_RDK_IpAddressFamily);
 
     TelcoVoiceMgrDmlGetDataRelease(pTelcoVoiceMgrDmlData);
 
