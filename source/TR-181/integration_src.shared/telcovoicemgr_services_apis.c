@@ -562,6 +562,22 @@ static ANSC_STATUS set_iptable_rules_for_rtp(char *inputBuffer, UINT rtpDscpValu
         addressLength = strlen(address);
         portLength = strlen(port);
 
+        char *prefixSeparator = addressFamily == AF_INET6 ? strchr(address, '/') : NULL;
+        if (prefixSeparator != NULL)
+        {
+            const char *prefix = prefixSeparator + 1;
+            size_t prefixLength = strlen(prefix);
+            if (prefixLength == 0 || prefixLength > 3 ||
+                strspn(prefix, "0123456789") != prefixLength ||
+                strtoul(prefix, NULL, 10) > 128)
+            {
+                CcspTraceWarning(("%s: Invalid RTP IPv6 prefix\n", __FUNCTION__));
+                return ANSC_STATUS_FAILURE;
+            }
+            *prefixSeparator = '\0';
+            addressLength = strlen(address);
+        }
+
         if (addressLength == 0 || addressLength >= INET6_ADDRSTRLEN ||
             portLength == 0 || portLength > 5 ||
             strspn(port, "0123456789") != portLength ||
@@ -572,6 +588,8 @@ static ANSC_STATUS set_iptable_rules_for_rtp(char *inputBuffer, UINT rtpDscpValu
             CcspTraceWarning(("%s: Invalid RTP address or port\n", __FUNCTION__));
             return ANSC_STATUS_FAILURE;
         }
+        if (prefixSeparator != NULL)
+            *prefixSeparator = '/';
 
         errno = 0;
         portNumber = strtoul(port, &portEnd, 10);
