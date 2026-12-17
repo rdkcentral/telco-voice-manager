@@ -455,6 +455,17 @@ static ANSC_STATUS generate_voice_firewall_sysevent_string(char* firewallData,
     return ANSC_STATUS_SUCCESS;
 }
 
+static ANSC_STATUS TelcoVoiceMgr_RunIptablesCommand(const char *command)
+{
+    if (system(command) != 0)
+    {
+        CcspTraceError(("%s: iptables command failed\n", __FUNCTION__));
+        return ANSC_STATUS_FAILURE;
+    }
+
+    return ANSC_STATUS_SUCCESS;
+}
+
 /* set_iptable_rules_for_rtp : */
 /**
 * @description : Generic Function to add/delete ip table rules for RTP Protocol.
@@ -474,66 +485,174 @@ static ANSC_STATUS generate_voice_firewall_sysevent_string(char* firewallData,
 static ANSC_STATUS set_iptable_rules_for_rtp(char *inputBuffer, UINT rtpDscpValue, UINT rtpSkbMark, TELCOVOICEMGR_VOICE_IP_ADD_FAMILY ipAddrFamily, char *action)
 {
     char buffer[BUF_LEN_512];
-    char ipTableRule[BUF_LEN_2048];
-    char addr[IP_ADDR_LENGTH];
-    char port[BUF_LEN_16];
-    char ipTableVersion[BUF_LEN_16];
-    char *pToken = NULL;
+    char command[BUF_LEN_2048];
+    char *saveptr = NULL;
+    char *entry = NULL;
+    const char *ipTableVersion;
+    int addressFamily;
+    size_t inputLength = 0;
 
-    if(!inputBuffer || !action)
+    if (!inputBuffer || !action)
     {
-        CcspTraceWarning(("%s Null Value passed, set failed\n", __FUNCTION__));
+        CcspTraceWarning(("%s: Null value passed, set failed\n", __FUNCTION__));
         return ANSC_STATUS_FAILURE;
     }
 
-    if(ipAddrFamily == VOICE_HAL_AF_INET_V4)
-        strncpy(ipTableVersion, "iptables", sizeof(ipTableVersion));
-    else if(ipAddrFamily == VOICE_HAL_AF_INET_V6)
-        strncpy(ipTableVersion, "ip6tables", sizeof(ipTableVersion));
+    if (ipAddrFamily == VOICE_HAL_AF_INET_V4)
+    {
+        ipTableVersion = "iptables";
+        addressFamily = AF_INET;
+    }
+    else if (ipAddrFamily == VOICE_HAL_AF_INET_V6)
+    {
+        ipTableVersion = "ip6tables";
+        addressFamily = AF_INET6;
+    }
     else
     {
-        CcspTraceWarning(("%s Invalid Iptable Version\n", __FUNCTION__));
+        CcspTraceWarning(("%s: Invalid IP table version\n", __FUNCTION__));
         return ANSC_STATUS_FAILURE;
     }
 
-    strncpy(buffer, inputBuffer, sizeof(buffer) - 1);
-    buffer[sizeof(buffer) - 1] = '\0';
-    pToken = strtok(buffer, ",");
-    while( pToken != NULL )
+    if (strcmp(action, ADD_RULE) != 0 && strcmp(action, DELETE_RULE) != 0)
     {
-        memset(addr, 0, sizeof(addr));
-        strncpy(addr, pToken, sizeof(addr) -1);
-        pToken = strtok(NULL, ";");
-        if(pToken != NULL)
+        CcspTraceWarning(("%s: Invalid action\n", __FUNCTION__));
+        return ANSC_STATUS_FAILURE;
+    }
+
+    if (rtpDscpValue > 63)
+    {
+        CcspTraceWarning(("%s: Invalid DSCP value\n", __FUNCTION__));
+        return ANSC_STATUS_FAILURE;
+    }
+
+    while (inputLength < sizeof(buffer) && inputBuffer[inputLength] != '\0')
+    {
+        inputLength++;
+    }
+    if (inputLength == sizeof(buffer))
+    {
+        CcspTraceWarning(("%s: RTP pinhole list is too long\n", __FUNCTION__));
+        return ANSC_STATUS_FAILURE;
+    }
+    memcpy(buffer, inputBuffer, inputLength + 1);
+
+    entry = strtok_r(buffer, ";", &saveptr);
+    while (entry != NULL)
+    {
+        char *separator = strchr(entry, ',');
+        char *address = entry;
+        char *port = NULL;
+        struct in_addr ipv4Address;
+        struct in6_addr ipv6Address;
+        char *portEnd = NULL;
+        unsigned long portNumber;
+        size_t addressLength;
+        size_t portLength;
+        int commandLength;
+
+        if (separator == NULL || separator == entry || separator[1] == '\0' ||
+            strchr(separator + 1, ',') != NULL)
         {
-            memset(port, 0, sizeof(port));
-            strncpy(port, pToken, sizeof(port)-1);
-
-            if(!strcmp(action, ADD_RULE))
-            {
-                snprintf((char*)&ipTableRule[0],sizeof(ipTableRule),
-                                "%s -t mangle -A VOICE_MANGLE -d %s -p udp -m udp --sport %s -j MARK --set-xmark %u/%u;\
-                                %s -t mangle -A VOICE_MANGLE -d %s -p udp -m udp --sport %s -j DSCP --set-dscp %u\n",
-                                ipTableVersion, addr, port, rtpSkbMark, rtpSkbMark,
-                                ipTableVersion, addr, port, rtpDscpValue);
-                system(ipTableRule);
-                snprintf((char*)&ipTableRule[0],sizeof(ipTableRule),"%s -I VOICE 1 -s %s -i %s -p udp -m udp --dport %s -j ACCEPT\n", ipTableVersion, addr, PHY_WAN_IF_NAME, port);
-                system(ipTableRule);
-            }
-            else if(!strcmp(action, DELETE_RULE))
-            {
-                snprintf((char*)&ipTableRule[0],sizeof(ipTableRule),"%s -D VOICE -s %s -i %s -p udp -m udp --dport %s -j ACCEPT\n", ipTableVersion, addr, PHY_WAN_IF_NAME, port);
-                system(ipTableRule);
-
-                snprintf((char*)&ipTableRule[0],sizeof(ipTableRule),"%s -t mangle -D VOICE_MANGLE -d %s -p udp -m udp --sport %s -j DSCP --set-dscp %u\n", ipTableVersion, addr, port, rtpDscpValue);
-                system(ipTableRule);
-
-                snprintf((char*)&ipTableRule[0],sizeof(ipTableRule),"%s -t mangle -D VOICE_MANGLE -d %s -p udp -m udp --sport %s -j MARK --set-xmark %u/%u\n", ipTableVersion, addr, port, rtpSkbMark, rtpSkbMark);
-                system(ipTableRule);
-            }
-
+            CcspTraceWarning(("%s: Invalid RTP pinhole entry\n", __FUNCTION__));
+            return ANSC_STATUS_FAILURE;
         }
-        pToken = strtok(NULL, ",");
+        *separator = '\0';
+        port = separator + 1;
+        addressLength = strlen(address);
+        portLength = strlen(port);
+
+        if (addressLength == 0 || addressLength >= INET6_ADDRSTRLEN ||
+            portLength == 0 || portLength > 5 ||
+            strspn(port, "0123456789") != portLength ||
+            (addressFamily == AF_INET && inet_pton(AF_INET, address, &ipv4Address) != 1) ||
+            (addressFamily == AF_INET6 && inet_pton(AF_INET6, address, &ipv6Address) != 1) ||
+            (addressFamily != AF_INET && addressFamily != AF_INET6))
+        {
+            CcspTraceWarning(("%s: Invalid RTP address or port\n", __FUNCTION__));
+            return ANSC_STATUS_FAILURE;
+        }
+
+        errno = 0;
+        portNumber = strtoul(port, &portEnd, 10);
+        if (errno != 0 || portEnd == port || *portEnd != '\0' || portNumber > 65535)
+        {
+            CcspTraceWarning(("%s: RTP port is out of range\n", __FUNCTION__));
+            return ANSC_STATUS_FAILURE;
+        }
+
+        if (strcmp(action, ADD_RULE) == 0)
+        {
+            commandLength = snprintf(command, sizeof(command),
+                "%s -t mangle -A VOICE_MANGLE -d %s -p udp -m udp --sport %lu -j MARK --set-xmark %u/%u",
+                ipTableVersion, address, portNumber, rtpSkbMark, rtpSkbMark);
+            if (commandLength < 0 || (size_t)commandLength >= sizeof(command))
+            {
+                CcspTraceError(("%s: Failed to format RTP mark rule\n", __FUNCTION__));
+                return ANSC_STATUS_FAILURE;
+            }
+            if (TelcoVoiceMgr_RunIptablesCommand(command) != ANSC_STATUS_SUCCESS)
+                return ANSC_STATUS_FAILURE;
+
+            commandLength = snprintf(command, sizeof(command),
+                "%s -t mangle -A VOICE_MANGLE -d %s -p udp -m udp --sport %lu -j DSCP --set-dscp %u",
+                ipTableVersion, address, portNumber, rtpDscpValue);
+            if (commandLength < 0 || (size_t)commandLength >= sizeof(command))
+            {
+                CcspTraceError(("%s: Failed to format RTP DSCP rule\n", __FUNCTION__));
+                return ANSC_STATUS_FAILURE;
+            }
+            if (TelcoVoiceMgr_RunIptablesCommand(command) != ANSC_STATUS_SUCCESS)
+                return ANSC_STATUS_FAILURE;
+
+            commandLength = snprintf(command, sizeof(command),
+                "%s -I VOICE 1 -s %s -i %s -p udp -m udp --dport %lu -j ACCEPT",
+                ipTableVersion, address, PHY_WAN_IF_NAME, portNumber);
+            if (commandLength < 0 || (size_t)commandLength >= sizeof(command))
+            {
+                CcspTraceError(("%s: Failed to format RTP accept rule\n", __FUNCTION__));
+                return ANSC_STATUS_FAILURE;
+            }
+            if (TelcoVoiceMgr_RunIptablesCommand(command) != ANSC_STATUS_SUCCESS)
+                return ANSC_STATUS_FAILURE;
+        }
+        else
+        {
+            commandLength = snprintf(command, sizeof(command),
+                "%s -D VOICE -s %s -i %s -p udp -m udp --dport %lu -j ACCEPT",
+                ipTableVersion, address, PHY_WAN_IF_NAME, portNumber);
+            if (commandLength < 0 || (size_t)commandLength >= sizeof(command))
+            {
+                CcspTraceError(("%s: Failed to format RTP accept rule\n", __FUNCTION__));
+                return ANSC_STATUS_FAILURE;
+            }
+            if (TelcoVoiceMgr_RunIptablesCommand(command) != ANSC_STATUS_SUCCESS)
+                return ANSC_STATUS_FAILURE;
+
+            commandLength = snprintf(command, sizeof(command),
+                "%s -t mangle -D VOICE_MANGLE -d %s -p udp -m udp --sport %lu -j DSCP --set-dscp %u",
+                ipTableVersion, address, portNumber, rtpDscpValue);
+            if (commandLength < 0 || (size_t)commandLength >= sizeof(command))
+            {
+                CcspTraceError(("%s: Failed to format RTP DSCP rule\n", __FUNCTION__));
+                return ANSC_STATUS_FAILURE;
+            }
+            if (TelcoVoiceMgr_RunIptablesCommand(command) != ANSC_STATUS_SUCCESS)
+                return ANSC_STATUS_FAILURE;
+
+            commandLength = snprintf(command, sizeof(command),
+                "%s -t mangle -D VOICE_MANGLE -d %s -p udp -m udp --sport %lu -j MARK --set-xmark %u/%u",
+                ipTableVersion, address, portNumber, rtpSkbMark, rtpSkbMark);
+            if (commandLength < 0 || (size_t)commandLength >= sizeof(command))
+            {
+                CcspTraceError(("%s: Failed to format RTP mark rule\n", __FUNCTION__));
+                return ANSC_STATUS_FAILURE;
+            }
+            if (TelcoVoiceMgr_RunIptablesCommand(command) != ANSC_STATUS_SUCCESS)
+                return ANSC_STATUS_FAILURE;
+        }
+
+        entry = strtok_r(NULL, ";", &saveptr);
     }
 
     return ANSC_STATUS_SUCCESS;
