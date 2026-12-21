@@ -2089,7 +2089,7 @@ typedef  struct _DML_CALLCONTROL_CALLINGFEATURES_SET_CFT
     CHAR        Alias[STR_LEN_64];
     DAY_ENUM    Day;
     CHAR        StartTime[STR_LEN_5 + 1];
-    CHAR        EndTime[STR_LEN_5];
+    CHAR        EndTime[STR_LEN_5 + 1];
     CHAR        ForwardedToNumber[STR_LEN_32 + 1];
  } DML_CALLCONTROL_CALLINGFEATURES_SET_CFT,*PDML_CALLCONTROL_CALLINGFEATURES_SET_CFT;
 

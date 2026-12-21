@@ -620,7 +620,7 @@ BOOL TelcoVoiceMgrDml_CallControl_LineList_SetParamStringValue(ANSC_HANDLE hInsC
         {
             TELCOVOICEMGR_LOCK_OR_EXIT()
 
-            snprintf(pHEAD->DirectoryNumber, sizeof(pHEAD->DirectoryNumber) + 1, "%s", pString);
+            snprintf(pHEAD->DirectoryNumber, sizeof(pHEAD->DirectoryNumber), "%s", pString);
 
             TELCOVOICEMGR_UNLOCK()
 
@@ -8457,13 +8457,19 @@ BOOL TelcoVoiceMgrDml_CallControl_CallingFeatures_SetList_CFTList_SetParamString
     }
     else if (strcmp(ParamName, "EndTime") == 0)
     {
-        snprintf(HalName, MAX_STR_LEN, "Device.Services.VoiceService.%d.CallControl.CallingFeatures.Set.%d.CFT.%d.EndTime",uVsIndex,uSetIndex,uCFTIndex);
+        snprintf(HalName, sizeof(HalName), "Device.Services.VoiceService.%d.CallControl.CallingFeatures.Set.%d.CFT.%d.EndTime",uVsIndex,uSetIndex,uCFTIndex);
+
+        if (strlen(pString) >= sizeof(pHEAD->EndTime))
+        {
+            CcspTraceError(("%s: EndTime too long\n", __FUNCTION__));
+            return FALSE;
+        }
 
         if (TelcoVoiceMgrHal_SetParamString(HalName,pString) == ANSC_STATUS_SUCCESS)
         {
             TELCOVOICEMGR_LOCK_OR_EXIT()
 
-            AnscCopyString(pHEAD->EndTime,pString);
+            snprintf(pHEAD->EndTime, sizeof(pHEAD->EndTime), "%s", pString);
 
             TELCOVOICEMGR_UNLOCK()
 
