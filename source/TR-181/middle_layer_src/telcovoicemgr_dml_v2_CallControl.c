@@ -610,7 +610,7 @@ BOOL TelcoVoiceMgrDml_CallControl_LineList_SetParamStringValue(ANSC_HANDLE hInsC
     {
         snprintf(HalName, sizeof(HalName), "Device.Services.VoiceService.%d.CallControl.Line.%d.DirectoryNumber",uVsIndex,uLineIndex);
 
-        if (strlen(pString) >= sizeof(pHEAD->DirectoryNumber))
+        if (strlen(pString) > sizeof(pHEAD->DirectoryNumber))
         {
             CcspTraceError(("%s: DirectoryNumber too long\n", __FUNCTION__));
             return FALSE;
@@ -620,7 +620,7 @@ BOOL TelcoVoiceMgrDml_CallControl_LineList_SetParamStringValue(ANSC_HANDLE hInsC
         {
             TELCOVOICEMGR_LOCK_OR_EXIT()
 
-            snprintf(pHEAD->DirectoryNumber, sizeof(pHEAD->DirectoryNumber), "%s", pString);
+            snprintf(pHEAD->DirectoryNumber, sizeof(pHEAD->DirectoryNumber) + 1, "%s", pString);
 
             TELCOVOICEMGR_UNLOCK()
 
