@@ -492,12 +492,17 @@ BOOL VoiceService_SetParamStringValue(ANSC_HANDLE hInsContext, char* ParamName, 
             TelcoVoiceMgrDmlGetDataRelease(pTelcoVoiceMgrDmlData);
             if (strcmp(ParamName, "X_RDK_BoundIfName") == 0)
             {
+                if(strlen(pString) >= sizeof(pVoiceService->X_RDK_BoundIfName))
+                {
+                    CcspTraceError(("%s: X_RDK_BoundIfName too long\n", __FUNCTION__));
+                    return FALSE;
+                }
                 if(TelcoVoiceMgrDmlSetBoundIfname(uVsIndex, pString) == ANSC_STATUS_SUCCESS)
                 {
                     TELCOVOICEMGR_DML_DATA* pTelcoVoiceMgrDmlData = TelcoVoiceMgrDmlGetDataLocked();
                     if(pTelcoVoiceMgrDmlData != NULL)
                     {
-                        AnscCopyString(pVoiceService->X_RDK_BoundIfName, pString);
+                        snprintf(pVoiceService->X_RDK_BoundIfName, sizeof(pVoiceService->X_RDK_BoundIfName), "%s", pString);
                         TelcoVoiceMgrDmlGetDataRelease(pTelcoVoiceMgrDmlData);
                         return TRUE;
                     }
@@ -831,12 +836,17 @@ BOOL X_RDK_Debug_SetParamStringValue(ANSC_HANDLE hInsContext, char* ParamName, c
             }
             else if (strcmp(ParamName, "ModuleLogLevels") == 0)
             {
+                if(strlen(pString) >= sizeof(pVoiceService->X_RDK_DebugObj.ModuleLogLevels))
+                {
+                    CcspTraceError(("%s: ModuleLogLevels too long\n", __FUNCTION__));
+                    return FALSE;
+                }
                 if(TelcoVoiceMgrDmlSetModuleLogLevel(pVoiceService->InstanceNumber, pString) == ANSC_STATUS_SUCCESS)
                 {
                     TELCOVOICEMGR_DML_DATA* pTelcoVoiceMgrDmlData = TelcoVoiceMgrDmlGetDataLocked();
                     if(pTelcoVoiceMgrDmlData != NULL)
                     {
-                        AnscCopyString(pVoiceService->X_RDK_DebugObj.ModuleLogLevels, pString);
+                        snprintf(pVoiceService->X_RDK_DebugObj.ModuleLogLevels, sizeof(pVoiceService->X_RDK_DebugObj.ModuleLogLevels), "%s", pString);
                         TelcoVoiceMgrDmlGetDataRelease(pTelcoVoiceMgrDmlData);
                         return TRUE;
                     }
