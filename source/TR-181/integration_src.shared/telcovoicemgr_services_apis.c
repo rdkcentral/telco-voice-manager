@@ -28,7 +28,6 @@
 #include "ccsp_message_bus.h"
 #include "ccsp_base_api.h"
 #include "telcovoicemgr_dml_json_cfg_init.h"
-#include "secure_wrapper.h"
 #include <ctype.h>
 #include <syscfg/syscfg.h>
 #include <telcovoicemgr_dml_hal.h>
@@ -475,6 +474,7 @@ static ANSC_STATUS generate_voice_firewall_sysevent_string(char* firewallData,
 static ANSC_STATUS set_iptable_rules_for_rtp(char *inputBuffer, UINT rtpDscpValue, UINT rtpSkbMark, TELCOVOICEMGR_VOICE_IP_ADD_FAMILY ipAddrFamily, char *action)
 {
     char buffer[BUF_LEN_512];
+    char command[BUF_LEN_2048];
     char *saveptr = NULL;
     char *entry = NULL;
     const char *ipTableVersion;
@@ -540,6 +540,7 @@ static ANSC_STATUS set_iptable_rules_for_rtp(char *inputBuffer, UINT rtpDscpValu
         size_t addressLength;
         size_t portLength;
         int commandStatus;
+        int commandLength;
 
         if (separator == NULL || separator == entry || separator[1] == '\0' ||
             strchr(separator + 1, ',') != NULL)
@@ -599,28 +600,43 @@ static ANSC_STATUS set_iptable_rules_for_rtp(char *inputBuffer, UINT rtpDscpValu
 
         if (strcmp(action, ADD_RULE) == 0)
         {
-            commandStatus = v_secure_system(
+            commandLength = snprintf(command, sizeof(command),
                 "%s -t mangle -A VOICE_MANGLE -d %s -p udp -m udp --sport %lu -j MARK --set-xmark %u/%u",
                 ipTableVersion, address, portNumber, rtpSkbMark, rtpSkbMark);
-            if (commandStatus != 0)
+            if (commandLength < 0 || (size_t)commandLength >= sizeof(command))
+            {
+                CcspTraceError(("%s: Failed to format RTP mark rule\n", __FUNCTION__));
+                status = ANSC_STATUS_FAILURE;
+            }
+            else if ((commandStatus = system(command)) != 0)
             {
                 CcspTraceError(("%s: Failed to add RTP mark rule, status=%d\n", __FUNCTION__, commandStatus));
                 status = ANSC_STATUS_FAILURE;
             }
 
-            commandStatus = v_secure_system(
+            commandLength = snprintf(command, sizeof(command),
                 "%s -t mangle -A VOICE_MANGLE -d %s -p udp -m udp --sport %lu -j DSCP --set-dscp %u",
                 ipTableVersion, address, portNumber, rtpDscpValue);
-            if (commandStatus != 0)
+            if (commandLength < 0 || (size_t)commandLength >= sizeof(command))
+            {
+                CcspTraceError(("%s: Failed to format RTP DSCP rule\n", __FUNCTION__));
+                status = ANSC_STATUS_FAILURE;
+            }
+            else if ((commandStatus = system(command)) != 0)
             {
                 CcspTraceError(("%s: Failed to add RTP DSCP rule, status=%d\n", __FUNCTION__, commandStatus));
                 status = ANSC_STATUS_FAILURE;
             }
 
-            commandStatus = v_secure_system(
+            commandLength = snprintf(command, sizeof(command),
                 "%s -I VOICE 1 -s %s -i %s -p udp -m udp --dport %lu -j ACCEPT",
                 ipTableVersion, address, PHY_WAN_IF_NAME, portNumber);
-            if (commandStatus != 0)
+            if (commandLength < 0 || (size_t)commandLength >= sizeof(command))
+            {
+                CcspTraceError(("%s: Failed to format RTP accept rule\n", __FUNCTION__));
+                status = ANSC_STATUS_FAILURE;
+            }
+            else if ((commandStatus = system(command)) != 0)
             {
                 CcspTraceError(("%s: Failed to add RTP accept rule, status=%d\n", __FUNCTION__, commandStatus));
                 status = ANSC_STATUS_FAILURE;
@@ -628,28 +644,43 @@ static ANSC_STATUS set_iptable_rules_for_rtp(char *inputBuffer, UINT rtpDscpValu
         }
         else
         {
-            commandStatus = v_secure_system(
+            commandLength = snprintf(command, sizeof(command),
                 "%s -D VOICE -s %s -i %s -p udp -m udp --dport %lu -j ACCEPT",
                 ipTableVersion, address, PHY_WAN_IF_NAME, portNumber);
-            if (commandStatus != 0)
+            if (commandLength < 0 || (size_t)commandLength >= sizeof(command))
+            {
+                CcspTraceError(("%s: Failed to format RTP accept rule\n", __FUNCTION__));
+                status = ANSC_STATUS_FAILURE;
+            }
+            else if ((commandStatus = system(command)) != 0)
             {
                 CcspTraceError(("%s: Failed to delete RTP accept rule, status=%d\n", __FUNCTION__, commandStatus));
                 status = ANSC_STATUS_FAILURE;
             }
 
-            commandStatus = v_secure_system(
+            commandLength = snprintf(command, sizeof(command),
                 "%s -t mangle -D VOICE_MANGLE -d %s -p udp -m udp --sport %lu -j DSCP --set-dscp %u",
                 ipTableVersion, address, portNumber, rtpDscpValue);
-            if (commandStatus != 0)
+            if (commandLength < 0 || (size_t)commandLength >= sizeof(command))
+            {
+                CcspTraceError(("%s: Failed to format RTP DSCP rule\n", __FUNCTION__));
+                status = ANSC_STATUS_FAILURE;
+            }
+            else if ((commandStatus = system(command)) != 0)
             {
                 CcspTraceError(("%s: Failed to delete RTP DSCP rule, status=%d\n", __FUNCTION__, commandStatus));
                 status = ANSC_STATUS_FAILURE;
             }
 
-            commandStatus = v_secure_system(
+            commandLength = snprintf(command, sizeof(command),
                 "%s -t mangle -D VOICE_MANGLE -d %s -p udp -m udp --sport %lu -j MARK --set-xmark %u/%u",
                 ipTableVersion, address, portNumber, rtpSkbMark, rtpSkbMark);
-            if (commandStatus != 0)
+            if (commandLength < 0 || (size_t)commandLength >= sizeof(command))
+            {
+                CcspTraceError(("%s: Failed to format RTP mark rule\n", __FUNCTION__));
+                status = ANSC_STATUS_FAILURE;
+            }
+            else if ((commandStatus = system(command)) != 0)
             {
                 CcspTraceError(("%s: Failed to delete RTP mark rule, status=%d\n", __FUNCTION__, commandStatus));
                 status = ANSC_STATUS_FAILURE;
