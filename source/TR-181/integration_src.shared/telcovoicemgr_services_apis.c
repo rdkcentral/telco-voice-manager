@@ -475,7 +475,6 @@ static ANSC_STATUS generate_voice_firewall_sysevent_string(char* firewallData,
 static ANSC_STATUS set_iptable_rules_for_rtp(char *inputBuffer, UINT rtpDscpValue, UINT rtpSkbMark, TELCOVOICEMGR_VOICE_IP_ADD_FAMILY ipAddrFamily, char *action)
 {
     char buffer[BUF_LEN_512];
-    char command[BUF_LEN_2048];
     char *saveptr = NULL;
     char *entry = NULL;
     const char *ipTableVersion;
@@ -540,7 +539,7 @@ static ANSC_STATUS set_iptable_rules_for_rtp(char *inputBuffer, UINT rtpDscpValu
         unsigned long portNumber;
         size_t addressLength;
         size_t portLength;
-        int commandLength;
+        int commandStatus;
 
         if (separator == NULL || separator == entry || separator[1] == '\0' ||
             strchr(separator + 1, ',') != NULL)
@@ -600,84 +599,60 @@ static ANSC_STATUS set_iptable_rules_for_rtp(char *inputBuffer, UINT rtpDscpValu
 
         if (strcmp(action, ADD_RULE) == 0)
         {
-            commandLength = snprintf(command, sizeof(command),
+            commandStatus = v_secure_system(
                 "%s -t mangle -A VOICE_MANGLE -d %s -p udp -m udp --sport %lu -j MARK --set-xmark %u/%u",
                 ipTableVersion, address, portNumber, rtpSkbMark, rtpSkbMark);
-            if (commandLength < 0 || (size_t)commandLength >= sizeof(command))
+            if (commandStatus != 0)
             {
-                CcspTraceError(("%s: Failed to format RTP mark rule\n", __FUNCTION__));
+                CcspTraceError(("%s: Failed to add RTP mark rule, status=%d\n", __FUNCTION__, commandStatus));
                 status = ANSC_STATUS_FAILURE;
             }
-            else
-            {
-                v_secure_system(command);
-            }
 
-            commandLength = snprintf(command, sizeof(command),
+            commandStatus = v_secure_system(
                 "%s -t mangle -A VOICE_MANGLE -d %s -p udp -m udp --sport %lu -j DSCP --set-dscp %u",
                 ipTableVersion, address, portNumber, rtpDscpValue);
-            if (commandLength < 0 || (size_t)commandLength >= sizeof(command))
+            if (commandStatus != 0)
             {
-                CcspTraceError(("%s: Failed to format RTP DSCP rule\n", __FUNCTION__));
+                CcspTraceError(("%s: Failed to add RTP DSCP rule, status=%d\n", __FUNCTION__, commandStatus));
                 status = ANSC_STATUS_FAILURE;
-            }
-            else
-            {
-                v_secure_system(command);
             }
 
-            commandLength = snprintf(command, sizeof(command),
+            commandStatus = v_secure_system(
                 "%s -I VOICE 1 -s %s -i %s -p udp -m udp --dport %lu -j ACCEPT",
                 ipTableVersion, address, PHY_WAN_IF_NAME, portNumber);
-            if (commandLength < 0 || (size_t)commandLength >= sizeof(command))
+            if (commandStatus != 0)
             {
-                CcspTraceError(("%s: Failed to format RTP accept rule\n", __FUNCTION__));
+                CcspTraceError(("%s: Failed to add RTP accept rule, status=%d\n", __FUNCTION__, commandStatus));
                 status = ANSC_STATUS_FAILURE;
-            }
-            else
-            {
-                v_secure_system(command);
             }
         }
         else
         {
-            commandLength = snprintf(command, sizeof(command),
+            commandStatus = v_secure_system(
                 "%s -D VOICE -s %s -i %s -p udp -m udp --dport %lu -j ACCEPT",
                 ipTableVersion, address, PHY_WAN_IF_NAME, portNumber);
-            if (commandLength < 0 || (size_t)commandLength >= sizeof(command))
+            if (commandStatus != 0)
             {
-                CcspTraceError(("%s: Failed to format RTP accept rule\n", __FUNCTION__));
+                CcspTraceError(("%s: Failed to delete RTP accept rule, status=%d\n", __FUNCTION__, commandStatus));
                 status = ANSC_STATUS_FAILURE;
             }
-            else
-            {
-                v_secure_system(command);
-            }
 
-            commandLength = snprintf(command, sizeof(command),
+            commandStatus = v_secure_system(
                 "%s -t mangle -D VOICE_MANGLE -d %s -p udp -m udp --sport %lu -j DSCP --set-dscp %u",
                 ipTableVersion, address, portNumber, rtpDscpValue);
-            if (commandLength < 0 || (size_t)commandLength >= sizeof(command))
+            if (commandStatus != 0)
             {
-                CcspTraceError(("%s: Failed to format RTP DSCP rule\n", __FUNCTION__));
+                CcspTraceError(("%s: Failed to delete RTP DSCP rule, status=%d\n", __FUNCTION__, commandStatus));
                 status = ANSC_STATUS_FAILURE;
-            }
-            else
-            {
-                v_secure_system(command);
             }
 
-            commandLength = snprintf(command, sizeof(command),
+            commandStatus = v_secure_system(
                 "%s -t mangle -D VOICE_MANGLE -d %s -p udp -m udp --sport %lu -j MARK --set-xmark %u/%u",
                 ipTableVersion, address, portNumber, rtpSkbMark, rtpSkbMark);
-            if (commandLength < 0 || (size_t)commandLength >= sizeof(command))
+            if (commandStatus != 0)
             {
-                CcspTraceError(("%s: Failed to format RTP mark rule\n", __FUNCTION__));
+                CcspTraceError(("%s: Failed to delete RTP mark rule, status=%d\n", __FUNCTION__, commandStatus));
                 status = ANSC_STATUS_FAILURE;
-            }
-            else
-            {
-                v_secure_system(command);
             }
         }
 
